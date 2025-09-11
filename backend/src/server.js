@@ -1,0 +1,122 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import dotenv from 'dotenv';
+
+import { connectDB } from './utils/database.js';
+
+import uploadRoutes from './routes/upload.routes.js';
+import transactionRoutes from './routes/transactions.routes.js';
+import merchantRoutes from './routes/merchants.routes.js';
+import analyticsRoutes from './routes/analytics.routes.js';
+import subscriptionRoutes from './routes/subscriptions.routes.js';
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.use(helmet());
+
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
+app.use(morgan('combined'));
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+app.get('/health', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Personal Finance API is running',
+    timestamp: new Date().toISOString(),
+    version: '1.0.0'
+  });
+});
+
+app.use('/api/upload', uploadRoutes);
+app.use('/api/transactions', transactionRoutes);
+app.use('/api/merchants', merchantRoutes);
+app.use('/api/analytics', analyticsRoutes);
+app.use('/api/subscriptions', subscriptionRoutes);
+
+app.use('*', (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'API endpoint not found',
+    path: req.originalUrl
+  });
+});
+
+app.use((error, req, res, next) => {
+  console.error('API Error:', error);
+  
+  if (error instanceof multer.MulterError) {
+    if (error.code === 'LIMIT_FILE_SIZE') {
+      return res.status(400).json({
+        success: false,
+        message: 'File size too large. Maximum size is 10MB.'
+      });
+    }
+  }
+  
+  if (error.name === 'ValidationError') {
+    return res.status(400).json({
+      success: false,
+      message: `Validation Error: ${error.message}`
+    });
+  }
+  
+  if (error.name === 'CastError') {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid ID format'
+    });
+  }
+
+  res.status(500).json({
+    success: false,
+    message: 'Internal server error',
+    error: process.env.NODE_ENV === 'development' ? error.message : undefined
+  });
+});
+
+const startServer = async () => {
+  try {
+    await connectDB();
+    console.log('✅ Database connected successfully');
+
+    const server = app.listen(PORT, () => {
+      console.log(`🚀 Personal Finance API running on port ${PORT}`);
+      console.log(`📊 Health check: http://localhost:${PORT}/health`);
+      console.log(`📁 Upload endpoint: http://localhost:${PORT}/api/upload`);
+      console.log(`💰 Transactions endpoint: http://localhost:${PORT}/api/transactions`);
+      console.log(`🏪 Merchants endpoint: http://localhost:${PORT}/api/merchants`);
+      console.log(`📈 Analytics endpoint: http://localhost:${PORT}/api/analytics`);
+      console.log(`🔄 Subscriptions endpoint: http://localhost:${PORT}/api/subscriptions`);
+    });
+
+    const gracefulShutdown = () => {
+      console.log('Received shutdown signal. Gracefully shutting down...');
+      server.close(() => {
+        console.log('✅ HTTP server closed');
+        process.exit(0);
+      });
+    };
+
+    process.on('SIGTERM', gracefulShutdown);
+    process.on('SIGINT', gracefulShutdown);
+
+  } catch (error) {
+    console.error('❌ Failed to start server:', error);
+    process.exit(1);
+  }
+};
+
+startServer();

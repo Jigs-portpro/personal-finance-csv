@@ -1,0 +1,18 @@
+{
+  "name": "personal-finance-shared",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types for Personal Finance App",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.10.5"
+  },
+  "keywords": ["finance", "types", "typescript"],
+  "author": "",
+  "license": "MIT"
+}

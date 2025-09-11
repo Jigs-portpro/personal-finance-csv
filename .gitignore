@@ -1,0 +1,54 @@
+# Node dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Caches and coverage
+.tmp/
+tmp/
+.cache/
+.nyc_output/
+coverage/
+.eslintcache
+.stylelintcache
+
+# Build outputs
+build/
+dist/
+lib/
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Next.js
+.next/
+out/
+.vercel/
+
+# Turborepo
+.turbo/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Backend runtime uploads (if generated)
+backend/uploads/
