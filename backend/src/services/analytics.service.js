@@ -245,7 +245,6 @@ class AnalyticsService {
 
   async getRecentTransactions(limit = 10) {
     return await Transaction.find({})
-      .populate('merchant_id')
       .sort({ date: -1 })
       .limit(limit)
       .lean();
@@ -253,7 +252,6 @@ class AnalyticsService {
 
   async getActiveSubscriptions() {
     const subscriptions = await Subscription.find({ is_active: true })
-      .populate('merchant_id')
       .sort({ amount: -1 })
       .lean();
 
@@ -289,7 +287,7 @@ class AnalyticsService {
     const transactions = await Transaction.find({
       date: { $gte: startDate, $lte: endDate },
       'anomaly_flags.severity': { $in: severities }
-    }).populate('merchant_id').sort({ date: -1 }).limit(20).lean();
+    }).sort({ date: -1 }).limit(20).lean();
 
     return transactions.map(transaction => ({
       transaction,
@@ -470,12 +468,11 @@ class AnalyticsService {
       date: { $gte: startDate, $lte: endDate },
       'anomaly_flags.type': { $in: ['unusual_amount', 'unusual_merchant'] },
       'anomaly_flags.severity': { $in: ['medium', 'high'] }
-    }).populate('merchant_id').sort({ date: -1 }).limit(10).lean();
+    }).sort({ date: -1 }).limit(10).lean();
   }
 
   async identifySavingsOpportunities() {
     const subscriptions = await Subscription.find({ is_active: true })
-      .populate('merchant_id')
       .lean();
 
     const opportunities = [];

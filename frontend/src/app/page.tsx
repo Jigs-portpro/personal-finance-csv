@@ -23,49 +23,99 @@ import {
   AlertCircle,
   Calendar,
   Upload,
-  ArrowRight
+  ArrowRight,
+  Receipt
 } from 'lucide-react';
-import { analyticsAPI } from '../utils/api';
+import { transactionsAPI } from '../utils/api';
 import { formatCurrency, formatPercentage, getCategoryColor } from '../utils/formatters';
 import Link from 'next/link';
 
-interface DashboardData {
-  total_spending: number;
-  total_income: number;
-  net_change: number;
-  spending_trends: any[];
-  category_breakdown: any[];
-  recent_transactions: any[];
-  active_subscriptions: any;
-  anomalies: any[];
+interface Transaction {
+  transaction_id: string;
+  date: string;
+  amount: number;
+  cleaned_description: string;
+  category: string;
+  subcategory: string;
+  is_income: boolean;
+  is_recurring: boolean;
 }
 
+interface DashboardStats {
+  totalTransactions: number;
+  totalIncome: number;
+  totalExpenses: number;
+  netAmount: number;
+  recentTransactions: Transaction[];
+  categoryBreakdown: Array<{category: string; amount: number; count: number}>;
+}
+
+// The backend now handles smart categorization, so we simplified the frontend logic
+
 const Dashboard = () => {
-  const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
-  const [dateRange, setDateRange] = useState(30); // Default 30 days
+  const [hasData, setHasData] = useState(false);
 
   useEffect(() => {
     fetchDashboardData();
-  }, [dateRange]);
+  }, []);
 
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
-      const endDate = new Date();
-      const startDate = new Date();
-      startDate.setDate(startDate.getDate() - dateRange);
+      // Fetch transactions first to check if data exists
+      const response = await fetch('/api/transactions?limit=1000');
+      const data = await response.json();
 
-      const response = await analyticsAPI.getDashboardData(
-        startDate.toISOString().split('T')[0],
-        endDate.toISOString().split('T')[0]
-      );
+      if (data.success && data.data && data.data.length > 0) {
+        const txns = data.data as Transaction[];
+        setTransactions(txns);
+        setHasData(true);
+        
+        // Calculate dashboard stats from transaction data
+        // Now use backend categorization - only exclude 'Transfers' category
+        const incomeTransactions = txns.filter(t => t.is_income && t.category !== 'Transfers');
+        const income = incomeTransactions.reduce((sum, t) => sum + Math.abs(t.amount), 0);
+        
+        // For expenses, exclude 'Transfers' but include 'Bills & Utilities' (which now has credit card payments)
+        const expenseTransactions = txns.filter(t => 
+          !t.is_income && 
+          t.category !== 'Transfers'
+        );
+        const expenses = expenseTransactions.reduce((sum, t) => sum + Math.abs(t.amount), 0);
+        
+        // Get category breakdown using the filtered transactions
+        const categoryMap = new Map<string, {amount: number; count: number}>();
+        
+        expenseTransactions.forEach(t => {
+          const category = t.category; // Use backend category directly
+          const existing = categoryMap.get(category) || {amount: 0, count: 0};
+          categoryMap.set(category, {
+            amount: existing.amount + Math.abs(t.amount),
+            count: existing.count + 1
+          });
+        });
+        
+        const categoryBreakdown = Array.from(categoryMap.entries())
+          .map(([category, data]) => ({category, ...data}))
+          .sort((a, b) => b.amount - a.amount);
 
-      if (response.success) {
-        setDashboardData(response.data);
+        setStats({
+          totalTransactions: txns.length,
+          totalIncome: income,
+          totalExpenses: expenses,
+          netAmount: income - expenses,
+          recentTransactions: txns.slice(0, 5),
+          categoryBreakdown: categoryBreakdown.slice(0, 8)
+        });
+      } else {
+        setHasData(false);
       }
     } catch (error) {
       console.error('Failed to fetch dashboard data:', error);
+      setHasData(false);
     } finally {
       setLoading(false);
     }
@@ -89,7 +139,7 @@ const Dashboard = () => {
     );
   }
 
-  if (!dashboardData) {
+  if (!hasData) {
     return (
       <div className="p-8">
         <div className="text-center py-12">
@@ -109,46 +159,60 @@ const Dashboard = () => {
     );
   }
 
+  if (!stats) {
+    return (
+      <div className="p-8">
+        <div className="text-center py-12">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Processing your transaction data...</p>
+        </div>
+      </div>
+    );
+  }
+
   const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4', '#84CC16', '#F97316'];
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-8">
+    <div className="p-6 max-w-7xl mx-auto space-y-8 min-h-screen">
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
           <p className="text-gray-600 mt-1">
-            Financial overview for the last {dateRange} days
+            Financial overview with {stats.totalTransactions.toLocaleString()} transactions
           </p>
         </div>
         
         <div className="flex items-center space-x-4">
-          <select
-            value={dateRange}
-            onChange={(e) => setDateRange(parseInt(e.target.value))}
-            className="input"
-          >
-            <option value={7}>Last 7 days</option>
-            <option value={30}>Last 30 days</option>
-            <option value={90}>Last 90 days</option>
-            <option value={365}>Last year</option>
-          </select>
-          
           <Link href="/upload" className="btn-primary">
             <Upload className="w-4 h-4 mr-2" />
-            Upload CSV
+            Upload More Data
           </Link>
         </div>
       </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="stats-card neutral">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-gray-600">Total Transactions</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {stats.totalTransactions.toLocaleString()}
+              </p>
+            </div>
+            <div className="p-3 bg-blue-100 rounded-full">
+              <Receipt className="w-6 h-6 text-blue-600" />
+            </div>
+          </div>
+        </div>
+
         <div className="stats-card positive">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600">Total Income</p>
               <p className="text-2xl font-bold text-gray-900">
-                {formatCurrency(dashboardData.total_income)}
+                {formatCurrency(stats.totalIncome)}
               </p>
             </div>
             <div className="p-3 bg-green-100 rounded-full">
@@ -160,9 +224,9 @@ const Dashboard = () => {
         <div className="stats-card negative">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Total Spending</p>
+              <p className="text-sm text-gray-600">Total Expenses</p>
               <p className="text-2xl font-bold text-gray-900">
-                {formatCurrency(dashboardData.total_spending)}
+                {formatCurrency(stats.totalExpenses)}
               </p>
             </div>
             <div className="p-3 bg-red-100 rounded-full">
@@ -171,37 +235,20 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className={`stats-card ${dashboardData.net_change >= 0 ? 'positive' : 'negative'}`}>
+        <div className={`stats-card ${stats.netAmount >= 0 ? 'positive' : 'negative'}`}>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Net Change</p>
+              <p className="text-sm text-gray-600">Net Amount</p>
               <p className="text-2xl font-bold text-gray-900">
-                {formatCurrency(dashboardData.net_change)}
+                {stats.netAmount >= 0 ? '+' : ''}{formatCurrency(stats.netAmount)}
               </p>
             </div>
             <div className={`p-3 rounded-full ${
-              dashboardData.net_change >= 0 ? 'bg-green-100' : 'bg-red-100'
+              stats.netAmount >= 0 ? 'bg-green-100' : 'bg-red-100'
             }`}>
               <DollarSign className={`w-6 h-6 ${
-                dashboardData.net_change >= 0 ? 'text-green-600' : 'text-red-600'
+                stats.netAmount >= 0 ? 'text-green-600' : 'text-red-600'
               }`} />
-            </div>
-          </div>
-        </div>
-
-        <div className="stats-card neutral">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600">Active Subscriptions</p>
-              <p className="text-2xl font-bold text-gray-900">
-                {dashboardData.active_subscriptions?.count || 0}
-              </p>
-              <p className="text-xs text-gray-500 mt-1">
-                {formatCurrency(dashboardData.active_subscriptions?.total_monthly_cost || 0)}/mo
-              </p>
-            </div>
-            <div className="p-3 bg-blue-100 rounded-full">
-              <CreditCard className="w-6 h-6 text-blue-600" />
             </div>
           </div>
         </div>
@@ -209,54 +256,24 @@ const Dashboard = () => {
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Spending Trends */}
-        <div className="card">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">
-            Spending Trends
-          </h3>
-          {dashboardData.spending_trends.length > 0 ? (
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={dashboardData.spending_trends}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="period" />
-                <YAxis tickFormatter={(value) => `$${value}`} />
-                <Tooltip 
-                  formatter={(value: any) => [formatCurrency(value), 'Amount']}
-                />
-                <Line 
-                  type="monotone" 
-                  dataKey="spending" 
-                  stroke="#3B82F6" 
-                  strokeWidth={2}
-                  dot={{ r: 4 }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          ) : (
-            <div className="h-64 flex items-center justify-center text-gray-500">
-              No spending data available
-            </div>
-          )}
-        </div>
-
         {/* Category Breakdown */}
         <div className="card">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">
-            Spending by Category
+            Expenses by Category
           </h3>
-          {dashboardData.category_breakdown.length > 0 ? (
+          {stats.categoryBreakdown.length > 0 ? (
             <ResponsiveContainer width="100%" height={300}>
               <PieChart>
                 <Pie
-                  data={dashboardData.category_breakdown.slice(0, 8)}
+                  data={stats.categoryBreakdown}
                   cx="50%"
                   cy="50%"
                   outerRadius={100}
                   fill="#8884d8"
                   dataKey="amount"
-                  label={({ category, percentage }) => `${category} (${percentage}%)`}
+                  label={({ category, amount }) => `${category}: ${formatCurrency(amount)}`}
                 >
-                  {dashboardData.category_breakdown.slice(0, 8).map((entry, index) => (
+                  {stats.categoryBreakdown.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
@@ -265,9 +282,39 @@ const Dashboard = () => {
             </ResponsiveContainer>
           ) : (
             <div className="h-64 flex items-center justify-center text-gray-500">
-              No category data available
+              No expense data available
             </div>
           )}
+        </div>
+
+        {/* Top Categories List */}
+        <div className="card">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">
+            Top Expense Categories
+          </h3>
+          <div className="space-y-4">
+            {stats.categoryBreakdown.slice(0, 8).map((category, index) => {
+              const percentage = (category.amount / stats.totalExpenses) * 100;
+              return (
+                <div key={category.category} className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div 
+                      className="w-4 h-4 rounded-full" 
+                      style={{ backgroundColor: COLORS[index % COLORS.length] }}
+                    ></div>
+                    <div>
+                      <p className="font-medium text-sm">{category.category}</p>
+                      <p className="text-xs text-gray-500">{category.count} transactions</p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-semibold">{formatCurrency(category.amount)}</p>
+                    <p className="text-xs text-gray-500">{percentage.toFixed(1)}%</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -279,67 +326,89 @@ const Dashboard = () => {
             <h3 className="text-lg font-semibold text-gray-900">
               Recent Transactions
             </h3>
-            <Link href="/transactions" className="text-primary-600 hover:text-primary-700 text-sm">
+            <Link href="/transactions" className="text-blue-600 hover:text-blue-700 text-sm font-medium">
               View all →
             </Link>
           </div>
           
           <div className="space-y-3">
-            {dashboardData.recent_transactions.slice(0, 5).map((transaction, index) => (
-              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            {stats.recentTransactions.map((transaction, index) => (
+              <div key={transaction.transaction_id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                 <div className="flex items-center space-x-3">
                   <Calendar className="w-4 h-4 text-gray-400" />
                   <div>
                     <p className="font-medium text-sm">{transaction.cleaned_description}</p>
-                    <p className="text-xs text-gray-500">{transaction.category}</p>
+                    <div className="flex items-center space-x-2">
+                      <p className="text-xs text-gray-500">{transaction.category}</p>
+                      {transaction.is_recurring && (
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                          Recurring
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
                 <span className={`font-semibold ${
-                  transaction.is_income ? 'text-green-600' : 'text-gray-900'
+                  transaction.is_income ? 'text-green-600' : 'text-red-600'
                 }`}>
-                  {formatCurrency(Math.abs(transaction.amount))}
+                  {transaction.is_income ? '+' : '-'}{formatCurrency(Math.abs(transaction.amount))}
                 </span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Anomalies and Alerts */}
+        {/* Quick Insights */}
         <div className="card">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-gray-900">
-              Anomalies & Alerts
+              Quick Insights
             </h3>
-            <Link href="/transactions?filter=anomalies" className="text-primary-600 hover:text-primary-700 text-sm">
-              View all →
-            </Link>
           </div>
           
-          {dashboardData.anomalies.length > 0 ? (
-            <div className="space-y-3">
-              {dashboardData.anomalies.slice(0, 5).map((anomaly, index) => (
-                <div key={index} className="flex items-start space-x-3 p-3 bg-yellow-50 rounded-lg">
-                  <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5" />
-                  <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-900">
-                      {anomaly.transaction.cleaned_description}
-                    </p>
-                    <p className="text-xs text-gray-600 mt-1">
-                      {anomaly.flags[0]?.description}
-                    </p>
-                  </div>
-                  <span className="text-sm font-semibold text-gray-900">
-                    {formatCurrency(Math.abs(anomaly.transaction.amount))}
-                  </span>
+          <div className="space-y-4">
+            <div className="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
+              <TrendingUp className="w-5 h-5 text-blue-600" />
+              <div>
+                <p className="text-sm font-medium text-gray-900">
+                  Average expense: {stats.categoryBreakdown.reduce((sum, cat) => sum + cat.count, 0) > 0 
+                    ? formatCurrency(stats.totalExpenses / stats.categoryBreakdown.reduce((sum, cat) => sum + cat.count, 0))
+                    : formatCurrency(0)}
+                </p>
+                <p className="text-xs text-gray-600">
+                  {stats.categoryBreakdown.reduce((sum, cat) => sum + cat.count, 0)} actual spending transactions (excludes transfers)
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+              <Receipt className="w-5 h-5 text-green-600" />
+              <div>
+                <p className="text-sm font-medium text-gray-900">
+                  Top category: {stats.categoryBreakdown[0]?.category || 'N/A'}
+                </p>
+                <p className="text-xs text-gray-600">
+                  {formatCurrency(stats.categoryBreakdown[0]?.amount || 0)} in expenses
+                </p>
+              </div>
+            </div>
+
+            {transactions.filter(t => t.is_recurring).length > 0 && (
+              <div className="flex items-center space-x-3 p-3 bg-purple-50 rounded-lg">
+                <CreditCard className="w-5 h-5 text-purple-600" />
+                <div>
+                  <p className="text-sm font-medium text-gray-900">
+                    {transactions.filter(t => t.is_recurring).length} recurring transactions detected
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    <Link href="/subscriptions" className="text-purple-600 hover:text-purple-700">
+                      Manage subscriptions →
+                    </Link>
+                  </p>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-8 text-gray-500">
-              <AlertCircle className="w-8 h-8 mx-auto mb-2 text-gray-300" />
-              <p>No anomalies detected</p>
-            </div>
-          )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 

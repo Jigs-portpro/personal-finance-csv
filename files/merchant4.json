@@ -1,0 +1,1653 @@
+[
+    {
+      "clean_name": "5/3 MORTGAGE LN PAYMENT",
+      "original_names": [
+        "5/3 MORTGAGE LN  PAYMENT    REF 01218503931 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01219897818 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01220646958 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01221662394 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01222824265 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01223604601 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01223904428 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01224816172 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01225911623 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01226856672 TEL ID: 1310281170"
+      ],
+      "category": "Housing",
+      "subcategory": "Mortgage Payment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank/Mortgage Servicer",
+        "industry": "Financial Services",
+        "description": "Fifth Third Bank mortgage loan payments"
+      }
+    },
+    {
+      "clean_name": "ALOFT AEROCITY",
+      "original_names": [
+        "ALOFT AEROCITY",
+        "ALOFT AEROCITY NEW DEL"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "AMERICAN AIRLINE FUNDS",
+      "original_names": [
+        "American Airline Funds Tran 813244689       WEB ID: 3116014903"
+      ],
+      "category": "Income",
+      "subcategory": "Refund/Credit",
+      "confidence_score": 92,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Airline",
+        "industry": "Transportation",
+        "description": "American Airlines refund or credit transfer"
+      }
+    },
+    {
+      "clean_name": "AMERICAN EXPRESS",
+      "original_names": [
+        "AMERICAN EXPRESS ACH PMT    A3590           WEB ID: 9493560001",
+        "AMERICAN EXPRESS ACH PMT    A4760           WEB ID: 9493560001",
+        "AMERICAN EXPRESS ACH PMT    A6702           WEB ID: 9493560001",
+        "AMERICAN EXPRESS ACH PMT    M2600           WEB ID: 2005032111",
+        "AMERICAN EXPRESS ACH PMT    M7492           WEB ID: 2005032111",
+        "AMERICAN EXPRESS ACH PMT    M8562           WEB ID: 2005032111",
+        "AMERICAN EXPRESS ACH PMT    W3398           WEB ID: 2005032111"
+      ],
+      "category": "Financial",
+      "subcategory": "Credit Card Payment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Credit Card Company",
+        "industry": "Financial Services",
+        "description": "Credit card payment processing"
+      }
+    },
+    {
+      "clean_name": "AMBICA FOOD",
+      "original_names": [
+        "AMBICA FOOD",
+        "AMBICA FOOD"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "International Grocery Store",
+      "confidence_score": 96,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "International Grocery Store",
+        "industry": "Food Retail",
+        "description": "Family-owned business specializing in Southeast Asian and Indian groceries and authentic ingredients"
+      }
+    },
+    {
+      "clean_name": "ANNUAL HOTEL CREDIT",
+      "original_names": [
+        "ANNUAL HOTEL CREDIT"
+      ],
+      "category": "Other",
+      "subcategory": "Uncategorized",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "ANNUAL MEMBERSHIP FEE",
+      "original_names": [
+        "ANNUAL MEMBERSHIP FEE"
+      ],
+      "category": "Other",
+      "subcategory": "Membership Fees",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "ATM WITHDRAWAL",
+      "original_names": [
+        "ATM WITHDRAWAL                       004332  08/132150 BLOO",
+        "ATM WITHDRAWAL                       004852  07/312150 BLOO"
+      ],
+      "category": "Financial",
+      "subcategory": "ATM/Cash Withdrawal",
+      "confidence_score": 100,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "ATM Service",
+        "industry": "Financial Services",
+        "description": "ATM cash withdrawals"
+      }
+    },
+    {
+      "clean_name": "AUTOMATIC PAYMENT - THANK",
+      "original_names": [
+        "AUTOMATIC PAYMENT - THANK"
+      ],
+      "category": "Transfers",
+      "subcategory": "Payment",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "BAEJARINS BESTU PYLSU",
+      "original_names": [
+        "Baejarins Bestu Pylsur"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "BASE ENTERTAINMENTS (PVT)",
+      "original_names": [
+        "Base Entertainments (Pvt)"
+      ],
+      "category": "Entertainment",
+      "subcategory": "Uncategorized",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "BC PIZZA",
+      "original_names": [
+        "BC Pizza"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Pizza",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "BLOOMINGBRACESCOM",
+      "original_names": [
+        "BLOOMINGBRACESCOM"
+      ],
+      "category": "Healthcare",
+      "subcategory": "Dental/Orthodontic",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "BONUS OGURHVARFI",
+      "original_names": [
+        "BONUS OGURHVARFI"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Grocery",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "BURLINGTON STORES",
+      "original_names": [
+        "BURLINGTON STORES 372"
+      ],
+      "category": "Shopping",
+      "subcategory": "Department Store",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "BURRITO BEACH",
+      "original_names": [
+        "BURRITO BEACH"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Fast Casual Mexican",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Fast Casual Restaurant",
+        "industry": "Food Service",
+        "description": "Burrito Beach Mexican restaurant chain"
+      }
+    },
+    {
+      "clean_name": "CARBON SOLUTIONS SALE",
+      "original_names": [
+        "Carbon Solutions Sale Web ID: 9215986202"
+      ],
+      "category": "Environmental",
+      "subcategory": "Carbon Credits/Environmental Services",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Environmental Services",
+        "industry": "Environmental/Sustainability",
+        "description": "Carbon management and environmental consulting services"
+      }
+    },
+    {
+      "clean_name": "CHECK",
+      "original_names": [
+        "CHECK 109",
+        "CHECK 111",
+        "CHECK 112",
+        "CHECK 113",
+        "CHECK 114",
+        "CHECK 115",
+        "CHECK 116",
+        "CHECK 1236"
+      ],
+      "category": "Transfers",
+      "subcategory": "Check Payment",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "CHASE CREDIT CARD",
+      "original_names": [
+        "CHASE CREDIT CRD AUTOPAY                    PPD ID: 4760039224"
+      ],
+      "category": "Financial",
+      "subcategory": "Credit Card Payment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Credit Card Company",
+        "industry": "Financial Services",
+        "description": "Chase credit card autopay payments"
+      }
+    },
+    {
+      "clean_name": "CITIBANK",
+      "original_names": [
+        "CITI CARD ONLINE PAYMENT",
+        "CITI AUTOPAY     PAYMENT"
+      ],
+      "category": "Financial",
+      "subcategory": "Credit Card Payment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Credit Card Company",
+        "industry": "Financial Services",
+        "description": "Citibank credit card payments"
+      }
+    },
+    {
+      "clean_name": "CL *Chase Travel",
+      "original_names": [
+        "CL *Chase Travel"
+      ],
+      "category": "Travel",
+      "subcategory": "Travel Agency",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Travel Agency"
+      }
+    },
+    {
+      "clean_name": "COMCAST",
+      "original_names": [
+        "COMCAST",
+        "COMCAST-XFINITY",
+        "COMCAST CHICAGO"
+      ],
+      "category": "Bills & Utilities",
+      "subcategory": "Internet/Cable TV",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Cable/Internet Provider",
+        "industry": "Telecommunications",
+        "description": "Cable TV and internet services"
+      }
+    },
+    {
+      "clean_name": "COMED",
+      "original_names": [
+        "ComEd            PAYMENTS                   PPD ID: 2360938600"
+      ],
+      "category": "Bills & Utilities",
+      "subcategory": "Electric Utility",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Electric Utility",
+        "industry": "Utilities",
+        "description": "Commonwealth Edison electric utility payments"
+      }
+    },
+    {
+      "clean_name": "COOPERS HAWK",
+      "original_names": [
+        "COOPERS HAWK BLOOMINDOWNERS GROVE"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Upscale Casual Dining & Winery",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Restaurant & Winery",
+        "industry": "Food Service & Wine Production",
+        "description": "Cooper's Hawk Winery & Restaurants is an upscale casual dining chain with full-service restaurant, wine tasting room, and retail store under one roof"
+      }
+    },
+    {
+      "clean_name": "COSTCO GAS",
+      "original_names": [
+        "COSTCO GAS #0371 BLOOMINGDALE",
+        "COSTCO GAS #0371",
+        "COSTCO GAS #0371",
+        "COSTCO GAS #0371",
+        "COSTCO GAS #0371",
+        "COSTCO GAS #0371",
+        "COSTCO GAS #0371",
+        "COSTCO GAS #0371",
+        "COSTCO GAS #0371",
+        "COSTCO GAS #0371",
+        "COSTCO GAS #0371",
+        "COSTCO GAS #0371"
+      ],
+      "category": "Transportation",
+      "subcategory": "Warehouse Club Gas Station",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Gas Station",
+        "industry": "Fuel Retail",
+        "description": "Gas station operated by Costco warehouse club"
+      }
+    },
+    {
+      "clean_name": "COSTCO WHSE",
+      "original_names": [
+        "COSTCO WHSE #0371",
+        "COSTCO WHSE#1485"
+      ],
+      "category": "Shopping",
+      "subcategory": "Warehouse Club",
+      "confidence_score": 97,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Warehouse Club",
+        "industry": "Retail Trade",
+        "description": "Costco wholesale warehouse membership club"
+      }
+    },
+    {
+      "clean_name": "COURTYARD BY MARRIOTT",
+      "original_names": [
+        "COURTYARD BY MARRIOTT"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "DEPT OF IMMIGRATION & EMI",
+      "original_names": [
+        "DEPT OF IMMIGRATION &amp; EMI"
+      ],
+      "category": "Other",
+      "subcategory": "Government Service",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "DEPOSIT",
+      "original_names": [
+        "DEPOSIT  ID NUMBER 696687"
+      ],
+      "category": "Income",
+      "subcategory": "Deposit",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank Deposit",
+        "industry": "Financial Services",
+        "description": "Cash or check deposit to account"
+      }
+    },
+    {
+      "clean_name": "DOLLAR TREE",
+      "original_names": [
+        "DOLLAR TREE 00000280BLOOMINGDALE"
+      ],
+      "category": "Shopping",
+      "subcategory": "Discount Store",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Discount Retailer",
+        "industry": "Retail Trade",
+        "description": "Dollar Tree discount variety store selling items for $1.25 or less"
+      }
+    },
+    {
+      "clean_name": "DUNKIN",
+      "original_names": [
+        "DUNKIN #356884"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Coffee Shop",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Coffee Shop",
+        "industry": "Food Service",
+        "description": "Dunkin - Coffee Shop"
+      }
+    },
+    {
+      "clean_name": "EXPRESS SCRIPTS PHRMCY",
+      "original_names": [
+        "Express Scripts Phrmcy"
+      ],
+      "category": "Healthcare",
+      "subcategory": "Pharmacy",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Pharmacy/Prescription Service"
+      }
+    },
+    {
+      "clean_name": "FIKJUR EHF",
+      "original_names": [
+        "Fikjur ehf",
+        "Fikjur ehf"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "FLEMINGO DUTY FREE - ARRI",
+      "original_names": [
+        "FLEMINGO DUTY FREE - ARRI"
+      ],
+      "category": "Shopping",
+      "subcategory": "Duty Free",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "FLOOD BROTHERS",
+      "original_names": [
+        "Online Payment 23088594468 To Flood Brothers 03/18"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant/Food Service",
+      "confidence_score": 90,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Restaurant/Food Service",
+        "industry": "Food & Dining",
+        "description": "Food service establishment"
+      }
+    },
+    {
+      "clean_name": "FRIDHEIMAR EHF.",
+      "original_names": [
+        "FRIDHEIMAR EHF."
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "GREENIX",
+      "original_names": [
+        "GREENIX",
+        "GREENIX"
+      ],
+      "category": "Other",
+      "subcategory": "Pest Control/Lawn Care",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Pest Control Service",
+        "industry": "Home Services",
+        "description": "Greenix pest control and lawn care services specializing in eco-friendly treatments"
+      }
+    },
+    {
+      "clean_name": "HOTEL HAMPT BY HILTON",
+      "original_names": [
+        "HOTEL HAMPT BY HILTON"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "ILD529 DIR ACH",
+      "original_names": [
+        "ILD529 DIR ACH   CONTRIB    000028017120005 WEB ID: 2276312584",
+        "ILD529 DIR ACH   DEPOSIT                    PPD ID: 3276312584",
+        "ILD529 DIR ACH   CONTRIB                    PPD ID: 2276312584"
+      ],
+      "category": "Financial",
+      "subcategory": "College Savings Plan",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "529 College Savings Plan",
+        "industry": "Financial Services",
+        "description": "Illinois 529 College Savings Program (Bright Start)"
+      }
+    },
+    {
+      "clean_name": "ILSOS LOMBARD VEHICLE",
+      "original_names": [
+        "ILSOS LOMBARD VEHICLE"
+      ],
+      "category": "Other",
+      "subcategory": "Government Services",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "INDIAN KITCHEN LANKA (PVT",
+      "original_names": [
+        "INDIAN KITCHEN LANKA (PVT"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Indian Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "INTERGLOBE AVIATION LIMIT",
+      "original_names": [
+        "Interglobe Aviation Limit"
+      ],
+      "category": "Travel",
+      "subcategory": "Airline",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "IRS TREASURY",
+      "original_names": [
+        "Irs Treas 310 Tax Ref PPD ID: 9111736959"
+      ],
+      "category": "Government",
+      "subcategory": "Tax Refund",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Federal Government",
+        "industry": "Government",
+        "description": "IRS tax refund payment"
+      }
+    },
+    {
+      "clean_name": "IDES PAYMENTS",
+      "original_names": [
+        "Ides Payments PPD ID: 8965795623"
+      ],
+      "category": "Government",
+      "subcategory": "State Benefits/Unemployment",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Illinois Department of Employment Security",
+        "industry": "Government",
+        "description": "Illinois unemployment or employment-related payments"
+      }
+    },
+    {
+      "clean_name": "JET BRITE",
+      "original_names": [
+        "JET BRITE #5"
+      ],
+      "category": "Other",
+      "subcategory": "Car Wash",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Car Wash Service",
+        "industry": "Automotive Services",
+        "description": "Car wash and automotive detailing service chain"
+      }
+    },
+    {
+      "clean_name": "JEWEL OSCO",
+      "original_names": [
+        "JEWEL OSCO 2346",
+        "JEWEL OSCO 2346"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Grocery",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Grocery Store",
+        "industry": "Food Retail",
+        "description": "Jewel-Osco supermarket chain"
+      }
+    },
+    {
+      "clean_name": "JW MARRIOTT AUSTIN F&B",
+      "original_names": [
+        "JW MARRIOTT AUSTIN F&amp;B"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant/Food Service",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Restaurant/Food Service"
+      }
+    },
+    {
+      "clean_name": "KAVYA HAIR AND BEAUTY SAL",
+      "original_names": [
+        "KAVYA HAIR AND BEAUTY SAL"
+      ],
+      "category": "Personal Care",
+      "subcategory": "Hair Salon",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "KOHL'S",
+      "original_names": [
+        "KOHL'S #0065"
+      ],
+      "category": "Shopping",
+      "subcategory": "Department Store",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Department Store Chain",
+        "industry": "Retail Trade",
+        "description": "Kohl's department store chain"
+      }
+    },
+    {
+      "clean_name": "KRAMBUDIN FLUDUM",
+      "original_names": [
+        "KRAMBUDIN FLUDUM"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Grocery",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "LONDON HEATHROW MARR",
+      "original_names": [
+        "LONDON HEATHROW MARR"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "LOWE'S",
+      "original_names": [
+        "LOWE'S",
+        "LOWE'S",
+        "LOWE'S"
+      ],
+      "category": "Shopping",
+      "subcategory": "Home Improvement Store",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Home Improvement Retailer",
+        "industry": "Retail Trade",
+        "description": "Lowe's home improvement and hardware store chain"
+      }
+    },
+    {
+      "clean_name": "LOWES.COM",
+      "original_names": [
+        "LOWES.COM"
+      ],
+      "category": "Shopping",
+      "subcategory": "Home Improvement Store",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Home Improvement Retailer",
+        "industry": "Retail Trade",
+        "description": "Lowe's online home improvement and hardware store"
+      }
+    },
+    {
+      "clean_name": "MANCHU WOK HK ORD",
+      "original_names": [
+        "MANCHU WOK HK ORD"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Asian Fast Food",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Asian Fast Food Chain",
+        "industry": "Quick Service Food",
+        "description": "Manchu Wok Chinese fast food at airport food court"
+      }
+    },
+    {
+      "clean_name": "MARRIOTT CHICAGO M MIL",
+      "original_names": [
+        "MARRIOTT CHICAGO M MIL"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "MENAM WOK",
+      "original_names": [
+        "Menam Wok"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "MENARDS WEST CHICAGO IL",
+      "original_names": [
+        "MENARDS WEST CHICAGO IL"
+      ],
+      "category": "Shopping",
+      "subcategory": "Home Improvement Store",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "MINILIK",
+      "original_names": [
+        "Minilik"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "N1 FAGURHOLSMYRI",
+      "original_names": [
+        "N1 Fagurholsmyri"
+      ],
+      "category": "Transportation",
+      "subcategory": "Gas Station",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "N1 FLUDUM SJALFSAL",
+      "original_names": [
+        "N1 Fludum sjalfsal"
+      ],
+      "category": "Transportation",
+      "subcategory": "Gas Station",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "N1 HVOLSVELLI",
+      "original_names": [
+        "N1 Hvolsvelli"
+      ],
+      "category": "Transportation",
+      "subcategory": "Gas Station",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "N1 HVOLSVOLLUR",
+      "original_names": [
+        "N1 Hvolsvollur"
+      ],
+      "category": "Transportation",
+      "subcategory": "Gas Station",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "NETTO GRANDA",
+      "original_names": [
+        "NETTO GRANDA"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Grocery",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "NEW YORK LIFE INSURANCE",
+      "original_names": [
+        "NEW YORK LIFE    INS. PREM. C8457297        WEB ID: 1135582869",
+        "NEW YORK LIFE    INS. PREM. 46 529 784      WEB ID: 1135582869"
+      ],
+      "category": "Insurance",
+      "subcategory": "Life Insurance",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Life Insurance Company",
+        "industry": "Insurance",
+        "description": "Life insurance premium payments"
+      }
+    },
+    {
+      "clean_name": "NEW YORK DELI JFK",
+      "original_names": [
+        "NEW YORK DELI JFK"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "NIRAV INDIAN GROCERY",
+      "original_names": [
+        "NIRAV INDIAN GROCERY"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "International Grocery Store",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Supermarket",
+        "industry": "Food Retail",
+        "description": "Indian grocery store specializing in South Asian foods, spices, and ingredients"
+      }
+    },
+    {
+      "clean_name": "NORTHWESTERN MUTUAL",
+      "original_names": [
+        "NORTHWESTERN MU  ISA PYMENT                 PPD ID: 9000596067"
+      ],
+      "category": "Insurance",
+      "subcategory": "Life Insurance/Investment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Insurance/Investment Company",
+        "industry": "Financial Services",
+        "description": "Northwestern Mutual insurance and investment payments"
+      }
+    },
+    {
+      "clean_name": "OB LANDVEGAMOT",
+      "original_names": [
+        "OB Landvegamot"
+      ],
+      "category": "Transportation",
+      "subcategory": "Gas Station",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "OB NJARDVIK",
+      "original_names": [
+        "OB Njardvik"
+      ],
+      "category": "Transportation",
+      "subcategory": "Gas Station",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "OLIVE GARDEN",
+      "original_names": [
+        "THE OLIVE GARDEN    BLOOMINGDALE        IL"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Italian Restaurant",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Casual Dining Restaurant Chain",
+        "industry": "Food Service",
+        "description": "Olive Garden Italian-American casual dining restaurant chain"
+      }
+    },
+    {
+      "clean_name": "OLIVE GARDEN",
+      "original_names": [
+        "OLIVE GARDEN 0021457SAINT CHARLES       IL"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Italian Restaurant",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Casual Dining Restaurant Chain",
+        "industry": "Food Service",
+        "description": "Olive Garden Italian-American casual dining restaurant"
+      }
+    },
+    {
+      "clean_name": "ONLINE PAYMENT",
+      "original_names": [
+        "Online Payment 23088567934 To VILLAGE OF CAROL STREAM 01/16",
+        "Online Payment 23431029810 To VILLAGE OF CAROL STREAM 01/21"
+      ],
+      "category": "Bills & Utilities",
+      "subcategory": "Municipal Services/Taxes",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Municipal Government",
+        "industry": "Government",
+        "description": "Village of Carol Stream municipal payments"
+      }
+    },
+    {
+      "clean_name": "ONLINE TRANSFER FROM SAVINGS",
+      "original_names": [
+        "Online Transfer from SAV ...2660 transaction#: 23654760550",
+        "Online Transfer from SAV ...2660 transaction#: 23495213497"
+      ],
+      "category": "Financial",
+      "subcategory": "Internal Transfers",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank Transfer",
+        "industry": "Financial Services",
+        "description": "Internal transfers from savings to checking accounts"
+      }
+    },
+    {
+      "clean_name": "ONLINE TRANSFER TO CHECKING",
+      "original_names": [
+        "Online Transfer to  CHK ...3157 transaction#: 23068343170 01/16",
+        "Online Transfer to  CHK ...3157 transaction#: 23226657171 01/31"
+      ],
+      "category": "Financial",
+      "subcategory": "Internal Transfers",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank Transfer",
+        "industry": "Financial Services",
+        "description": "Internal transfers to checking account"
+      }
+    },
+    {
+      "clean_name": "ONLINE TRANSFER TO SAVINGS",
+      "original_names": [
+        "Online Transfer to SAV ...2660 transaction#: 23279290206",
+        "Online Transfer to SAV ...2660 transaction#: 23429908033",
+        "Online Transfer to SAV ...2660 transaction#: 23429870503",
+        "Online Transfer to SAV ...2660 transaction#: 23745526399 02/18",
+        "Online Transfer to SAV ...2660 transaction#: 23738300221"
+      ],
+      "category": "Financial",
+      "subcategory": "Internal Transfers",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank Transfer",
+        "industry": "Financial Services",
+        "description": "Internal transfers between checking and savings accounts"
+      }
+    },
+    {
+      "clean_name": "Olis Nordlingaholt",
+      "original_names": [
+        "Olis Nordlingaholt"
+      ],
+      "category": "Transportation",
+      "subcategory": "Gas Station",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "PAYMENT TO CHASE CARD",
+      "original_names": [
+        "Payment to Chase card ending in 8652 02/14"
+      ],
+      "category": "Financial",
+      "subcategory": "Credit Card Payment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Credit Card Company",
+        "industry": "Financial Services",
+        "description": "Payments made to a Chase credit card"
+      }
+    },
+    {
+      "clean_name": "PARKA",
+      "original_names": [
+        "Parka"
+      ],
+      "category": "Travel",
+      "subcategory": "Parking Service",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Parking Service"
+      }
+    },
+    {
+      "clean_name": "PATEL BROTHERS OF SCHAUMB",
+      "original_names": [
+        "PATEL BROTHERS OF SCHAUMB"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Indian Grocery Store",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Indian Grocery Store"
+      }
+    },
+    {
+      "clean_name": "PV DOGGER AERO ELDORAD",
+      "original_names": [
+        "PV DOGGER AERO ELDORAD"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "RUSH STREET T3M-H1 B",
+      "original_names": [
+        "RUSH STREET T3M-H1 BCHICAGO"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Airport Bar",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Airport Bar",
+        "industry": "Food Service",
+        "description": "Rush Street Bar at O'Hare Airport Terminal 3"
+      }
+    },
+    {
+      "clean_name": "Reykjavik Fish",
+      "original_names": [
+        "Reykjavik Fish"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "SALON 21",
+      "original_names": [
+        "SALON 21"
+      ],
+      "category": "Personal Care",
+      "subcategory": "Hair Salon",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Hair Salon",
+        "industry": "Personal Services",
+        "description": "Hair salon and beauty services"
+      }
+    },
+    {
+      "clean_name": "SCHWAB BROKERAGE",
+      "original_names": [
+        "Schwab Brokerage Moneylink PPD ID: 9005586224"
+      ],
+      "category": "Financial",
+      "subcategory": "Investment Transfer",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Investment Brokerage",
+        "industry": "Financial Services",
+        "description": "Charles Schwab brokerage account transfers"
+      }
+    },
+    {
+      "clean_name": "SELJAVEITINGAR",
+      "original_names": [
+        "Seljaveitingar"
+      ],
+      "category": "Shopping",
+      "subcategory": "Uncategorized",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "SHELL OIL",
+      "original_names": [
+        "SHELL OIL 12680413015",
+        "SHELL OIL 57444084503"
+      ],
+      "category": "Transportation",
+      "subcategory": "Gas Station",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "SHERATON COLOMBO HOTEL",
+      "original_names": [
+        "SHERATON COLOMBO HOTEL"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "SHERWIN-WILLIAMS",
+      "original_names": [
+        "SHERWIN-WILLIAMS703011"
+      ],
+      "category": "Shopping",
+      "subcategory": "Home Improvement",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "SISARA WELNESS SPA",
+      "original_names": [
+        "SISARA WELNESS SPA"
+      ],
+      "category": "Healthcare",
+      "subcategory": "Spa Services",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "ST GEORGE TRUCKI DIRECT DEP",
+      "original_names": [
+        "ST GEORGE TRUCKI DIRECT DEP                 PPD ID: 9111111103"
+      ],
+      "category": "Income",
+      "subcategory": "Contract/Freelance Income",
+      "confidence_score": 92,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Trucking Company",
+        "industry": "Transportation",
+        "description": "Trucking services direct deposit payments"
+      }
+    },
+    {
+      "clean_name": "STATE FARM",
+      "original_names": [
+        "STATE FARM RO 27 CPC-CLIENT                 PPD ID: 9000313004"
+      ],
+      "category": "Insurance",
+      "subcategory": "Auto/Property Insurance",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Insurance Company",
+        "industry": "Insurance",
+        "description": "Auto and property insurance premiums"
+      }
+    },
+    {
+      "clean_name": "STATE OF ILLINOIS TAX REFUND",
+      "original_names": [
+        "State of Ill     ILSTTAXRFD                 PPD ID: 1376002057"
+      ],
+      "category": "Government",
+      "subcategory": "Tax Refund",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "State Government",
+        "industry": "Government",
+        "description": "Illinois state tax refund payment"
+      }
+    },
+    {
+      "clean_name": "SBARRO ICEMART",
+      "original_names": [
+        "Sbarro Icemart"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "TACO BELL",
+      "original_names": [
+        "TACO BELL #5514"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Fast Food",
+        "industry": "Food Service",
+        "description": "Taco Bell Hanover Park - Fast Food"
+      }
+    },
+    {
+      "clean_name": "TAJ MAHAL INDIAN RESTAU",
+      "original_names": [
+        "TAJ MAHAL INDIAN RESTAU"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Indian Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "TALAYS PIZZA",
+      "original_names": [
+        "Talays Pizza"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Pizza",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "TANDING CHOP HOUSE",
+      "original_names": [
+        "Tandoor Chop House"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "TARGET",
+      "original_names": [
+        "TARGET 00008383"
+      ],
+      "category": "Shopping",
+      "subcategory": "Department Store",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Department Store Chain",
+        "industry": "Retail Trade",
+        "description": "Target department store"
+      }
+    },
+    {
+      "clean_name": "TEJ ACADEMY",
+      "original_names": [
+        "Tej Academy of D ACH Debit"
+      ],
+      "category": "Education",
+      "subcategory": "Private School/Tutoring",
+      "confidence_score": 94,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Private Educational Institution",
+        "industry": "Education",
+        "description": "K-12 or specialized educational academy"
+      }
+    },
+    {
+      "clean_name": "THE TICKET WORLD",
+      "original_names": [
+        "THE TICKET WORLD"
+      ],
+      "category": "Entertainment",
+      "subcategory": "Ticket Sales",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "THE WESTIN MUMBAI GARD",
+      "original_names": [
+        "THE WESTIN MUMBAI GARD"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "THINGVELLIR BILASTAEDI",
+      "original_names": [
+        "Thingvellir bilastaedi"
+      ],
+      "category": "Entertainment",
+      "subcategory": "Uncategorized",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "TJMAXX",
+      "original_names": [
+        "TJMAXX #0613",
+        "TJMAXX #0481"
+      ],
+      "category": "Shopping",
+      "subcategory": "Discount Clothing Store",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Discount Retailer",
+        "industry": "Retail Trade",
+        "description": "T.J. Maxx off-price retailer selling brand name clothing and home goods"
+      }
+    },
+    {
+      "clean_name": "TMOBILE AUTO PAY",
+      "original_names": [
+        "TMOBILE*AUTO PAY 800-937-8997 WA Card 9114"
+      ],
+      "category": "Bills & Utilities",
+      "subcategory": "Mobile Phone",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Mobile Phone Carrier",
+        "industry": "Telecommunications",
+        "description": "T-Mobile wireless service payments"
+      }
+    },
+    {
+      "clean_name": "TOP TOYS",
+      "original_names": [
+        "TOP TOYS"
+      ],
+      "category": "Shopping",
+      "subcategory": "Toy Store",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "TRINET PAYROLL",
+      "original_names": [
+        "Trinet Payroll PPD ID: 8481304650"
+      ],
+      "category": "Income",
+      "subcategory": "Salary/Wages",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "HR/Payroll Services",
+        "industry": "Business Services",
+        "description": "TriNet payroll services - employer payroll processing"
+      }
+    },
+    {
+      "clean_name": "TURKISH AIRL",
+      "original_names": [
+        "TURKISH AIRL2352256922054",
+        "TURKISH AIRL2352255222849",
+        "TURKISH AIRL2352266854608",
+        "TURKISH AIRL2352265541798",
+        "TURKISH AIRL2352260476042",
+        "TURKISH AIRL2352260476037",
+        "TURKISH AIRL2352260476065",
+        "TURKISH AIRL2352260475435"
+      ],
+      "category": "Travel",
+      "subcategory": "Airline",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "UBER",
+      "original_names": [
+        "UBER"
+      ],
+      "category": "Transportation",
+      "subcategory": "Rideshare Service",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Transportation Service",
+        "industry": "Transportation",
+        "description": "Rideshare service providing on-demand transportation through mobile app platform"
+      }
+    },
+    {
+      "clean_name": "UIC PAVILION & FORUM",
+      "original_names": [
+        "UIC PAVILION & FORUMCHICAGO"
+      ],
+      "category": "Other",
+      "subcategory": "Uncategorized",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "VILLAGE OF CAROL STREAM",
+      "original_names": [
+        "Online Payment 24093948768 To VILLAGE OF CAROL STREAM 04/17",
+        "Online Payment 23401728831 To VILLAGE OF CAROL STREAM 02/18",
+        "Online Payment 24094225308 To VILLAGE OF CAROL STREAM 03/18",
+        "Online Payment 23765251597 To VILLAGE OF CAROL STREAM 03/18",
+        "Online Payment 23431029810 To VILLAGE OF CAROL STREAM 01/21",
+        "Online Payment 23088567934 To VILLAGE OF CAROL STREAM 01/16",
+        "VILLAGE OF CAROL VILL CS PPD ID: 1362510906"
+      ],
+      "category": "Government",
+      "subcategory": "Municipal Services/Taxes",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Municipal Government",
+        "industry": "Government",
+        "description": "Village of Carol Stream municipal payments"
+      }
+    },
+    {
+      "clean_name": "WESTIN FRONT OFFICE",
+      "original_names": [
+        "WESTIN FRONT OFFICE 6",
+        "WESTIN FRONT OFFICE 5"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "WESTIN SPA",
+      "original_names": [
+        "WESTIN SPA"
+      ],
+      "category": "Healthcare",
+      "subcategory": "Spa Services",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "WITHDRAWAL",
+      "original_names": [
+        "WITHDRAWAL"
+      ],
+      "category": "Financial",
+      "subcategory": "Bank Withdrawal",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank Withdrawal",
+        "industry": "Financial Services",
+        "description": "Cash withdrawal from savings account"
+      }
+    },
+    {
+      "clean_name": "WWW COSTCO COM",
+      "original_names": [
+        "WWW COSTCO COM"
+      ],
+      "category": "Shopping",
+      "subcategory": "Warehouse Club",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "XIANGS EHF.",
+      "original_names": [
+        "Xiangs ehf."
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "ZELLE PAYMENT FROM",
+      "original_names": [
+        "Zelle payment from AMI S PATEL",
+        "Zelle payment from ANKUSH KHANNA",
+        "Zelle payment from Bhavesh R Patel",
+        "Zelle payment from GHANSHYAM PATEL",
+        "Zelle payment from JIGNA SHAH",
+        "Zelle payment from KUNAL BHATT",
+        "Zelle payment from MITUL RAO",
+        "Zelle payment from Mitul H Rao",
+        "Zelle payment from NIRAV BHIMANI",
+        "Zelle payment from PRATIN BHATT",
+        "Zelle payment from PRIYA SHAH",
+        "Zelle payment from Prashant Thakker",
+        "Zelle payment from Rikin Gandhi",
+        "Zelle payment from SAHIL DALAL",
+        "Zelle payment from ZEPHYR AVIATION LLC"
+      ],
+      "category": "Financial",
+      "subcategory": "P2P Payments Received",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Digital Payment Service",
+        "industry": "Financial Services",
+        "description": "Peer-to-peer payments received via Zelle"
+      }
+    },
+    {
+      "clean_name": "ZELLE PAYMENT TO",
+      "original_names": [
+        "Zelle payment to Alpa",
+        "Zelle payment to Amit Pure",
+        "Zelle payment to Ami Patel",
+        "Zelle payment to Dinta",
+        "Zelle payment to Diane",
+        "Zelle payment to G A Landscaping",
+        "Zelle payment to Ghanshyam",
+        "Zelle payment to Jigar Desai",
+        "Zelle payment to Jose Ruben Lopez Gomez",
+        "Zelle payment to Louis Car Repair",
+        "Zelle payment to Namita Parikh",
+        "Zelle payment to Nigam Patel",
+        "Zelle payment to Paru",
+        "Zelle payment to Payal Shah",
+        "Zelle payment to Prashant Thakkar",
+        "Zelle payment to R&E VERA CLEANING SERVICES INC.",
+        "Zelle payment to Rafael",
+        "Zelle payment to Sahil Dalal",
+        "Zelle payment to Sami",
+        "Zelle payment to Zalak"
+      ],
+      "category": "Financial",
+      "subcategory": "P2P Payments Sent",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Digital Payment Service",
+        "industry": "Financial Services",
+        "description": "Peer-to-peer payments sent via Zelle"
+      }
+    },
+    {
+      "clean_name": "ZELLE PAYMENT TO",
+      "original_names": [
+        "Zelle payment to Jigar Desai 25477621631",
+        "Zelle payment to Ghanshyam JPM99bfocuqw"
+      ],
+      "category": "Financial",
+      "subcategory": "P2P Payments Sent",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Digital Payment Service",
+        "industry": "Financial Services",
+        "description": "Peer-to-peer payments sent via Zelle"
+      }
+    }
+  ]

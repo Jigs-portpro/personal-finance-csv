@@ -9,7 +9,8 @@ const transactionSchema = Joi.object({
 });
 
 const uploadSchema = Joi.object({
-  bank: Joi.string().valid('chase', 'amex', 'citi').required()
+  bank: Joi.string().valid('auto').default('auto'),
+  accountType: Joi.string().valid('checking', 'savings', 'credit_card', 'investment').default('checking')
 });
 
 const merchantUpdateSchema = Joi.object({
@@ -26,6 +27,8 @@ const merchantUpdateSchema = Joi.object({
     'Personal Care',
     'Income',
     'Transfers',
+    'Technology',
+    'Financial Services',
     'Other'
   ).optional(),
   subcategory: Joi.string().trim().min(1).optional(),
@@ -40,7 +43,7 @@ const merchantUpdateSchema = Joi.object({
 
 const paginationSchema = Joi.object({
   page: Joi.number().integer().min(1).default(1),
-  limit: Joi.number().integer().min(1).max(100).default(20),
+  limit: Joi.number().integer().min(1).max(50000).default(20),
   sort_by: Joi.string().optional(),
   sort_order: Joi.string().valid('asc', 'desc').default('desc')
 });

@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
+import multer from 'multer';
 
 import { connectDB } from './utils/database.js';
 
@@ -28,8 +29,8 @@ app.use(cors({
 
 app.use(morgan('combined'));
 
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 app.get('/health', (req, res) => {
   res.json({
@@ -61,7 +62,7 @@ app.use((error, req, res, next) => {
     if (error.code === 'LIMIT_FILE_SIZE') {
       return res.status(400).json({
         success: false,
-        message: 'File size too large. Maximum size is 10MB.'
+        message: 'File size too large. Maximum size is 50MB.'
       });
     }
   }
@@ -101,6 +102,11 @@ const startServer = async () => {
       console.log(`📈 Analytics endpoint: http://localhost:${PORT}/api/analytics`);
       console.log(`🔄 Subscriptions endpoint: http://localhost:${PORT}/api/subscriptions`);
     });
+
+    // Increase timeout for large CSV files (1000s of transactions)
+    server.timeout = 1800000; // 30 minutes for large files
+    server.keepAliveTimeout = 120000; // 2 minutes
+    server.headersTimeout = 125000; // 2 minutes 5 seconds
 
     const gracefulShutdown = () => {
       console.log('Received shutdown signal. Gracefully shutting down...');

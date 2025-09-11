@@ -8,29 +8,38 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "seed": "node src/scripts/seedMerchants.js",
+    "clear-transactions": "node src/scripts/clearTransactions.js",
+    "clear-merchants": "node src/scripts/clearMerchants.js",
+    "cleanup-merchants": "node src/scripts/cleanupMerchants.js",
     "test": "jest"
   },
   "dependencies": {
-    "express": "^4.18.2",
-    "cors": "^2.8.5",
-    "dotenv": "^16.3.1",
-    "mongoose": "^8.0.3",
-    "openai": "^4.20.1",
-    "csv-parser": "^3.0.0",
-    "multer": "^1.4.5-lts.1",
-    "string-similarity": "^4.0.4",
-    "date-fns": "^2.30.0",
     "bcrypt": "^5.1.1",
-    "jsonwebtoken": "^9.0.2",
-    "joi": "^17.11.0",
+    "cors": "^2.8.5",
+    "csv-parser": "^3.0.0",
+    "date-fns": "^2.30.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
     "helmet": "^7.1.0",
-    "morgan": "^1.10.0"
+    "joi": "^17.11.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.3",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^4.20.1",
+    "string-similarity": "^4.0.4",
+    "uuid": "^13.0.0"
   },
   "devDependencies": {
-    "nodemon": "^3.0.2",
-    "jest": "^29.7.0"
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2"
   },
-  "keywords": ["finance", "csv", "categorization", "api"],
+  "keywords": [
+    "finance",
+    "csv",
+    "categorization",
+    "api"
+  ],
   "author": "",
   "license": "MIT"
 }

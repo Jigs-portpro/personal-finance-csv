@@ -6,8 +6,15 @@ const router = express.Router();
 
 router.get('/', async (req, res) => {
   try {
-    const pagination = validatePagination(req.query);
-    const filters = validateTransactionFilters(req.query);
+    // Separate pagination and filter parameters
+    const { page, limit, sort_by, sort_order, ...filterParams } = req.query;
+    const paginationParams = { page, limit, sort_by, sort_order };
+    
+    console.log('📊 Pagination params:', paginationParams);
+    console.log('🔍 Filter params:', filterParams);
+    
+    const pagination = validatePagination(paginationParams);
+    const filters = validateTransactionFilters(filterParams);
     
     const query = {};
     
@@ -56,7 +63,6 @@ router.get('/', async (req, res) => {
 
     const [transactions, totalCount] = await Promise.all([
       Transaction.find(query)
-        .populate('merchant_id')
         .sort(sortObj)
         .skip(skip)
         .limit(pagination.limit)
@@ -89,7 +95,7 @@ router.get('/:id', async (req, res) => {
   try {
     const transaction = await Transaction.findOne({ 
       transaction_id: req.params.id 
-    }).populate('merchant_id').lean();
+    }).lean();
 
     if (!transaction) {
       return res.status(404).json({

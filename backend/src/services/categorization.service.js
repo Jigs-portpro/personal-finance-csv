@@ -7,7 +7,7 @@ import openaiService from '../utils/openai.js';
 class CategorizationService {
   constructor() {
     this.confidenceThreshold = 95;
-    this.fuzzyMatchThreshold = 0.8;
+    this.fuzzyMatchThreshold = 0.6; // Lower threshold to reuse more existing merchants
     this.merchantCache = new Map();
     this.lastCacheRefresh = 0;
     this.cacheRefreshInterval = 5 * 60 * 1000; // 5 minutes
@@ -15,8 +15,19 @@ class CategorizationService {
 
   async categorizeTransaction(transactionData) {
     try {
+      const description = transactionData.description || transactionData.original_description;
+      if (!description) {
+        return this.getFallbackCategorization('Unknown Transaction');
+      }
+      
+      // First check if this should get smart account-aware categorization
+      const smartCategorization = this.getAccountAwareCategorization(transactionData);
+      if (smartCategorization) {
+        return smartCategorization;
+      }
+      
       const merchantResult = await this.identifyMerchant(
-        transactionData.description,
+        description,
         transactionData.amount
       );
 
@@ -27,43 +38,134 @@ class CategorizationService {
         merchant_id: merchantResult.merchant_id,
         category,
         subcategory,
-        cleaned_description: merchantResult.clean_name || this.cleanDescription(transactionData.description),
+        cleaned_description: merchantResult.clean_name || this.cleanDescription(description),
         confidence: merchantResult.confidence || 50,
         method: merchantResult.method || 'fallback'
       };
     } catch (error) {
       console.error('Categorization error:', error);
-      return this.getFallbackCategorization(transactionData.description);
+      return this.getFallbackCategorization(description || 'Unknown Transaction');
     }
+  }
+
+  // Smart account-aware categorization for transfers and internal transactions
+  getAccountAwareCategorization(transactionData) {
+    const description = (transactionData.description || transactionData.original_description || '').toLowerCase();
+    const amount = transactionData.amount || 0;
+    const accountType = transactionData.account_type || 'checking';
+
+    // Credit Card Payments (from bank accounts)
+    if (['checking', 'savings'].includes(accountType) && amount < 0) {
+      if (description.includes('citi') || description.includes('citibank')) {
+        return this.createSmartCategorization('CITIBANK', 'Bills & Utilities', 'Credit Card Payment', 95);
+      }
+      if (description.includes('chase') && description.includes('payment')) {
+        return this.createSmartCategorization('CHASE PAYMENT', 'Bills & Utilities', 'Credit Card Payment', 95);
+      }
+      if (description.includes('capital one') || description.includes('capitalone')) {
+        return this.createSmartCategorization('CAPITAL ONE PAYMENT', 'Bills & Utilities', 'Credit Card Payment', 95);
+      }
+      if (description.includes('discover') && description.includes('payment')) {
+        return this.createSmartCategorization('DISCOVER PAYMENT', 'Bills & Utilities', 'Credit Card Payment', 95);
+      }
+      if (description.includes('amex') || description.includes('american express')) {
+        return this.createSmartCategorization('AMERICAN EXPRESS PAYMENT', 'Bills & Utilities', 'Credit Card Payment', 95);
+      }
+    }
+
+    // Internal Transfers
+    if (description.includes('transfer to') || description.includes('transfer from') || 
+        description.includes('online transfer') || description.includes('internal transfer')) {
+      return this.createSmartCategorization('INTERNAL TRANSFER', 'Transfers', 'Internal Transfers', 100);
+    }
+
+    // P2P Payments (Zelle, Venmo, etc.)
+    if (description.includes('zelle') || description.includes('venmo') || description.includes('paypal')) {
+      if (amount < 0) {
+        return this.createSmartCategorization('P2P PAYMENT SENT', 'Transfers', 'P2P Payments Sent', 95);
+      } else {
+        return this.createSmartCategorization('P2P PAYMENT RECEIVED', 'Transfers', 'P2P Payments Received', 95);
+      }
+    }
+
+    // ATM/Cash Withdrawals
+    if (description.includes('atm') || description.includes('cash withdrawal')) {
+      return this.createSmartCategorization('ATM WITHDRAWAL', 'Transfers', 'ATM/Cash Withdrawal', 95);
+    }
+
+    // Check Cashing
+    if (description.includes('check') && (description.includes('deposit') || description.includes('payment'))) {
+      return this.createSmartCategorization('CHECK PAYMENT', 'Transfers', 'Check Cashing', 95);
+    }
+
+    // Insurance Payments (move to Bills & Utilities)
+    if (description.includes('insurance') || description.includes('life') || 
+        description.includes('auto') || description.includes('property')) {
+      if (description.includes('life')) {
+        return this.createSmartCategorization(this.cleanDescription(description), 'Bills & Utilities', 'Life Insurance', 90);
+      }
+      if (description.includes('auto') || description.includes('property')) {
+        return this.createSmartCategorization(this.cleanDescription(description), 'Bills & Utilities', 'Auto/Property Insurance', 90);
+      }
+    }
+
+    // College/Education Savings
+    if (description.includes('college') || description.includes('529') || description.includes('education')) {
+      return this.createSmartCategorization(this.cleanDescription(description), 'Transfers', 'College Savings Plan', 95);
+    }
+
+    return null; // Let normal categorization handle it
+  }
+
+  createSmartCategorization(cleanedName, category, subcategory, confidence) {
+    return {
+      merchant_id: uuidv4(),
+      category,
+      subcategory,
+      cleaned_description: cleanedName,
+      confidence,
+      method: 'smart_categorization'
+    };
   }
 
   async identifyMerchant(description, amount = null) {
     const cleanedName = this.cleanDescription(description);
     
+    // Step 1: Try exact match with our existing merchants
     let merchant = await this.findExactMatch(cleanedName);
     if (merchant && merchant.confidence_score >= this.confidenceThreshold) {
+      console.log(`✅ Exact match found: ${merchant.clean_name}`);
       return this.formatMerchantResult(merchant, 'exact_match', merchant.confidence_score);
     }
 
+    // Step 2: Try fuzzy match with our existing merchants  
     merchant = await this.findFuzzyMatch(cleanedName);
     if (merchant && merchant.similarity >= this.fuzzyMatchThreshold) {
       const confidenceScore = Math.round(merchant.similarity * 100);
-      if (confidenceScore >= this.confidenceThreshold) {
-        await this.updateMerchantWithNewName(merchant, cleanedName);
-        return this.formatMerchantResult(merchant, 'fuzzy_match', confidenceScore);
-      }
+      console.log(`🔍 Fuzzy match found: ${merchant.clean_name} (${confidenceScore}% similarity)`);
+      
+      // Even if confidence is lower, use existing merchant rather than creating new ones
+      await this.updateMerchantWithNewName(merchant, cleanedName);
+      return this.formatMerchantResult(merchant, 'fuzzy_match', confidenceScore);
     }
 
+    // Step 3: Only use OpenAI as last resort for completely new merchants
+    console.log(`🤖 No existing merchant match found, using OpenAI for: ${cleanedName}`);
     const openaiResult = await this.getOpenAICategorization(cleanedName, description);
-    if (openaiResult && openaiResult.confidence >= this.confidenceThreshold) {
+    if (openaiResult && openaiResult.confidence >= 70) { // Lower threshold since we already have good data
       const newMerchant = await this.createMerchantFromOpenAI(openaiResult, cleanedName, description);
       return this.formatMerchantResult(newMerchant, 'openai', openaiResult.confidence);
     }
 
+    // Step 4: Fallback - but still prefer existing low-confidence matches over creating new ones
     if (merchant) {
-      return this.formatMerchantResult(merchant, 'fuzzy_match', Math.round(merchant.similarity * 100));
+      console.log(`📝 Using low-confidence existing merchant: ${merchant.clean_name}`);
+      await this.updateMerchantWithNewName(merchant, cleanedName);
+      return this.formatMerchantResult(merchant, 'fuzzy_match_low', Math.round(merchant.similarity * 100));
     }
 
+    // Step 5: Last resort - create fallback merchant
+    console.log(`⚠️  Creating fallback merchant for: ${cleanedName}`);
     const fallbackMerchant = await this.createFallbackMerchant(cleanedName, description);
     return this.formatMerchantResult(fallbackMerchant, 'fallback', 50);
   }
@@ -234,6 +336,10 @@ class CategorizationService {
   }
 
   getFallbackCategorization(description) {
+    if (!description || typeof description !== 'string') {
+      return { category: 'Other', subcategory: 'Miscellaneous', confidence: 30, method: 'fallback' };
+    }
+    
     const lowerDesc = description.toLowerCase();
     
     if (lowerDesc.includes('grocery') || lowerDesc.includes('market') || lowerDesc.includes('food')) {

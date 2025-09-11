@@ -5,38 +5,10 @@ import { v4 as uuidv4 } from 'uuid';
 import Transaction from '../models/transaction.model.js';
 import Subscription from '../models/subscription.model.js';
 import categorizationService from './categorization.service.js';
+import csvAnalyzer from './csvAnalyzer.service.js';
 import { validateCSVRow } from '../utils/validators.js';
 
-const BANK_FORMATS = {
-  chase: {
-    bank: 'chase',
-    date_column: 'Transaction Date',
-    description_column: 'Description',
-    amount_column: 'Amount',
-    account_column: 'Type',
-    date_format: 'MM/dd/yyyy',
-    amount_format: 'positive_negative'
-  },
-  amex: {
-    bank: 'amex',
-    date_column: 'Date',
-    description_column: 'Description',
-    amount_column: 'Amount',
-    reference_column: 'Reference',
-    date_format: 'MM/dd/yyyy',
-    amount_format: 'positive_negative'
-  },
-  citi: {
-    bank: 'citi',
-    date_column: 'Date',
-    description_column: 'Description',
-    amount_column: 'Debit',
-    credit_column: 'Credit',
-    account_column: 'Status',
-    date_format: 'MM/dd/yyyy',
-    amount_format: 'debit_credit'
-  }
-};
+// All formats are now dynamically detected by AI - no hard-coding needed!
 
 class CSVProcessorService {
   constructor() {
@@ -44,30 +16,45 @@ class CSVProcessorService {
     this.duplicate_count = 0;
     this.error_count = 0;
     this.errors = [];
-    this.batch_size = 100;
+    this.batch_size = 250; // Larger batches for faster processing of big files
   }
 
-  async processCSVFile(filePath, bankType) {
+  async processCSVFile(filePath, bankType = 'auto', accountType = 'checking') {
     this.resetCounters();
     
     try {
-      const bankFormat = BANK_FORMATS[bankType.toLowerCase()];
-      if (!bankFormat) {
-        throw new Error(`Unsupported bank format: ${bankType}`);
-      }
+      // Always use AI-powered format detection
+      console.log('🤖 Using AI-powered CSV format detection...');
+      const detectedFormat = await csvAnalyzer.analyzeCSVStructure(filePath);
+      const bankFormat = csvAnalyzer.createDynamicFormat(detectedFormat);
+      
+      console.log(`🎯 AI detected format: ${bankFormat.bank} (confidence: ${bankFormat.confidence}%)`);
+      console.log(`📋 Format details: ${bankFormat.reasoning}`);
 
-      const rawTransactions = await this.parseCSVFile(filePath, bankFormat);
+      const rawTransactions = await this.parseCSVFile(filePath, bankFormat, accountType);
       const processedTransactions = await this.processTransactionsBatch(rawTransactions, bankFormat);
       
       await this.detectRecurringPayments();
       
       return {
         success: true,
-        message: `Successfully processed ${this.processed_count} transactions`,
+        message: `Successfully processed ${this.processed_count} transactions (AI-detected format: ${bankFormat.detected_bank || bankFormat.bank})`,
         processed_count: this.processed_count,
         duplicate_count: this.duplicate_count,
         error_count: this.error_count,
-        errors: this.errors
+        errors: this.errors,
+        detected_format: {
+          bank: bankFormat.detected_bank || bankFormat.bank,
+          confidence: bankFormat.confidence,
+          reasoning: bankFormat.reasoning,
+          columns_detected: {
+            date: bankFormat.date_column,
+            description: bankFormat.description_column,
+            amount: bankFormat.amount_column,
+            credit: bankFormat.credit_column,
+            account: bankFormat.account_column
+          }
+        }
       };
     } catch (error) {
       console.error('CSV processing error:', error);
@@ -82,7 +69,7 @@ class CSVProcessorService {
     }
   }
 
-  async parseCSVFile(filePath, bankFormat) {
+  async parseCSVFile(filePath, bankFormat, accountType = 'checking') {
     return new Promise((resolve, reject) => {
       const transactions = [];
       
@@ -91,7 +78,7 @@ class CSVProcessorService {
         .on('data', (row) => {
           try {
             validateCSVRow(row, bankFormat);
-            const parsedTransaction = this.parseTransactionRow(row, bankFormat);
+            const parsedTransaction = this.parseTransactionRow(row, bankFormat, accountType);
             transactions.push(parsedTransaction);
           } catch (error) {
             this.error_count++;
@@ -107,10 +94,9 @@ class CSVProcessorService {
     });
   }
 
-  parseTransactionRow(row, bankFormat) {
+  parseTransactionRow(row, bankFormat, accountType = 'checking') {
     const dateStr = row[bankFormat.date_column];
     const description = row[bankFormat.description_column].trim();
-    const accountType = row[bankFormat.account_column] || 'Unknown';
     
     let amount = 0;
     let isIncome = false;
@@ -168,15 +154,29 @@ class CSVProcessorService {
 
   async processTransactionsBatch(rawTransactions, bankFormat) {
     const processedTransactions = [];
+    const totalBatches = Math.ceil(rawTransactions.length / this.batch_size);
+    
+    console.log(`📦 Processing ${rawTransactions.length} transactions in ${totalBatches} batches of ${this.batch_size}...`);
     
     for (let i = 0; i < rawTransactions.length; i += this.batch_size) {
+      const currentBatch = Math.ceil((i + 1) / this.batch_size);
       const batch = rawTransactions.slice(i, i + this.batch_size);
+      
+      console.log(`⚡ Processing batch ${currentBatch}/${totalBatches} (${batch.length} transactions)...`);
+      const startTime = Date.now();
+      
       const batchResults = await this.processBatch(batch);
       processedTransactions.push(...batchResults);
       
-      console.log(`Processed batch ${Math.ceil((i + 1) / this.batch_size)} of ${Math.ceil(rawTransactions.length / this.batch_size)}`);
+      const batchTime = Date.now() - startTime;
+      const avgTimePerTransaction = batchTime / batch.length;
+      const remainingTransactions = rawTransactions.length - (i + batch.length);
+      const estimatedTimeRemaining = Math.round((remainingTransactions * avgTimePerTransaction) / 1000);
+      
+      console.log(`✅ Batch ${currentBatch}/${totalBatches} complete (${batchTime}ms) - ETA: ${estimatedTimeRemaining}s remaining`);
     }
     
+    console.log(`🎯 All ${rawTransactions.length} transactions processed! Final stats: ${this.processed_count} processed, ${this.duplicate_count} duplicates, ${this.error_count} errors`);
     return processedTransactions;
   }
 

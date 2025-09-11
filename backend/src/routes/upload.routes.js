@@ -33,11 +33,11 @@ const upload = multer({
   storage: storage,
   fileFilter: fileFilter,
   limits: {
-    fileSize: 10 * 1024 * 1024 // 10MB limit
+    fileSize: 50 * 1024 * 1024 // 50MB limit for large transaction files
   }
 });
 
-router.post('/', upload.single('csvFile'), async (req, res) => {
+router.post('/', upload.single('file'), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({
@@ -46,11 +46,11 @@ router.post('/', upload.single('csvFile'), async (req, res) => {
       });
     }
 
-    const { bank } = validateUploadParams(req.body);
+    const { bank, accountType } = validateUploadParams(req.body);
     
-    console.log(`Processing CSV file: ${req.file.filename} for bank: ${bank}`);
+    console.log(`Processing CSV file: ${req.file.filename} with AI-powered format detection for ${accountType} account`);
     
-    const result = await csvProcessor.processCSVFile(req.file.path, bank);
+    const result = await csvProcessor.processCSVFile(req.file.path, bank, accountType);
     
     fs.unlinkSync(req.file.path);
     
@@ -80,31 +80,18 @@ router.post('/', upload.single('csvFile'), async (req, res) => {
 router.get('/formats', (req, res) => {
   const supportedFormats = [
     {
-      bank: 'chase',
-      name: 'Chase Bank',
-      required_columns: ['Transaction Date', 'Description', 'Amount', 'Type'],
-      date_format: 'MM/dd/yyyy',
-      description: 'Chase Bank CSV export format'
-    },
-    {
-      bank: 'amex',
-      name: 'American Express',
-      required_columns: ['Date', 'Description', 'Amount'],
-      date_format: 'MM/dd/yyyy',
-      description: 'American Express CSV export format'
-    },
-    {
-      bank: 'citi',
-      name: 'Citibank',
-      required_columns: ['Date', 'Description', 'Debit', 'Credit'],
-      date_format: 'MM/dd/yyyy',
-      description: 'Citibank CSV export format'
+      bank: 'auto',
+      name: '🤖 AI Smart Detection',
+      required_columns: ['Any CSV format will work'],
+      date_format: 'Auto-detected',
+      description: 'Our AI automatically detects and processes any bank CSV format - Chase, Bank of America, Wells Fargo, Amex, Citi, credit unions, and more. No configuration needed!'
     }
   ];
 
   res.json({
     success: true,
-    data: supportedFormats
+    data: supportedFormats,
+    message: 'Upload any CSV from any financial institution - our AI will figure out the format automatically!'
   });
 });
 

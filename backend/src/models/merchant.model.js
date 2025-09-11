@@ -39,6 +39,8 @@ const merchantSchema = new mongoose.Schema({
       'Personal Care',
       'Income',
       'Transfers',
+      'Technology',
+      'Financial Services',
       'Other'
     ],
     index: true
@@ -46,6 +48,7 @@ const merchantSchema = new mongoose.Schema({
   subcategory: {
     type: String,
     required: true,
+    trim: true,
     index: true
   },
   confidence_score: {
@@ -64,7 +67,7 @@ const merchantSchema = new mongoose.Schema({
   classification_method: {
     type: String,
     required: true,
-    enum: ['openai', 'fuzzy_match', 'exact_match', 'manual'],
+    enum: ['openai', 'fuzzy_match', 'exact_match', 'manual', 'fallback'],
     index: true
   },
   match_patterns: [{

@@ -12,7 +12,7 @@ export interface Merchant {
     address?: string;
     business_type?: string;
   };
-  classification_method: 'openai' | 'fuzzy_match' | 'exact_match' | 'manual';
+  classification_method: 'openai' | 'fuzzy_match' | 'exact_match' | 'manual' | 'fallback';
   match_patterns: string[];
   created_at: Date;
   updated_at: Date;
@@ -77,7 +77,7 @@ export interface CategorizationResult {
   category: string;
   subcategory: string;
   confidence: number;
-  method: 'openai' | 'fuzzy_match' | 'exact_match';
+  method: 'openai' | 'fuzzy_match' | 'exact_match' | 'manual' | 'fallback';
   merchant_id?: string;
 }
 
@@ -216,23 +216,30 @@ export const CATEGORIES = [
   'Personal Care',
   'Income',
   'Transfers',
+  'Technology',
+  'Financial Services',
   'Other'
 ] as const;
 
+// Note: Subcategories are now flexible and AI-generated
+// This is kept for backward compatibility but should not be used as restrictive validation
 export const SUBCATEGORIES = {
-  'Food & Dining': ['Restaurants', 'Fast Food', 'Groceries', 'Coffee & Tea', 'Alcohol & Bars'],
-  'Transportation': ['Gas & Fuel', 'Parking', 'Public Transportation', 'Ride Share', 'Auto Insurance'],
-  'Shopping': ['Clothing', 'Electronics', 'Home Improvement', 'Online Shopping', 'Department Stores'],
-  'Entertainment': ['Movies & TV', 'Music', 'Games', 'Sports', 'Hobbies'],
-  'Bills & Utilities': ['Phone', 'Internet', 'Electricity', 'Gas', 'Water', 'Insurance'],
-  'Healthcare': ['Doctor', 'Pharmacy', 'Dental', 'Vision', 'Medical Insurance'],
-  'Travel': ['Flights', 'Hotels', 'Rental Cars', 'Travel Insurance', 'Vacation'],
-  'Education': ['Tuition', 'Books & Supplies', 'Online Courses', 'Training'],
-  'Personal Care': ['Hair Care', 'Cosmetics', 'Gym & Fitness', 'Spa & Massage'],
-  'Income': ['Salary', 'Freelance', 'Investment', 'Refunds', 'Bonus'],
-  'Transfers': ['Bank Transfer', 'Credit Card Payment', 'Savings', 'Investment Transfer'],
-  'Other': ['Fees', 'Taxes', 'Donations', 'Gifts', 'Miscellaneous']
+  'Food & Dining': ['Restaurant', 'Fast Food', 'Grocery', 'Coffee Shop', 'Bar', 'Pizza', 'Takeout', 'Bakery', 'Ice Cream'],
+  'Transportation': ['Gas Station', 'Rideshare', 'Public Transit', 'Taxi', 'Car Rental', 'Airline', 'Parking', 'Tolls', 'Auto Parts'],
+  'Shopping': ['Department Store', 'Clothing', 'Electronics', 'Home Improvement', 'Online Shopping', 'Sporting Goods', 'Books', 'Toys'],
+  'Entertainment': ['Movies', 'Streaming Service', 'Music', 'Games', 'Sports Event', 'Concert', 'Theater', 'Hobbies'],
+  'Bills & Utilities': ['Electric', 'Gas', 'Water', 'Internet', 'Phone', 'Cable TV', 'Insurance', 'Mortgage', 'Rent'],
+  'Healthcare': ['Doctor', 'Dentist', 'Pharmacy', 'Hospital', 'Specialist', 'Physical Therapy', 'Vision Care', 'Lab Tests'],
+  'Travel': ['Hotel', 'Flight', 'Car Rental', 'Travel Insurance', 'Luggage', 'Travel Agent', 'Vacation Rental', 'Cruise'],
+  'Education': ['Tuition', 'Books', 'School Supplies', 'Training', 'Certification', 'Online Courses', 'Workshops'],
+  'Personal Care': ['Hair Salon', 'Spa', 'Gym', 'Fitness', 'Massage', 'Nail Salon', 'Skincare', 'Wellness'],
+  'Income': ['Salary', 'Freelance', 'Investment', 'Business Income', 'Rental Income', 'Dividends', 'Interest', 'Refund'],
+  'Transfers': ['Bank Transfer', 'Credit Card Payment', 'Savings Transfer', 'Investment Transfer', 'Wire Transfer', 'Payment App'],
+  'Technology': ['Software Subscription', 'Cloud Service', 'IT Services', 'Hardware', 'Mobile Apps', 'AI Services', 'Web Hosting'],
+  'Financial Services': ['Banking Fees', 'Investment Fees', 'Credit Card Fee', 'Loan Payment', 'Insurance Premium', 'Tax Preparation'],
+  'Other': ['Fees', 'Taxes', 'Donations', 'Gifts', 'Government', 'Miscellaneous', 'Unknown']
 } as const;
 
 export type Category = typeof CATEGORIES[number];
-export type Subcategory = typeof SUBCATEGORIES[keyof typeof SUBCATEGORIES][number];
+// Subcategory is now flexible string type since AI can generate any appropriate subcategory
+export type Subcategory = string;

@@ -1,209 +1,36 @@
 import { connectDB, disconnectDB } from '../utils/database.js';
 import Merchant from '../models/merchant.model.js';
 import { v4 as uuidv4 } from 'uuid';
+import fs from 'fs';
+import path from 'path';
+import { batchClassifyMerchants } from '../services/merchantClassification.service.js';
 
-const sampleMerchants = [
-  // Food & Dining
-  {
-    clean_name: 'McDonald\'s',
-    original_names: ['MCDONALD\'S #1234', 'MCDONALDS', 'MCD 1234'],
-    category: 'Food & Dining',
-    subcategory: 'Fast Food',
-    confidence_score: 98,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Fast Food Restaurant'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bmcdonald', '\\bmcd\\b']
-  },
-  {
-    clean_name: 'Starbucks',
-    original_names: ['STARBUCKS #2345', 'STARBUCKS COFFEE', 'SBX 2345'],
-    category: 'Food & Dining',
-    subcategory: 'Coffee & Tea',
-    confidence_score: 97,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Coffee Shop'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bstarbucks', '\\bsbx\\b']
-  },
-  {
-    clean_name: 'Whole Foods Market',
-    original_names: ['WHOLE FOODS MKT', 'WFM #123', 'WHOLEFOODS'],
-    category: 'Food & Dining',
-    subcategory: 'Groceries',
-    confidence_score: 96,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Grocery Store'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bwhole foods', '\\bwfm\\b']
-  },
-
-  // Transportation
-  {
-    clean_name: 'Shell Gas Station',
-    original_names: ['SHELL OIL', 'SHELL #5678', 'SHELL GAS'],
-    category: 'Transportation',
-    subcategory: 'Gas & Fuel',
-    confidence_score: 95,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Gas Station'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bshell\\b']
-  },
-  {
-    clean_name: 'Uber',
-    original_names: ['UBER TRIP', 'UBER *TRIP', 'UBER BV'],
-    category: 'Transportation',
-    subcategory: 'Ride Share',
-    confidence_score: 99,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Ride Share Service'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\buber\\b']
-  },
-
-  // Shopping
-  {
-    clean_name: 'Amazon',
-    original_names: ['AMAZON.COM', 'AMZN MKTP US', 'AMAZON WEB SERVICES'],
-    category: 'Shopping',
-    subcategory: 'Online Shopping',
-    confidence_score: 98,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Online Marketplace',
-      website: 'https://amazon.com'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bamazon', '\\bamzn\\b']
-  },
-  {
-    clean_name: 'Target',
-    original_names: ['TARGET T-1234', 'TARGET STORE', 'TGT #1234'],
-    category: 'Shopping',
-    subcategory: 'Department Stores',
-    confidence_score: 96,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Department Store'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\btarget\\b', '\\btgt\\b']
-  },
-
-  // Bills & Utilities
-  {
-    clean_name: 'Electric Company',
-    original_names: ['PG&E', 'PACIFIC GAS ELEC', 'ELECTRIC BILL'],
-    category: 'Bills & Utilities',
-    subcategory: 'Electricity',
-    confidence_score: 94,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Utility Company'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bpg&e', '\\belectric']
-  },
-  {
-    clean_name: 'Verizon',
-    original_names: ['VERIZON WIRELESS', 'VZWRLSS', 'VZW'],
-    category: 'Bills & Utilities',
-    subcategory: 'Phone',
-    confidence_score: 97,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Telecommunications'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bverizon', '\\bvzw']
-  },
-
-  // Entertainment
-  {
-    clean_name: 'Netflix',
-    original_names: ['NETFLIX.COM', 'NETFLIX STREAMING'],
-    category: 'Entertainment',
-    subcategory: 'Movies & TV',
-    confidence_score: 99,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Streaming Service',
-      website: 'https://netflix.com'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bnetflix']
-  },
-  {
-    clean_name: 'Spotify',
-    original_names: ['SPOTIFY USA', 'SPOTIFY PREMIUM'],
-    category: 'Entertainment',
-    subcategory: 'Music',
-    confidence_score: 98,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Music Streaming',
-      website: 'https://spotify.com'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bspotify']
-  },
-
-  // Healthcare
-  {
-    clean_name: 'CVS Pharmacy',
-    original_names: ['CVS #9876', 'CVS PHARMACY', 'CVS/PHARMACY'],
-    category: 'Healthcare',
-    subcategory: 'Pharmacy',
-    confidence_score: 96,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Pharmacy'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bcvs\\b']
-  },
-
-  // Personal Care
-  {
-    clean_name: 'Planet Fitness',
-    original_names: ['PLANET FITNESS', 'PF #123'],
-    category: 'Personal Care',
-    subcategory: 'Gym & Fitness',
-    confidence_score: 95,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Gym'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bplanet fitness', '\\bpf\\s+\\d']
-  },
-
-  // Income
-  {
-    clean_name: 'Employer Direct Deposit',
-    original_names: ['DIRECT DEPOSIT', 'DD EMPLOYER', 'PAYROLL'],
-    category: 'Income',
-    subcategory: 'Salary',
-    confidence_score: 90,
-    user_verified: true,
-    merchant_info: {
-      business_type: 'Employment Income'
-    },
-    classification_method: 'manual',
-    match_patterns: ['\\bdirect deposit', '\\bpayroll']
+const loadMerchantsFromFiles = () => {
+  const merchantsDir = '/Users/jigar/Code/Hobby/personal-finance-csv/files';
+  const allMerchants = [];
+  
+  try {
+    const files = fs.readdirSync(merchantsDir);
+    const jsonFiles = files.filter(file => file.endsWith('.json'));
+    
+    console.log(`📁 Found ${jsonFiles.length} merchant JSON files`);
+    
+    for (const file of jsonFiles) {
+      const filePath = path.join(merchantsDir, file);
+      const fileContent = fs.readFileSync(filePath, 'utf8');
+      const merchants = JSON.parse(fileContent);
+      
+      console.log(`  📄 ${file}: ${merchants.length} merchants`);
+      allMerchants.push(...merchants);
+    }
+    
+    console.log(`📊 Total merchants loaded: ${allMerchants.length}`);
+    return allMerchants;
+  } catch (error) {
+    console.error('❌ Error loading merchant files:', error);
+    throw error;
   }
-];
+};
 
 const seedMerchants = async () => {
   try {
@@ -212,18 +39,115 @@ const seedMerchants = async () => {
     await connectDB();
     console.log('✅ Connected to database');
 
-    await Merchant.deleteMany({});
-    console.log('🗑️  Cleared existing merchants');
+    // Load merchants from JSON files
+    const loadedMerchants = loadMerchantsFromFiles();
+    
+    // Remove duplicates based on clean_name
+    const uniqueMerchants = [];
+    const seenNames = new Set();
+    
+    for (const merchant of loadedMerchants) {
+      if (!seenNames.has(merchant.clean_name)) {
+        seenNames.add(merchant.clean_name);
+        uniqueMerchants.push(merchant);
+      } else {
+        console.log(`⚠️  Skipping duplicate merchant: ${merchant.clean_name}`);
+      }
+    }
+    
+    console.log(`🔍 Removed ${loadedMerchants.length - uniqueMerchants.length} duplicates`);
+    console.log(`📊 Processing ${uniqueMerchants.length} unique merchants`);
 
-    const merchantsToInsert = sampleMerchants.map(merchant => ({
-      ...merchant,
-      merchant_id: uuidv4(),
-      created_at: new Date(),
-      updated_at: new Date()
-    }));
+    // Database is already clean, proceeding with fresh import
+    console.log('🆕 Fresh database - starting clean import');
+    
+    console.log(`💾 ${uniqueMerchants.length} merchants to insert`);
+
+    if (uniqueMerchants.length === 0) {
+      console.log('ℹ️  No merchants to insert');
+      return;
+    }
+
+    // Use smart LLM classification for merchants that need it most
+    console.log('🤖 Starting smart AI-powered merchant classification...');
+    
+    // Prioritize merchants that need LLM classification
+    const merchantsNeedingAI = uniqueMerchants.filter(merchant => {
+      return !merchant.category || 
+             !merchant.subcategory || 
+             merchant.confidence_score < 85 ||
+             ['Technology', 'Financial Services', 'Other'].includes(merchant.category) ||
+             merchant.subcategory === 'Uncategorized';
+    });
+    
+    console.log(`🔍 Found ${merchantsNeedingAI.length} merchants that need AI classification`);
+    console.log(`📊 ${uniqueMerchants.length - merchantsNeedingAI.length} merchants will use existing classification`);
+    
+    let classifiedMerchants = [...uniqueMerchants];
+    
+    if (merchantsNeedingAI.length > 0) {
+      try {
+        const aiClassifiedMerchants = await batchClassifyMerchants(merchantsNeedingAI, {
+          batchSize: 5,
+          delayMs: 1500 // Respect rate limits
+        });
+        
+        // Merge AI classifications back into the main array
+        const classifiedMap = new Map(aiClassifiedMerchants.map(m => [m.clean_name, m]));
+        
+        classifiedMerchants = uniqueMerchants.map(merchant => {
+          const classified = classifiedMap.get(merchant.clean_name);
+          return classified || merchant;
+        });
+        
+        console.log('✅ AI classification completed successfully');
+      } catch (error) {
+        console.error('⚠️  AI classification failed, using fallback logic:', error.message);
+        // Continue with original data if AI fails
+      }
+    } else {
+      console.log('ℹ️  No merchants needed AI classification');
+    }
+    
+    // Apply basic category mapping for any remaining unclassified merchants
+    const validCategories = [
+      'Food & Dining', 'Transportation', 'Shopping', 'Entertainment',
+      'Bills & Utilities', 'Healthcare', 'Travel', 'Education',
+      'Personal Care', 'Income', 'Transfers', 'Technology', 
+      'Financial Services', 'Other'
+    ];
+    
+    const categoryMapping = {
+      'Software Services': 'Technology',
+      'Financial': 'Financial Services',
+      'Insurance': 'Financial Services',
+      'Investment': 'Financial Services',
+      'Automotive': 'Transportation',
+      'Home Services': 'Other',
+      'Professional Services': 'Other',
+      'Government': 'Other',
+      'Subscription': 'Bills & Utilities',
+      'Recurring': 'Bills & Utilities'
+    };
+    
+    const merchantsToInsert = classifiedMerchants.map(merchant => {
+      const category = categoryMapping[merchant.category] || merchant.category;
+      const finalCategory = validCategories.includes(category) ? category : 'Other';
+      
+      return {
+        ...merchant,
+        merchant_id: uuidv4(),
+        category: finalCategory,
+        subcategory: merchant.subcategory || 'Unknown',
+        classification_method: merchant.classification_method || 'manual',
+        confidence_score: merchant.confidence_score || 90,
+        created_at: new Date(),
+        updated_at: new Date()
+      };
+    });
 
     const result = await Merchant.insertMany(merchantsToInsert);
-    console.log(`✅ Successfully seeded ${result.length} merchants`);
+    console.log(`✅ Successfully inserted ${result.length} merchants`);
 
     // Display summary
     const categoryCount = await Merchant.aggregate([
@@ -236,11 +160,13 @@ const seedMerchants = async () => {
       { $sort: { count: -1 } }
     ]);
 
-    console.log('\n📊 Merchants by category:');
+    console.log('\n📊 All merchants by category:');
     categoryCount.forEach(cat => {
       console.log(`  ${cat._id}: ${cat.count} merchants`);
     });
 
+    const totalMerchants = await Merchant.countDocuments();
+    console.log(`\n📈 Total merchants in database: ${totalMerchants}`);
     console.log('\n🎉 Merchant seeding completed successfully!');
     
   } catch (error) {

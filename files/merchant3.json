@@ -1,0 +1,243 @@
+[
+    {
+      "clean_name": "COMCAST",
+      "original_names": [
+        "COMCAST / XFINITY",
+        "COMCAST CHICAGO"
+      ],
+      "category": "Bills & Utilities",
+      "subcategory": "Internet/Cable TV",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Cable/Internet Provider",
+        "industry": "Telecommunications",
+        "description": "Cable TV and internet services"
+      }
+    },
+    {
+      "clean_name": "AUTOMATIC PAYMENT - THANK",
+      "original_names": [
+        "AUTOMATIC PAYMENT - THANK"
+      ],
+      "category": "Transfers",
+      "subcategory": "Payment",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "ANNUAL MEMBERSHIP FEE",
+      "original_names": [
+        "ANNUAL MEMBERSHIP FEE"
+      ],
+      "category": "Other",
+      "subcategory": "Membership Fees",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "COURTYARD CHARLOTTE",
+      "original_names": [
+        "COURTYARD CHARLOTTE"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "LONDON HEATHROW MARR",
+      "original_names": [
+        "LONDON HEATHROW MARR"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "Payment Thank You - Web",
+      "original_names": [
+        "Payment Thank You - Web"
+      ],
+      "category": "Transfers",
+      "subcategory": "Payment",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "THE WESTIN MUMBAI GARD",
+      "original_names": [
+        "THE WESTIN MUMBAI GARD"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "SHERATON COLOMBO HOTEL",
+      "original_names": [
+        "SHERATON COLOMBO HOTEL"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "FOUR POINTS ORLANDO IN",
+      "original_names": [
+        "FOUR POINTS ORLANDO IN"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "WESTIN FRONT OFFICE",
+      "original_names": [
+        "WESTIN FRONT OFFICE 6",
+        "WESTIN FRONT OFFICE 5"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "REFLECTION",
+      "original_names": [
+        "REFLECTION"
+      ],
+      "category": "Other",
+      "subcategory": "Uncategorized",
+      "confidence_score": 0,
+      "user_verified": false,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "WESTIN SPA",
+      "original_names": [
+        "WESTIN SPA"
+      ],
+      "category": "Healthcare",
+      "subcategory": "Spa Services",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Spa & Wellness"
+      }
+    },
+    {
+      "clean_name": "CL *Chase Travel",
+      "original_names": [
+        "CL *Chase Travel"
+      ],
+      "category": "Travel",
+      "subcategory": "Travel Agency",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Travel Agency"
+      }
+    },
+    {
+      "clean_name": "ALOFT AEROCITY",
+      "original_names": [
+        "ALOFT AEROCITY"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "COURTYARD JFK INTL AIR",
+      "original_names": [
+        "COURTYARD JFK INTL AIR"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "COURTYARD BY MARRIOTT",
+      "original_names": [
+        "COURTYARD BY MARRIOTT"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    },
+    {
+      "clean_name": "Payment Thank You-Mobile",
+      "original_names": [
+        "Payment Thank You-Mobile"
+      ],
+      "category": "Transfers",
+      "subcategory": "Payment",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "JW MARRIOTT AUSTIN F&B",
+      "original_names": [
+        "JW MARRIOTT AUSTIN F&amp;B"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant/Food Service",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Restaurant/Food Service"
+      }
+    },
+    {
+      "clean_name": "MARRIOTT CHICAGO M MIL",
+      "original_names": [
+        "MARRIOTT CHICAGO M MIL"
+      ],
+      "category": "Travel",
+      "subcategory": "Hotel",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {
+        "business_type": "Hotel"
+      }
+    }
+  ]

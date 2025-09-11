@@ -63,6 +63,8 @@ class OpenAIService {
       'Personal Care',
       'Income',
       'Transfers',
+      'Technology',
+      'Financial Services',
       'Other'
     ];
 
@@ -78,6 +80,8 @@ class OpenAIService {
       'Personal Care': ['Hair Care', 'Cosmetics', 'Gym & Fitness', 'Spa & Massage'],
       'Income': ['Salary', 'Freelance', 'Investment', 'Refunds', 'Bonus'],
       'Transfers': ['Bank Transfer', 'Credit Card Payment', 'Savings', 'Investment Transfer'],
+      'Technology': ['Software', 'Hardware', 'Apps', 'Streaming Services', 'Cloud Storage'],
+      'Financial Services': ['Bank Fees', 'Investment Fees', 'Insurance', 'Loans', 'Credit Card Fees'],
       'Other': ['Fees', 'Taxes', 'Donations', 'Gifts', 'Miscellaneous']
     };
 
@@ -119,23 +123,134 @@ Return only valid JSON in this exact format:
       'Personal Care',
       'Income',
       'Transfers',
+      'Technology',
+      'Financial Services',
       'Other'
     ];
 
     if (!result.category || !validCategories.includes(result.category)) {
-      throw new Error('Invalid category returned from OpenAI');
+      console.log(`⚠️  OpenAI returned invalid category "${result.category}", defaulting to "Other"`);
+      result.category = 'Other';
     }
 
     if (!result.subcategory || typeof result.subcategory !== 'string') {
-      throw new Error('Invalid subcategory returned from OpenAI');
+      console.log(`⚠️  OpenAI returned invalid subcategory, defaulting to "Miscellaneous"`);
+      result.subcategory = 'Miscellaneous';
     }
 
     if (typeof result.confidence !== 'number' || result.confidence < 0 || result.confidence > 100) {
-      throw new Error('Invalid confidence score returned from OpenAI');
+      console.log(`⚠️  OpenAI returned invalid confidence "${result.confidence}", defaulting to 70`);
+      result.confidence = 70;
     }
 
     if (!result.clean_name || typeof result.clean_name !== 'string') {
       result.clean_name = result.clean_name || 'Unknown Merchant';
+    }
+
+    return result;
+  }
+
+  async classifyMerchant(merchantContext, options = {}) {
+    try {
+      const { categories, subcategories } = options;
+      const prompt = this.buildMerchantClassificationPrompt(merchantContext, categories, subcategories);
+      
+      const response = await this.client.chat.completions.create({
+        model: 'gpt-3.5-turbo',
+        messages: [
+          {
+            role: 'system',
+            content: 'You are a financial merchant classification expert. You understand merchant names, business types, and transaction patterns. Return only valid JSON responses with accurate category and subcategory classifications.'
+          },
+          {
+            role: 'user',
+            content: prompt
+          }
+        ],
+        temperature: 0.1,
+        max_tokens: 200
+      });
+
+      const content = response.choices[0]?.message?.content;
+      if (!content) {
+        throw new Error('No response content from OpenAI');
+      }
+
+      const result = JSON.parse(content);
+      return this.validateMerchantClassificationResult(result, categories);
+    } catch (error) {
+      console.error('OpenAI merchant classification error:', error);
+      throw new Error(`Failed to classify merchant: ${error.message}`);
+    }
+  }
+
+  buildMerchantClassificationPrompt(merchantContext, categories, subcategories) {
+    const categoryList = categories.join(', ');
+    const subcategoryExamples = Object.entries(subcategories)
+      .slice(0, 5) // Show first 5 categories as examples
+      .map(([cat, subs]) => `${cat}: ${subs.slice(0, 6).join(', ')}...`)
+      .join('\n');
+
+    return `
+Classify this merchant based on business type and typical services:
+
+Merchant Information: ${merchantContext}
+
+Available Categories: ${categoryList}
+
+Example Subcategories (choose the most specific and appropriate):
+${subcategoryExamples}
+
+Guidelines:
+- Analyze the merchant name(s) to determine the primary business type
+- Choose the most specific subcategory that accurately describes the business
+- If uncertain, prefer broader categories over incorrect specific ones
+- Consider common abbreviations and business naming patterns
+- Provide high confidence (90+) for clear cases, lower for ambiguous ones
+
+Return only valid JSON in this exact format:
+{
+  "category": "Most appropriate category from the list",
+  "subcategory": "Most specific subcategory that fits this business",
+  "confidence_score": 95
+}`;
+  }
+
+  validateMerchantClassificationResult(result, validCategories) {
+    // Fix common issues with AI responses
+    if (!result || typeof result !== 'object') {
+      throw new Error('Invalid result object from OpenAI');
+    }
+
+    // Map common category variations to valid categories
+    const categoryMappings = {
+      'Food and Dining': 'Food & Dining',
+      'Bills and Utilities': 'Bills & Utilities',
+      'Personal Services': 'Personal Care',
+      'Finance': 'Financial Services',
+      'Tech': 'Technology',
+      'Government': 'Other',
+      'Government Services': 'Other'
+    };
+
+    let category = result.category;
+    if (category && categoryMappings[category]) {
+      category = categoryMappings[category];
+      result.category = category;
+    }
+
+    if (!category || !validCategories.includes(category)) {
+      console.log(`⚠️  Invalid category "${result.category}" from AI, defaulting to "Other"`);
+      result.category = 'Other';
+    }
+
+    if (!result.subcategory || typeof result.subcategory !== 'string') {
+      console.log(`⚠️  Invalid subcategory from AI, defaulting to "Unknown"`);
+      result.subcategory = 'Unknown';
+    }
+
+    if (typeof result.confidence_score !== 'number' || result.confidence_score < 0 || result.confidence_score > 100) {
+      result.confidence_score = 85; // Default confidence
     }
 
     return result;
@@ -227,6 +342,39 @@ Return JSON format:
   "confidence": 75
 }`;
   }
+
+  async generateCompletion(prompt, options = {}) {
+    try {
+      const response = await this.client.chat.completions.create({
+        model: options.model || 'gpt-3.5-turbo',
+        messages: [
+          {
+            role: 'system',
+            content: options.systemPrompt || 'You are a helpful AI assistant. Provide accurate and detailed responses.'
+          },
+          {
+            role: 'user',
+            content: prompt
+          }
+        ],
+        temperature: options.temperature || 0.1,
+        max_tokens: options.maxTokens || 500
+      });
+
+      const content = response.choices[0]?.message?.content;
+      if (!content) {
+        throw new Error('No response content from OpenAI');
+      }
+
+      return content.trim();
+    } catch (error) {
+      console.error('OpenAI completion error:', error);
+      throw new Error(`Failed to generate completion: ${error.message}`);
+    }
+  }
 }
 
-export default new OpenAIService();
+const openAIService = new OpenAIService();
+
+export default openAIService;
+export const classifyMerchant = openAIService.classifyMerchant.bind(openAIService);

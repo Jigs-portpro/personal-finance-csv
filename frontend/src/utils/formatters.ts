@@ -157,6 +157,7 @@ export const getCategoryIcon = (category: string): string => {
     'Personal Care': '💅',
     'Income': '💰',
     'Transfers': '💸',
+    'Debt Payments': '💳',
     'Other': '📋',
   };
   
@@ -176,6 +177,7 @@ export const getCategoryColor = (category: string): string => {
     'Personal Care': 'bg-teal-100 text-teal-800',
     'Income': 'bg-emerald-100 text-emerald-800',
     'Transfers': 'bg-gray-100 text-gray-800',
+    'Debt Payments': 'bg-rose-100 text-rose-800',
     'Other': 'bg-slate-100 text-slate-800',
   };
   

@@ -1,0 +1,707 @@
+[
+    {
+      "clean_name": "NEW YORK LIFE INSURANCE",
+      "original_names": [
+        "ORIG CO NAME:NEW YORK LIFE    CO ENTRY DESCR:INS. PREM. SEC:WEB IND ID:46 529 784      ORIG ID:1135582869",
+        "NEW YORK LIFE    INS. PREM. 39 205 200      WEB ID: 1135582869",
+        "NEW YORK LIFE    INS. PREM. C8457297        WEB ID: 1135582869",
+        "NEW YORK LIFE    INS. PREM. 46 529 784      WEB ID: 1135582869"
+      ],
+      "category": "Insurance",
+      "subcategory": "Life Insurance",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Life Insurance Company",
+        "industry": "Insurance",
+        "description": "Life insurance premium payments"
+      }
+    },
+    {
+      "clean_name": "NORTHWESTERN MUTUAL",
+      "original_names": [
+        "NORTHWESTERN MU  ISA PYMENT                 PPD ID: 9000596067"
+      ],
+      "category": "Insurance",
+      "subcategory": "Life Insurance/Investment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Insurance/Investment Company",
+        "industry": "Financial Services",
+        "description": "Northwestern Mutual insurance and investment payments"
+      }
+    },
+    {
+      "clean_name": "TEJ ACADEMY",
+      "original_names": [
+        "TEJ ACADEMY OF D ACH Debit  9027800026      CCD ID: 9200502236",
+        "TEJ ACADEMY OF D ACH Debit  9026053682      CCD ID: 9200502236",
+        "TEJ ACADEMY OF D ACH Debit  9025513378      CCD ID: 9200502236",
+        "TEJ ACADEMY OF D ACH Debit  9024737613      CCD ID: 9200502236"
+      ],
+      "category": "Education",
+      "subcategory": "Private School/Tutoring",
+      "confidence_score": 94,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Private Educational Institution",
+        "industry": "Education",
+        "description": "K-12 or specialized educational academy"
+      }
+    },
+    {
+      "clean_name": "CHECK",
+      "original_names": [
+        "CHECK 1236  09/08",
+        "CHECK 116  ",
+        "CHECK 115  ",
+        "CHECK 114  ",
+        "CHECK 113  ",
+        "CHECK 112  02/07",
+        "CHECK 111  ",
+        "CHECK 109  "
+      ],
+      "category": "Transfers",
+      "subcategory": "Check Payment",
+      "confidence_score": null,
+      "user_verified": null,
+      "merchant_info": {}
+    },
+    {
+      "clean_name": "CITIBANK",
+      "original_names": [
+        "CITI AUTOPAY     PAYMENT    291795342980304 WEB ID: CITICARDAP",
+        "CITI AUTOPAY     PAYMENT    291768548980104 WEB ID: CITICARDAP",
+        "CITI AUTOPAY     PAYMENT    291740902750541 WEB ID: CITICARDAP",
+        "CITI AUTOPAY     PAYMENT    291715845500082 WEB ID: CITICARDAP",
+        "CITI CARD ONLINE PAYMENT    421679870377915 WEB ID: CITICTP",
+        "CITI AUTOPAY     PAYMENT    291662288740010 WEB ID: CITICARDAP",
+        "CITI AUTOPAY     PAYMENT    291636393410269 WEB ID: CITICARDAP",
+        "CITI AUTOPAY     PAYMENT    291612202170265 WEB ID: CITICARDAP",
+        "CITI AUTOPAY     PAYMENT    291583696520383 WEB ID: CITICARDAP"
+      ],
+      "category": "Financial",
+      "subcategory": "Credit Card Payment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Credit Card Company",
+        "industry": "Financial Services",
+        "description": "Citibank credit card payments"
+      }
+    },
+    {
+      "clean_name": "ZELLE PAYMENT TO",
+      "original_names": [
+        "Zelle payment to G A Landscaping 26105440376",
+        "Zelle payment to G A Landscaping 26105384630",
+        "Zelle payment to Paru JPM99blfas5h",
+        "Zelle payment to G A Landscaping 25968406542",
+        "Zelle payment to Payal Shah JPM99bkcfg3h",
+        "Zelle payment to Alpa JPM99bjqa5mi",
+        "Zelle payment to Namita Parikh JPM99bj23tz3",
+        "Zelle payment to G A Landscaping 25796003600",
+        "Zelle payment to Ami Patel 25792565453",
+        "Zelle payment to Dinta JPM99bf10p91",
+        "Zelle payment to Diane  25322151442",
+        "Zelle payment to Jose Ruben Lopez Gomez 24439862074",
+        "Zelle payment to Rafael 24316037329",
+        "Zelle payment to R&E VERA CLEANING SERVICES INC., WEST CHICAGO, IL 24275458837",
+        "Zelle payment to Sahil Dalal 24170821283",
+        "Zelle payment to Zalak JPM99b261h79",
+        "Zelle payment to Dinta JPM99b7m9gkj",
+        "Zelle payment to Sahil Dalal 23841250622",
+        "Zelle payment to Amit Pure Jpm99azbhjkk",
+        "Zelle payment to Jigar Desai 23193625870",
+        "Zelle payment to Prashant Thakkar Jpm99Avmgq11",
+        "Zelle payment to Nigam Patel 23344954999",
+        "Zelle payment to G A Landscaping 25427747394",
+        "Zelle payment to Louis Car Repair Jpm99Bgcldrr",
+        "Zelle payment to Louis Car Repair Jpm99Bgzxmr1",
+        "Zelle payment to Jigar Desai 25477621631",
+        "Zelle payment to Ghanshyam JPM99bfocuqw",
+        "Zelle payment to Sami JPM99bfsu17z",
+        "Zelle payment to G A Landscaping 25677929932"
+      ],
+      "category": "Financial",
+      "subcategory": "P2P Payments Sent",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Digital Payment Service",
+        "industry": "Financial Services",
+        "description": "Peer-to-peer payments sent via Zelle"
+      }
+    },
+    {
+      "clean_name": "ZELLE PAYMENT FROM",
+      "original_names": [
+        "Zelle payment from KUNAL BHATT 26096575741",
+        "Zelle payment from Mitul H Rao USBTqxlo1Zng",
+        "Zelle payment from Mitul H Rao USB4SOinXaGz",
+        "Zelle payment from AMI S PATEL 25792194809",
+        "Zelle payment from KUNAL BHATT 25767623964",
+        "Zelle payment from MITUL RAO HNA0JFQ7NF2M",
+        "Zelle payment from NIRAV BHIMANI BACqjkmp13wk",
+        "Zelle payment from KUNAL BHATT 25400724793",
+        "Zelle payment from AMI S PATEL 25398023521",
+        "Zelle payment from JIGNA SHAH PNCAA0TAI12D",
+        "Zelle payment from PRIYA SHAH 25273102689",
+        "Zelle payment from Prashant Thakker USBzmAJnA8SK",
+        "Zelle payment from Bhavesh R Patel USBkbMGnuKUB",
+        "Zelle payment from Rikin Gandhi ALB0JE1F561X",
+        "Zelle payment from ANKUSH KHANNA 24646933983",
+        "Zelle payment from KUNAL BHATT 24644818890",
+        "Zelle payment from MITUL RAO HNA0203N75PB",
+        "Zelle payment from SAHIL DALAL 24272474613",
+        "Zelle payment from KUNAL BHATT 24260338003",
+        "Zelle payment from Bhavesh R Patel USB4HBEnixPL",
+        "Zelle payment from GHANSHYAM PATEL CTIRdilzVQFu",
+        "Zelle payment from AMI S PATEL 23993639382",
+        "Zelle payment from PRATIN BHATT BACd07koxmpz",
+        "Zelle payment from KUNAL BHATT 23943516682",
+        "Zelle payment from Rikin Gandhi ALB01Z5I8008",
+        "Zelle payment from PRIYA SHAH 23914298029",
+        "Zelle payment from Mitul H Rao USBSQQSn7Tpv",
+        "Zelle payment from PRATIN BHATT BACh3h49x38l",
+        "Zelle payment from Rikin Gandhi ALB01XSF70IA",
+        "Zelle payment from KUNAL BHATT 23312082815",
+        "Zelle payment from ZEPHYR AVIATION LLC WFCT0Z3JWH7M"
+      ],
+      "category": "Financial",
+      "subcategory": "P2P Payments Received",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Digital Payment Service",
+        "industry": "Financial Services",
+        "description": "Peer-to-peer payments received via Zelle"
+      }
+    },
+    {
+      "clean_name": "AMERICAN AIRLINE FUNDS",
+      "original_names": [
+        "American Airline Funds Tran 813244689       WEB ID: 3116014903"
+      ],
+      "category": "Income",
+      "subcategory": "Refund/Credit",
+      "confidence_score": 92,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Airline",
+        "industry": "Transportation",
+        "description": "American Airlines refund or credit transfer"
+      }
+    },
+    {
+      "clean_name": "ONLINE TRANSFER TO SAVINGS",
+      "original_names": [
+        "Online Transfer to SAV ...2660 transaction#: 26038699543",
+        "Online Transfer to SAV ...2660 transaction#: 25874287305 08/18",
+        "Online Transfer to SAV ...2660 transaction#: 25873559962",
+        "Online Transfer to SAV ...2660 transaction#: 25706502881",
+        "Online Transfer to SAV ...2660 transaction#: 25619120215 07/28",
+        "Online Transfer to SAV ...2660 transaction#: 25617721393",
+        "Online Transfer to SAV ...2660 transaction#: 25539967355",
+        "Online Transfer to SAV ...2660 transaction#: 25207573902",
+        "Online Transfer to SAV ...2660 transaction#: 25047633150",
+        "Online Transfer to SAV ...2660 transaction#: 24879031730",
+        "Online Transfer to SAV ...2660 transaction#: 24718465093",
+        "Online Transfer to SAV ...2660 transaction#: 24545291202",
+        "Online Transfer to SAV ...2660 transaction#: 24518927623",
+        "Online Transfer to SAV ...2660 transaction#: 24389046050",
+        "Online Transfer to SAV ...2660 transaction#: 23871408828",
+        "Online Transfer to SAV ...2660 transaction#: 23279290206",
+        "Online Transfer to SAV ...2660 transaction#: 23429908033",
+        "Online Transfer to SAV ...2660 transaction#: 23429870503",
+        "Online Transfer to SAV ...2660 transaction#: 23403073540",
+        "Online Transfer to SAV ...2660 transaction#: 23745526399 02/18",
+        "Online Transfer to SAV ...2660 transaction#: 23738300221",
+        "Online Transfer to SAV ...2660 transaction#: 23126996372",
+        "Online Transfer to SAV ...2660 transaction#: 23183974969",
+        "Online Transfer to SAV ...2660 transaction#: 23200080354",
+        "Online Transfer to SAV ...2660 transaction#: 24218380298",
+        "Online Transfer to SAV ...2660 transaction#: 24193907497 03/27",
+        "Online Transfer to SAV ...2660 transaction#: 24126717818",
+        "Online Transfer to SAV ...2660 transaction#: 23431029810",
+        "Online Transfer to SAV ...2660 transaction#: 23880078863 04/01",
+        "Online Transfer to SAV ...2660 transaction#: 25368315646",
+        "Online Transfer to SAV ...2660 transaction#: 25501169777 08/15",
+        "Online Transfer to SAV ...2660 transaction#: 25689251445 08/29",
+        "Online Transfer to SAV ...2660 transaction#: 24603995017 05/30",
+        "Online Transfer to SAV ...2660 transaction#: 23068343170 01/16",
+        "Online Transfer to SAV ...2660 transaction#: 23724354227 03/14",
+        "Online Transfer to SAV ...2660 transaction#: 25148252421 07/16",
+        "Online Transfer to SAV ...2660 transaction#: 24786157376 06/16",
+        "Online Transfer to SAV ...2660 transaction#: 23560561370 02/28"
+      ],
+      "category": "Financial",
+      "subcategory": "Internal Transfers",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank Transfer",
+        "industry": "Financial Services",
+        "description": "Internal transfers between checking and savings accounts"
+      }
+    },
+    {
+      "clean_name": "STATE FARM",
+      "original_names": [
+        "STATE FARM RO 27 CPC-CLIENT                 PPD ID: 9000313004"
+      ],
+      "category": "Insurance",
+      "subcategory": "Auto/Property Insurance",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Insurance Company",
+        "industry": "Insurance",
+        "description": "Auto and property insurance premiums"
+      }
+    },
+    {
+      "clean_name": "5/3 MORTGAGE LN PAYMENT",
+      "original_names": [
+        "5/3 MORTGAGE LN  PAYMENT    REF 01226856672 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01225911623 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01224816172 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01223604601 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01223904428 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01222824265 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01221662394 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01220646958 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01219897818 TEL ID: 1310281170",
+        "5/3 MORTGAGE LN  PAYMENT    REF 01218503931 TEL ID: 1310281170"
+      ],
+      "category": "Housing",
+      "subcategory": "Mortgage Payment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank/Mortgage Servicer",
+        "industry": "Financial Services",
+        "description": "Fifth Third Bank mortgage loan payments"
+      }
+    },
+    {
+      "clean_name": "ONLINE TRANSFER FROM SAVINGS",
+      "original_names": [
+        "Online Transfer from SAV ...2660 transaction#: 26038171113",
+        "Online Transfer from SAV ...2660 transaction#: 25658268457",
+        "Online Transfer from SAV ...2660 transaction#: 25604804792",
+        "Online Transfer from SAV ...2660 transaction#: 24037374723",
+        "Online Transfer from SAV ...2660 transaction#: 23654760550",
+        "Online Transfer from SAV ...2660 transaction#: 23495213497"
+      ],
+      "category": "Financial",
+      "subcategory": "Internal Transfers",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank Transfer",
+        "industry": "Financial Services",
+        "description": "Internal transfers from savings to checking accounts"
+      }
+    },
+    {
+      "clean_name": "ONLINE TRANSFER TO CHECKING",
+      "original_names": [
+        "Online Transfer to  CHK ...3157 transaction#: 25689251445 08/29",
+        "Online Transfer to  CHK ...3157 transaction#: 25501169777 08/15",
+        "Online Transfer to  CHK ...3157 transaction#: 25322741232 08/01",
+        "Online Transfer to  CHK ...3157 transaction#: 25148252421 07/16",
+        "Online Transfer to  CHK ...3157 transaction#: 24940915583 07/01",
+        "Online Transfer to  CHK ...3157 transaction#: 24786157376 06/16",
+        "Online Transfer to  CHK ...3157 transaction#: 24603995017 05/30",
+        "Online Transfer to  CHK ...3157 transaction#: 24432679598 05/16",
+        "Online Transfer to  CHK ...3157 transaction#: 24252604964 05/01",
+        "Online Transfer to  CHK ...3157 transaction#: 23880078863 04/01",
+        "Online Transfer to  CHK ...3157 transaction#: 23724354227 03/14",
+        "Online Transfer to  CHK ...3157 transaction#: 23560561370 02/28",
+        "Online Transfer to  CHK ...3157 transaction#: 23403073540 02/14",
+        "Online Transfer to  CHK ...3157 transaction#: 23068343170 01/16",
+        "Online Transfer to  CHK ...3157 transaction#: 23226657171 01/31"
+      ],
+      "category": "Financial",
+      "subcategory": "Internal Transfers",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank Transfer",
+        "industry": "Financial Services",
+        "description": "Internal transfers to checking account"
+      }
+    },
+    {
+      "clean_name": "AMERICAN EXPRESS",
+      "original_names": [
+        "AMERICAN EXPRESS ACH PMT    A6702           WEB ID: 9493560001",
+        "AMERICAN EXPRESS ACH PMT    A4760           WEB ID: 9493560001",
+        "AMERICAN EXPRESS ACH PMT    M2600           WEB ID: 2005032111",
+        "AMERICAN EXPRESS ACH PMT    M8562           WEB ID: 2005032111",
+        "AMERICAN EXPRESS ACH PMT    A3590           WEB ID: 9493560001",
+        "AMERICAN EXPRESS ACH PMT    W3398           WEB ID: 2005032111",
+        "AMERICAN EXPRESS ACH PMT    M7492           WEB ID: 2005032111"
+      ],
+      "category": "Financial",
+      "subcategory": "Credit Card Payment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Credit Card Company",
+        "industry": "Financial Services",
+        "description": "Credit card payment processing"
+      }
+    },
+    {
+      "clean_name": "CHASE CREDIT CARD",
+      "original_names": [
+        "CHASE CREDIT CRD AUTOPAY                    PPD ID: 4760039224"
+      ],
+      "category": "Financial",
+      "subcategory": "Credit Card Payment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Credit Card Company",
+        "industry": "Financial Services",
+        "description": "Chase credit card autopay payments"
+      }
+    },
+    {
+      "clean_name": "PORTPRO TECHNOLO PAYROLL",
+      "original_names": [
+        "PORTPRO TECHNOLO PAYROLL                    PPD ID: 9117571000"
+      ],
+      "category": "Income",
+      "subcategory": "Salary/Wages",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Transportation Management Software",
+        "industry": "Logistics/Technology",
+        "description": "Drayage trucking software and TMS platform"
+      }
+    },
+    {
+      "clean_name": "TMOBILE AUTO PAY",
+      "original_names": [
+        "TMOBILE*AUTO PAY 800-937-8997 WA             08/15",
+        "TMOBILE*AUTO PAY 800-937-8997 WA             04/15",
+        "TMOBILE*AUTO PAY 800-937-8997 WA             03/15",
+        "TMOBILE*AUTO PAY 800-937-8997 WA             02/15",
+        "TMOBILE*AUTO PAY 800-937-8997 WA             01/15"
+      ],
+      "category": "Bills & Utilities",
+      "subcategory": "Mobile Phone",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Mobile Phone Carrier",
+        "industry": "Telecommunications",
+        "description": "T-Mobile wireless service payments"
+      }
+    },
+    {
+      "clean_name": "VILLAGE OF CAROL STREAM",
+      "original_names": [
+        "VILLAGE OF CAROL VILL CS                    PPD ID: 1362510906"
+      ],
+      "category": "Government",
+      "subcategory": "Municipal Services/Taxes",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Municipal Government",
+        "industry": "Government",
+        "description": "Village of Carol Stream municipal payments"
+      }
+    },
+    {
+      "clean_name": "COMED",
+      "original_names": [
+        "ComEd            PAYMENTS                   PPD ID: 2360938600"
+      ],
+      "category": "Bills & Utilities",
+      "subcategory": "Electric Utility",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Electric Utility",
+        "industry": "Utilities",
+        "description": "Commonwealth Edison electric utility payments"
+      }
+    },
+    {
+      "clean_name": "ATM WITHDRAWAL",
+      "original_names": [
+        "ATM WITHDRAWAL                       004332  08/132150 BLOO",
+        "ATM WITHDRAWAL                       004852  07/312150 BLOO"
+      ],
+      "category": "Financial",
+      "subcategory": "ATM/Cash Withdrawal",
+      "confidence_score": 100,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "ATM Service",
+        "industry": "Financial Services",
+        "description": "ATM cash withdrawals"
+      }
+    },
+    {
+      "clean_name": "REMITLY",
+      "original_names": [
+        "REMITLY INC      REMITTANCE UN6XFL2Y8KKXLAN WEB ID: 1452441988",
+        "Remitly United S PAYMENTS   459790531168156 CCD ID: 2452441988",
+        "Remitly United S PAYMENTS   005501181030583 CCD ID: 2452441988"
+      ],
+      "category": "Financial",
+      "subcategory": "Money Transfer/Remittance",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Money Transfer Service",
+        "industry": "Financial Services",
+        "description": "International money transfer service"
+      }
+    },
+    {
+      "clean_name": "ILD529 DIR ACH",
+      "original_names": [
+        "ILD529 DIR ACH   CONTRIB    000028017120005 WEB ID: 2276312584",
+        "ILD529 DIR ACH   DEPOSIT                    PPD ID: 3276312584",
+        "ILD529 DIR ACH   CONTRIB                    PPD ID: 2276312584"
+      ],
+      "category": "Financial",
+      "subcategory": "College Savings Plan",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "529 College Savings Plan",
+        "industry": "Financial Services",
+        "description": "Illinois 529 College Savings Program (Bright Start)"
+      }
+    },
+    {
+      "clean_name": "DEPOSIT",
+      "original_names": [
+        "DEPOSIT  ID NUMBER 696687"
+      ],
+      "category": "Income",
+      "subcategory": "Deposit",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank Deposit",
+        "industry": "Financial Services",
+        "description": "Cash or check deposit to account"
+      }
+    },
+    {
+      "clean_name": "COMCAST",
+      "original_names": [
+        "COMCAST-XFINITY  CABLE SVCS                 PPD ID: 0000213249",
+        "COMCAST 8771300  114202157                  PPD ID: 0000213249",
+        "COMCAST          CABLE                      PPD ID: 0000213249"
+      ],
+      "category": "Bills & Utilities",
+      "subcategory": "Internet/Cable TV",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Cable/Internet Provider",
+        "industry": "Telecommunications",
+        "description": "Cable TV and internet services"
+      }
+    },
+    {
+      "clean_name": "PORTPRO RECEIVABLE",
+      "original_names": [
+        "Portpro Receivable PPD ID: 1204895317"
+      ],
+      "category": "Income",
+      "subcategory": "Business Income/Receivables",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Business Receivable Payment",
+        "industry": "Business Services",
+        "description": "Business receivable payment from PortPro"
+      }
+    },
+    {
+      "clean_name": "STATE OF ILLINOIS TAX REFUND",
+      "original_names": [
+        "State of Ill     ILSTTAXRFD                 PPD ID: 1376002057"
+      ],
+      "category": "Government",
+      "subcategory": "Tax Refund",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "State Government",
+        "industry": "Government",
+        "description": "Illinois state tax refund payment"
+      }
+    },
+    {
+      "clean_name": "CARBON SOLUTIONS SALE",
+      "original_names": [
+        "CARBON SOLUTIONS SALE                       WEB ID: 9215986202"
+      ],
+      "category": "Environmental",
+      "subcategory": "Carbon Credits/Environmental Services",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Environmental Services",
+        "industry": "Environmental/Sustainability",
+        "description": "Carbon management and environmental consulting services"
+      }
+    },
+    {
+      "clean_name": "IRS TREASURY",
+      "original_names": [
+        "IRS  TREAS 310     TAX REF                  PPD ID: 9111736959"
+      ],
+      "category": "Government",
+      "subcategory": "Tax Refund",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Federal Government",
+        "industry": "Government",
+        "description": "IRS tax refund payment"
+      }
+    },
+    {
+      "clean_name": "ONLINE PAYMENT",
+      "original_names": [
+        "Online Payment 24093948768 To VILLAGE OF CAROL STREAM 04/17",
+        "Online Payment 23401728831 To VILLAGE OF CAROL STREAM 02/18",
+        "Online Payment 24094225308 To VILLAGE OF CAROL STREAM 03/18",
+        "Online Payment 23765251597 To VILLAGE OF CAROL STREAM 03/18",
+        "Online Payment 23088594468 To Flood Brothers 03/18",
+        "Online Payment 23431029810 To VILLAGE OF CAROL STREAM 01/21",
+        "Online Payment 23088567934 To VILLAGE OF CAROL STREAM 01/16"
+      ],
+      "category": "Bills & Utilities",
+      "subcategory": "Municipal Services/Taxes",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Municipal Government",
+        "industry": "Government",
+        "description": "Village of Carol Stream municipal payments"
+      }
+    },
+    {
+      "clean_name": "FLOOD BROTHERS",
+      "original_names": [
+        "Online Payment 23088594468 To Flood Brothers 03/18"
+      ],
+      "category": "Food & Dining",
+      "subcategory": "Restaurant/Food Service",
+      "confidence_score": 90,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Restaurant/Food Service",
+        "industry": "Food & Dining",
+        "description": "Food service establishment"
+      }
+    },
+    {
+      "clean_name": "TRINET PAYROLL",
+      "original_names": [
+        "TRINET           PAYROLL                    PPD ID: 8481304650"
+      ],
+      "category": "Income",
+      "subcategory": "Salary/Wages",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "HR/Payroll Services",
+        "industry": "Business Services",
+        "description": "TriNet payroll services - employer payroll processing"
+      }
+    },
+    {
+      "clean_name": "PORTPRO",
+      "original_names": [
+        "PORTPRO          BVC                        PPD ID: 9135016000"
+      ],
+      "category": "Income",
+      "subcategory": "Business Income/Receivables",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Business Receivable Payment",
+        "industry": "Business Services",
+        "description": "Business receivable payment from PortPro"
+      }
+    },
+    {
+      "clean_name": "PAYMENT TO CHASE CARD",
+      "original_names": [
+        "Payment to Chase card ending in 5194 03/27",
+        "Payment to Chase card ending in 8652 03/27",
+        "Payment to Chase card ending in 8652 02/14"
+      ],
+      "category": "Financial",
+      "subcategory": "Credit Card Payment",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Credit Card Company",
+        "industry": "Financial Services",
+        "description": "Payments made to a Chase credit card"
+      }
+    },
+    {
+      "clean_name": "WITHDRAWAL",
+      "original_names": [
+        "WITHDRAWAL 05/01"
+      ],
+      "category": "Financial",
+      "subcategory": "Bank Withdrawal",
+      "confidence_score": 95,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Bank Withdrawal",
+        "industry": "Financial Services",
+        "description": "Cash withdrawal from savings account"
+      }
+    },
+    {
+      "clean_name": "ST GEORGE TRUCKI DIRECT DEP",
+      "original_names": [
+        "ST GEORGE TRUCKI DIRECT DEP                 PPD ID: 9111111103"
+      ],
+      "category": "Income",
+      "subcategory": "Contract/Freelance Income",
+      "confidence_score": 92,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Trucking Company",
+        "industry": "Transportation",
+        "description": "Trucking services direct deposit payments"
+      }
+    },
+    {
+      "clean_name": "SCHWAB BROKERAGE",
+      "original_names": [
+        "Schwab Brokerage Moneylink PPD ID: 9005586224"
+      ],
+      "category": "Financial",
+      "subcategory": "Investment Transfer",
+      "confidence_score": 98,
+      "user_verified": true,
+      "merchant_info": {
+        "business_type": "Investment Brokerage",
+        "industry": "Financial Services",
+        "description": "Charles Schwab brokerage account transfers"
+      }
+    }
+  ]

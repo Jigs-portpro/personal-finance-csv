@@ -69,7 +69,6 @@ const transactionSchema = new mongoose.Schema({
   },
   merchant_id: {
     type: String,
-    ref: 'Merchant',
     index: true
   },
   category: {
@@ -87,6 +86,8 @@ const transactionSchema = new mongoose.Schema({
       'Personal Care',
       'Income',
       'Transfers',
+      'Technology',
+      'Financial Services',
       'Other'
     ],
     index: true
