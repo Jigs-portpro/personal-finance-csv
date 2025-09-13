@@ -12,6 +12,12 @@ export const metadata: Metadata = {
   keywords: ['finance', 'budgeting', 'expenses', 'categorization', 'CSV', 'bank statements'],
 }
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+}
+
 export default function RootLayout({
   children,
 }: {

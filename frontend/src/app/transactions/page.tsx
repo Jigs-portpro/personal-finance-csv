@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { ColumnDef } from '@tanstack/react-table';
 import { DataTable } from '@/components/ui/data-table';
 import { 
@@ -22,6 +23,11 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { transactionsAPI } from '@/utils/api';
+import { BackgroundGradient } from '@/components/ui/aceternity/background-gradient';
+import { HoverEffect } from '@/components/ui/aceternity/hover-effect';
+import { SimplifiedSparkles } from '@/components/ui/aceternity/sparkles-core';
+import { PlaceholdersAndVanishInput } from '@/components/ui/aceternity/placeholders-and-vanish-input';
+import NumberTicker from '@/components/ui/aceternity/number-ticker';
 
 interface Transaction {
   transaction_id: string;
@@ -145,6 +151,7 @@ export default function TransactionsPage() {
   const [bulkEditDescription, setBulkEditDescription] = useState('');
   const [categoriesData, setCategoriesData] = useState<CategoryData[]>([]);
   const [bulkEditLoading, setBulkEditLoading] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
 
   const columns: ColumnDef<Transaction>[] = [
     {
@@ -335,7 +342,7 @@ export default function TransactionsPage() {
   // Handle bulk edit functions
   const handleBulkUpdateCategory = async () => {
     if (!bulkEditCategory || !bulkEditSubcategory) {
-      alert('Please select both category and subcategory');
+      toast.error('Please select both category and subcategory');
       return;
     }
 
@@ -344,7 +351,7 @@ export default function TransactionsPage() {
       const response = await transactionsAPI.bulkUpdateCategory(selectedTransactions, bulkEditCategory, bulkEditSubcategory);
       
       if (response.success) {
-        alert(`Successfully updated ${response.data.modified_count} transactions`);
+        toast.success(`Successfully updated ${response.data.modified_count} transactions`);
         await fetchData(); // Refresh data
         setSelectedTransactions([]);
         setShowBulkEdit(false);
@@ -352,7 +359,7 @@ export default function TransactionsPage() {
         setBulkEditSubcategory('');
       }
     } catch (error: any) {
-      alert(`Error updating transactions: ${error.message}`);
+      toast.error(`Error updating transactions: ${error.message}`);
     } finally {
       setBulkEditLoading(false);
     }
@@ -360,7 +367,7 @@ export default function TransactionsPage() {
 
   const handleBulkUpdateDescription = async () => {
     if (!bulkEditDescription.trim()) {
-      alert('Please enter a description');
+      toast.error('Please enter a description');
       return;
     }
 
@@ -369,14 +376,14 @@ export default function TransactionsPage() {
       const response = await transactionsAPI.bulkUpdateDescription(selectedTransactions, bulkEditDescription.trim());
       
       if (response.success) {
-        alert(`Successfully updated descriptions for ${response.data.modified_count} transactions`);
+        toast.success(`Successfully updated descriptions for ${response.data.modified_count} transactions`);
         await fetchData(); // Refresh data
         setSelectedTransactions([]);
         setShowBulkEdit(false);
         setBulkEditDescription('');
       }
     } catch (error: any) {
-      alert(`Error updating descriptions: ${error.message}`);
+      toast.error(`Error updating descriptions: ${error.message}`);
     } finally {
       setBulkEditLoading(false);
     }
@@ -403,10 +410,13 @@ export default function TransactionsPage() {
     return categoryData ? categoryData.subcategories : [];
   };
 
-  // Filter transactions based on selected filters
+  // Filter transactions based on selected filters and search term
   const filteredTransactions = transactions.filter((transaction) => {
     if (selectedCategory && transaction.category !== selectedCategory) return false;
     if (selectedAccount && transaction.account_id !== selectedAccount) return false;
+    if (searchTerm && !transaction.cleaned_description.toLowerCase().includes(searchTerm.toLowerCase()) && 
+        !transaction.original_description.toLowerCase().includes(searchTerm.toLowerCase()) &&
+        !transaction.category.toLowerCase().includes(searchTerm.toLowerCase())) return false;
     return true;
   });
 
@@ -436,116 +446,135 @@ export default function TransactionsPage() {
     );
   }
 
+  const statsCards = [
+    {
+      title: "Total Transactions",
+      description: "All imported transactions",
+      value: <NumberTicker value={stats.total} className="text-2xl font-bold text-gray-900" delay={0.2} />,
+      icon: <Receipt className="w-6 h-6 text-blue-600" />,
+      color: "text-gray-900"
+    },
+    {
+      title: "Total Income",
+      description: "Money earned",
+      value: (
+        <div className="text-2xl font-bold text-green-600">
+          +$<NumberTicker value={stats.income} className="text-green-600" delay={0.4} decimalPlaces={2} />
+        </div>
+      ),
+      icon: <ArrowUpRight className="w-6 h-6 text-green-600" />,
+      color: "text-green-600"
+    },
+    {
+      title: "Total Expenses", 
+      description: "Money spent",
+      value: (
+        <div className="text-2xl font-bold text-red-600">
+          -$<NumberTicker value={stats.expenses} className="text-red-600" delay={0.6} decimalPlaces={2} />
+        </div>
+      ),
+      icon: <ArrowDownLeft className="w-6 h-6 text-red-600" />,
+      color: "text-red-600"
+    },
+    {
+      title: "Net Amount",
+      description: "Income minus expenses",
+      value: (
+        <div className={`text-2xl font-bold ${stats.net >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+          {stats.net >= 0 ? '+$' : '-$'}
+          <NumberTicker value={Math.abs(stats.net)} className={stats.net >= 0 ? 'text-green-600' : 'text-red-600'} delay={0.8} decimalPlaces={2} />
+        </div>
+      ),
+      icon: <DollarSign className={`w-6 h-6 ${stats.net >= 0 ? 'text-green-600' : 'text-red-600'}`} />,
+      color: stats.net >= 0 ? 'text-green-600' : 'text-red-600'
+    }
+  ];
+
+  const searchPlaceholders = [
+    "Search by description...",
+    "Find transactions by merchant...", 
+    "Search by category...",
+    "Look for specific amounts...",
+    "Search transaction details..."
+  ];
+
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900">Transactions</h1>
-        <p className="text-gray-600 mt-2">
-          View, search, and analyze all your imported transactions
-        </p>
-      </div>
-
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="stats-card neutral">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600">Total Transactions</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.total.toLocaleString()}</p>
-            </div>
-            <div className="p-3 bg-blue-100 rounded-full">
-              <Receipt className="w-6 h-6 text-blue-600" />
-            </div>
-          </div>
-        </div>
-
-        <div className="stats-card positive">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600">Total Income</p>
-              <p className="text-2xl font-bold text-green-600">+{formatCurrency(stats.income)}</p>
-            </div>
-            <div className="p-3 bg-green-100 rounded-full">
-              <ArrowUpRight className="w-6 h-6 text-green-600" />
+    <div className="min-h-screen relative overflow-hidden">
+      <SimplifiedSparkles className="absolute inset-0 z-0 opacity-10" />
+      <div className="relative z-10 p-6 max-w-7xl mx-auto space-y-6">
+        {/* Modern Header */}
+        <BackgroundGradient className="rounded-3xl p-1">
+          <div className="bg-white rounded-2xl p-6 text-center">
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">Transaction Center</h1>
+            <p className="text-gray-600">
+              Analyze and manage all your imported transactions with advanced filtering and search
+            </p>
+            
+            {/* Modern Search */}
+            <div className="mt-6 max-w-2xl mx-auto">
+              <PlaceholdersAndVanishInput
+                placeholders={searchPlaceholders}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                onSubmit={(e) => e.preventDefault()}
+                className="h-12"
+              />
             </div>
           </div>
-        </div>
+        </BackgroundGradient>
 
-        <div className="stats-card negative">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600">Total Expenses</p>
-              <p className="text-2xl font-bold text-red-600">-{formatCurrency(stats.expenses)}</p>
-            </div>
-            <div className="p-3 bg-red-100 rounded-full">
-              <ArrowDownLeft className="w-6 h-6 text-red-600" />
+        {/* Enhanced Stats Cards */}
+        <HoverEffect items={statsCards} />
+
+        {/* Modern Filters */}
+        <BackgroundGradient className="rounded-2xl p-1">
+          <div className="bg-white rounded-xl p-6">
+            <div className="flex items-center gap-4 flex-wrap">
+              <div className="flex items-center gap-2">
+                <Filter className="h-5 w-5 text-blue-600" />
+                <span className="text-sm font-semibold text-gray-900">Advanced Filters:</span>
+              </div>
+              
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="px-4 py-2 border border-gray-300 rounded-full text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white shadow-sm"
+              >
+                <option value="">All Categories</option>
+                {filterOptions.categories.map((category) => (
+                  <option key={category} value={category}>
+                    {getCategoryIcon(category)} {category}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={selectedAccount}
+                onChange={(e) => setSelectedAccount(e.target.value)}
+                className="px-4 py-2 border border-gray-300 rounded-full text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white shadow-sm"
+              >
+                <option value="">All Accounts</option>
+                {filterOptions.accounts.map((account) => (
+                  <option key={account.account_id} value={account.account_id}>
+                    {account.account_name || `${account.account_type.replace('_', ' ')}`}
+                  </option>
+                ))}
+              </select>
+
+              {(selectedCategory || selectedAccount || searchTerm) && (
+                <button
+                  onClick={() => {
+                    setSelectedCategory('');
+                    setSelectedAccount('');
+                    setSearchTerm('');
+                  }}
+                  className="px-4 py-2 text-sm bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full transition-colors"
+                >
+                  Clear All Filters
+                </button>
+              )}
             </div>
           </div>
-        </div>
-
-        <div className={`stats-card ${stats.net >= 0 ? 'positive' : 'negative'}`}>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600">Net Amount</p>
-              <p className={`text-2xl font-bold ${stats.net >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                {stats.net >= 0 ? '+' : '-'}{formatCurrency(Math.abs(stats.net))}
-              </p>
-            </div>
-            <div className={`p-3 rounded-full ${stats.net >= 0 ? 'bg-green-100' : 'bg-red-100'}`}>
-              <DollarSign className={`w-6 h-6 ${stats.net >= 0 ? 'text-green-600' : 'text-red-600'}`} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Filters */}
-      <div className="bg-white rounded-lg shadow-sm border p-4">
-        <div className="flex items-center gap-4 flex-wrap">
-          <div className="flex items-center gap-2">
-            <Filter className="h-5 w-5 text-gray-400" />
-            <span className="text-sm font-medium text-gray-700">Filters:</span>
-          </div>
-          
-          <select
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          >
-            <option value="">All Categories</option>
-            {filterOptions.categories.map((category) => (
-              <option key={category} value={category}>
-                {getCategoryIcon(category)} {category}
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={selectedAccount}
-            onChange={(e) => setSelectedAccount(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          >
-            <option value="">All Accounts</option>
-            {filterOptions.accounts.map((account) => (
-              <option key={account.account_id} value={account.account_id}>
-                {account.account_name || `${account.account_type.replace('_', ' ')}`}
-              </option>
-            ))}
-          </select>
-
-          {(selectedCategory || selectedAccount) && (
-            <button
-              onClick={() => {
-                setSelectedCategory('');
-                setSelectedAccount('');
-              }}
-              className="px-3 py-2 text-sm text-gray-600 hover:text-gray-800"
-            >
-              Clear Filters
-            </button>
-          )}
-        </div>
-      </div>
+        </BackgroundGradient>
 
       {/* Bulk Edit Actions */}
       {selectedTransactions.length > 0 && (
@@ -666,17 +695,25 @@ export default function TransactionsPage() {
         </div>
       )}
 
-      {/* Transactions Table */}
-      <div className="bg-white rounded-lg shadow-sm border">
-        <div className="px-6 py-4 border-b">
-          <h2 className="text-lg font-semibold text-gray-900">
-            {filteredTransactions.length === transactions.length 
-              ? 'All Transactions' 
-              : `Filtered Transactions (${filteredTransactions.length} of ${transactions.length})`
-            }
-          </h2>
-        </div>
-        <DataTable columns={columns} data={filteredTransactions} />
+        {/* Modern Transactions Table */}
+        <BackgroundGradient className="rounded-2xl p-1">
+          <div className="bg-white rounded-xl">
+            <div className="px-6 py-4 border-b border-gray-100">
+              <h2 className="text-xl font-bold text-gray-900">
+                {filteredTransactions.length === transactions.length 
+                  ? 'All Transactions' 
+                  : `Filtered Results (${filteredTransactions.length} of ${transactions.length})`
+                }
+              </h2>
+              <p className="text-sm text-gray-500 mt-1">
+                {searchTerm && `Searching for: "${searchTerm}"`}
+              </p>
+            </div>
+            <div className="overflow-hidden">
+              <DataTable columns={columns} data={filteredTransactions} />
+            </div>
+          </div>
+        </BackgroundGradient>
       </div>
     </div>
   );

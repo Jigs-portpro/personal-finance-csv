@@ -109,6 +109,95 @@ router.get('/', async (req, res) => {
   }
 });
 
+// Bulk update transactions
+router.put('/bulk/category', async (req, res) => {
+  try {
+    const { transaction_ids, category, subcategory } = req.body;
+    
+    if (!transaction_ids || !Array.isArray(transaction_ids) || transaction_ids.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Transaction IDs array is required'
+      });
+    }
+    
+    if (!category || !subcategory) {
+      return res.status(400).json({
+        success: false,
+        message: 'Category and subcategory are required'
+      });
+    }
+
+    const updateResult = await Transaction.updateMany(
+      { transaction_id: { $in: transaction_ids } },
+      { 
+        category,
+        subcategory,
+        updated_at: new Date()
+      }
+    );
+
+    res.json({
+      success: true,
+      data: {
+        matched_count: updateResult.matchedCount,
+        modified_count: updateResult.modifiedCount
+      },
+      message: `Successfully updated ${updateResult.modifiedCount} transactions`
+    });
+  } catch (error) {
+    console.error('Bulk transaction update error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to update transactions: ${error.message}`
+    });
+  }
+});
+
+// Bulk update transaction descriptions
+router.put('/bulk/description', async (req, res) => {
+  try {
+    const { transaction_ids, cleaned_description } = req.body;
+    
+    if (!transaction_ids || !Array.isArray(transaction_ids) || transaction_ids.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Transaction IDs array is required'
+      });
+    }
+    
+    if (!cleaned_description) {
+      return res.status(400).json({
+        success: false,
+        message: 'Cleaned description is required'
+      });
+    }
+
+    const updateResult = await Transaction.updateMany(
+      { transaction_id: { $in: transaction_ids } },
+      { 
+        cleaned_description,
+        updated_at: new Date()
+      }
+    );
+
+    res.json({
+      success: true,
+      data: {
+        matched_count: updateResult.matchedCount,
+        modified_count: updateResult.modifiedCount
+      },
+      message: `Successfully updated descriptions for ${updateResult.modifiedCount} transactions`
+    });
+  } catch (error) {
+    console.error('Bulk description update error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to update transaction descriptions: ${error.message}`
+    });
+  }
+});
+
 router.get('/:id', async (req, res) => {
   try {
     const transaction = await Transaction.findOne({ 
@@ -400,95 +489,6 @@ router.get('/categories/fixed', async (req, res) => {
     res.status(500).json({
       success: false,
       message: `Failed to fetch categories: ${error.message}`
-    });
-  }
-});
-
-// Bulk update transactions
-router.put('/bulk/category', async (req, res) => {
-  try {
-    const { transaction_ids, category, subcategory } = req.body;
-    
-    if (!transaction_ids || !Array.isArray(transaction_ids) || transaction_ids.length === 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'Transaction IDs array is required'
-      });
-    }
-    
-    if (!category || !subcategory) {
-      return res.status(400).json({
-        success: false,
-        message: 'Category and subcategory are required'
-      });
-    }
-
-    const updateResult = await Transaction.updateMany(
-      { transaction_id: { $in: transaction_ids } },
-      { 
-        category,
-        subcategory,
-        updated_at: new Date()
-      }
-    );
-
-    res.json({
-      success: true,
-      data: {
-        matched_count: updateResult.matchedCount,
-        modified_count: updateResult.modifiedCount
-      },
-      message: `Successfully updated ${updateResult.modifiedCount} transactions`
-    });
-  } catch (error) {
-    console.error('Bulk transaction update error:', error);
-    res.status(500).json({
-      success: false,
-      message: `Failed to update transactions: ${error.message}`
-    });
-  }
-});
-
-// Bulk update transaction descriptions
-router.put('/bulk/description', async (req, res) => {
-  try {
-    const { transaction_ids, cleaned_description } = req.body;
-    
-    if (!transaction_ids || !Array.isArray(transaction_ids) || transaction_ids.length === 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'Transaction IDs array is required'
-      });
-    }
-    
-    if (!cleaned_description) {
-      return res.status(400).json({
-        success: false,
-        message: 'Cleaned description is required'
-      });
-    }
-
-    const updateResult = await Transaction.updateMany(
-      { transaction_id: { $in: transaction_ids } },
-      { 
-        cleaned_description,
-        updated_at: new Date()
-      }
-    );
-
-    res.json({
-      success: true,
-      data: {
-        matched_count: updateResult.matchedCount,
-        modified_count: updateResult.modifiedCount
-      },
-      message: `Successfully updated descriptions for ${updateResult.modifiedCount} transactions`
-    });
-  } catch (error) {
-    console.error('Bulk description update error:', error);
-    res.status(500).json({
-      success: false,
-      message: `Failed to update transaction descriptions: ${error.message}`
     });
   }
 });
