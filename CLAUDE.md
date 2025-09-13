@@ -45,6 +45,9 @@ cd backend && node src/scripts/clearDatabase.js
 # Individual cleanup scripts
 cd backend && npm run clear-transactions
 cd backend && npm run clear-merchants
+
+# Remove $0 garbage transactions
+cd backend && node src/scripts/cleanupZeroTransactions.js
 ```
 
 ### Build & Type Checking

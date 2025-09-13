@@ -97,6 +97,11 @@ const transactionSchema = new mongoose.Schema({
     required: true,
     index: true
   },
+  account_id: {
+    type: String,
+    required: true,
+    index: true
+  },
   account_type: {
     type: String,
     required: true,
@@ -124,6 +129,8 @@ transactionSchema.index({ merchant_id: 1, date: -1 });
 transactionSchema.index({ is_recurring: 1, date: -1 });
 transactionSchema.index({ 'anomaly_flags.severity': 1 });
 transactionSchema.index({ cleaned_description: 'text' });
+transactionSchema.index({ account_id: 1, date: -1 });
+transactionSchema.index({ account_id: 1, category: 1, date: -1 });
 
 transactionSchema.methods.addAnomalyFlag = function(flag) {
   const existingFlag = this.anomaly_flags.find(f => f.type === flag.type);

@@ -10,7 +10,8 @@ const transactionSchema = Joi.object({
 
 const uploadSchema = Joi.object({
   bank: Joi.string().valid('auto').default('auto'),
-  accountType: Joi.string().valid('checking', 'savings', 'credit_card', 'investment').default('checking')
+  accountType: Joi.string().valid('checking', 'savings', 'credit_card', 'investment').default('checking'),
+  accountId: Joi.string().required()
 });
 
 const merchantUpdateSchema = Joi.object({
@@ -124,10 +125,10 @@ const validateAnalyticsParams = (params) => {
 };
 
 const validateCSVRow = (row, bankFormat) => {
+  // Always require date and description
   const requiredFields = [
     bankFormat.date_column,
-    bankFormat.description_column,
-    bankFormat.amount_column
+    bankFormat.description_column
   ];
 
   for (const field of requiredFields) {
@@ -141,9 +142,33 @@ const validateCSVRow = (row, bankFormat) => {
     throw new Error(`Invalid date format: ${row[bankFormat.date_column]}`);
   }
 
-  const amount = parseFloat(row[bankFormat.amount_column]);
-  if (isNaN(amount)) {
-    throw new Error(`Invalid amount format: ${row[bankFormat.amount_column]}`);
+  // Handle amount validation based on format
+  if (bankFormat.amount_format === 'debit_credit') {
+    // For debit/credit format, check that at least one column has a valid amount
+    const debitValue = row[bankFormat.amount_column] || '0';
+    const creditValue = row[bankFormat.credit_column] || '0';
+    
+    const debitAmount = parseFloat(debitValue);
+    const creditAmount = parseFloat(creditValue);
+    
+    // Allow NaN for empty values, but at least one should be a valid non-zero number
+    const hasValidDebit = !isNaN(debitAmount) && debitAmount !== 0;
+    const hasValidCredit = !isNaN(creditAmount) && creditAmount !== 0;
+    
+    if (!hasValidDebit && !hasValidCredit) {
+      throw new Error(`No valid amount found in debit (${debitValue}) or credit (${creditValue}) columns`);
+    }
+  } else {
+    // For other formats, validate the single amount column
+    const amountValue = row[bankFormat.amount_column];
+    if (!amountValue || amountValue.trim() === '') {
+      throw new Error(`Missing required field: ${bankFormat.amount_column}`);
+    }
+    
+    const amount = parseFloat(amountValue);
+    if (isNaN(amount)) {
+      throw new Error(`Invalid amount format: ${amountValue}`);
+    }
   }
 
   return true;

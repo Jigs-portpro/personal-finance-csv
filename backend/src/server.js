@@ -12,6 +12,7 @@ import transactionRoutes from './routes/transactions.routes.js';
 import merchantRoutes from './routes/merchants.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
 import subscriptionRoutes from './routes/subscriptions.routes.js';
+import accountRoutes from './routes/account.routes.js';
 
 dotenv.config();
 
@@ -46,6 +47,7 @@ app.use('/api/transactions', transactionRoutes);
 app.use('/api/merchants', merchantRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/subscriptions', subscriptionRoutes);
+app.use('/api/accounts', accountRoutes);
 
 app.use('*', (req, res) => {
   res.status(404).json({
@@ -101,6 +103,7 @@ const startServer = async () => {
       console.log(`🏪 Merchants endpoint: http://localhost:${PORT}/api/merchants`);
       console.log(`📈 Analytics endpoint: http://localhost:${PORT}/api/analytics`);
       console.log(`🔄 Subscriptions endpoint: http://localhost:${PORT}/api/subscriptions`);
+      console.log(`🏦 Accounts endpoint: http://localhost:${PORT}/api/accounts`);
     });
 
     // Increase timeout for large CSV files (1000s of transactions)

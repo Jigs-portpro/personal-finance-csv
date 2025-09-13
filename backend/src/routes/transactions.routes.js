@@ -1,6 +1,8 @@
 import express from 'express';
 import Transaction from '../models/transaction.model.js';
+import Account from '../models/account.model.js';
 import { validatePagination, validateTransactionFilters } from '../utils/validators.js';
+import { CATEGORIES, getAllCategories, getSubcategoriesForCategory } from '../config/categories.js';
 
 const router = express.Router();
 
@@ -62,11 +64,27 @@ router.get('/', async (req, res) => {
     const skip = (pagination.page - 1) * pagination.limit;
 
     const [transactions, totalCount] = await Promise.all([
-      Transaction.find(query)
-        .sort(sortObj)
-        .skip(skip)
-        .limit(pagination.limit)
-        .lean(),
+      Transaction.aggregate([
+        { $match: query },
+        { $sort: sortObj },
+        { $skip: skip },
+        { $limit: pagination.limit },
+        {
+          $lookup: {
+            from: 'accounts',
+            localField: 'account_id',
+            foreignField: 'account_id',
+            as: 'account'
+          }
+        },
+        {
+          $addFields: {
+            account_name: { $arrayElemAt: ['$account.account_name', 0] },
+            bank_name: { $arrayElemAt: ['$account.bank_name', 0] }
+          }
+        },
+        { $unset: 'account' }
+      ]),
       Transaction.countDocuments(query)
     ]);
 
@@ -308,6 +326,169 @@ router.delete('/:id', async (req, res) => {
     res.status(500).json({
       success: false,
       message: `Failed to delete transaction: ${error.message}`
+    });
+  }
+});
+
+// Get filter options for dropdowns
+router.get('/filters/options', async (req, res) => {
+  try {
+    const [categories, accounts] = await Promise.all([
+      Transaction.distinct('category'),
+      Transaction.aggregate([
+        {
+          $lookup: {
+            from: 'accounts',
+            localField: 'account_id', 
+            foreignField: 'account_id',
+            as: 'account'
+          }
+        },
+        {
+          $group: {
+            _id: {
+              account_id: '$account_id',
+              account_name: { $arrayElemAt: ['$account.account_name', 0] },
+              account_type: '$account_type'
+            }
+          }
+        },
+        {
+          $project: {
+            _id: 0,
+            account_id: '$_id.account_id',
+            account_name: '$_id.account_name',
+            account_type: '$_id.account_type'
+          }
+        }
+      ])
+    ]);
+
+    res.json({
+      success: true,
+      data: {
+        categories: categories.sort(),
+        accounts: accounts
+      }
+    });
+  } catch (error) {
+    console.error('Filter options fetch error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to fetch filter options: ${error.message}`
+    });
+  }
+});
+
+// Get fixed categories and subcategories
+router.get('/categories/fixed', async (req, res) => {
+  try {
+    const categories = getAllCategories();
+    const categoriesWithSubcategories = categories.map(category => ({
+      category,
+      subcategories: getSubcategoriesForCategory(category)
+    }));
+
+    res.json({
+      success: true,
+      data: {
+        categories: categoriesWithSubcategories
+      }
+    });
+  } catch (error) {
+    console.error('Fixed categories fetch error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to fetch categories: ${error.message}`
+    });
+  }
+});
+
+// Bulk update transactions
+router.put('/bulk/category', async (req, res) => {
+  try {
+    const { transaction_ids, category, subcategory } = req.body;
+    
+    if (!transaction_ids || !Array.isArray(transaction_ids) || transaction_ids.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Transaction IDs array is required'
+      });
+    }
+    
+    if (!category || !subcategory) {
+      return res.status(400).json({
+        success: false,
+        message: 'Category and subcategory are required'
+      });
+    }
+
+    const updateResult = await Transaction.updateMany(
+      { transaction_id: { $in: transaction_ids } },
+      { 
+        category,
+        subcategory,
+        updated_at: new Date()
+      }
+    );
+
+    res.json({
+      success: true,
+      data: {
+        matched_count: updateResult.matchedCount,
+        modified_count: updateResult.modifiedCount
+      },
+      message: `Successfully updated ${updateResult.modifiedCount} transactions`
+    });
+  } catch (error) {
+    console.error('Bulk transaction update error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to update transactions: ${error.message}`
+    });
+  }
+});
+
+// Bulk update transaction descriptions
+router.put('/bulk/description', async (req, res) => {
+  try {
+    const { transaction_ids, cleaned_description } = req.body;
+    
+    if (!transaction_ids || !Array.isArray(transaction_ids) || transaction_ids.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Transaction IDs array is required'
+      });
+    }
+    
+    if (!cleaned_description) {
+      return res.status(400).json({
+        success: false,
+        message: 'Cleaned description is required'
+      });
+    }
+
+    const updateResult = await Transaction.updateMany(
+      { transaction_id: { $in: transaction_ids } },
+      { 
+        cleaned_description,
+        updated_at: new Date()
+      }
+    );
+
+    res.json({
+      success: true,
+      data: {
+        matched_count: updateResult.matchedCount,
+        modified_count: updateResult.modifiedCount
+      },
+      message: `Successfully updated descriptions for ${updateResult.modifiedCount} transactions`
+    });
+  } catch (error) {
+    console.error('Bulk description update error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to update transaction descriptions: ${error.message}`
     });
   }
 });

@@ -4,7 +4,7 @@ import { parse, format } from 'date-fns';
 import { v4 as uuidv4 } from 'uuid';
 import Transaction from '../models/transaction.model.js';
 import Subscription from '../models/subscription.model.js';
-import categorizationService from './categorization.service.js';
+import categorizationService from './improvedCategorization.service.js';
 import csvAnalyzer from './csvAnalyzer.service.js';
 import { validateCSVRow } from '../utils/validators.js';
 
@@ -19,7 +19,7 @@ class CSVProcessorService {
     this.batch_size = 250; // Larger batches for faster processing of big files
   }
 
-  async processCSVFile(filePath, bankType = 'auto', accountType = 'checking') {
+  async processCSVFile(filePath, bankType = 'auto', accountType = 'checking', accountId = null) {
     this.resetCounters();
     
     try {
@@ -31,7 +31,7 @@ class CSVProcessorService {
       console.log(`🎯 AI detected format: ${bankFormat.bank} (confidence: ${bankFormat.confidence}%)`);
       console.log(`📋 Format details: ${bankFormat.reasoning}`);
 
-      const rawTransactions = await this.parseCSVFile(filePath, bankFormat, accountType);
+      const rawTransactions = await this.parseCSVFile(filePath, bankFormat, accountType, accountId);
       const processedTransactions = await this.processTransactionsBatch(rawTransactions, bankFormat);
       
       await this.detectRecurringPayments();
@@ -69,7 +69,7 @@ class CSVProcessorService {
     }
   }
 
-  async parseCSVFile(filePath, bankFormat, accountType = 'checking') {
+  async parseCSVFile(filePath, bankFormat, accountType = 'checking', accountId = null) {
     return new Promise((resolve, reject) => {
       const transactions = [];
       
@@ -78,7 +78,7 @@ class CSVProcessorService {
         .on('data', (row) => {
           try {
             validateCSVRow(row, bankFormat);
-            const parsedTransaction = this.parseTransactionRow(row, bankFormat, accountType);
+            const parsedTransaction = this.parseTransactionRow(row, bankFormat, accountType, accountId);
             transactions.push(parsedTransaction);
           } catch (error) {
             this.error_count++;
@@ -94,7 +94,7 @@ class CSVProcessorService {
     });
   }
 
-  parseTransactionRow(row, bankFormat, accountType = 'checking') {
+  parseTransactionRow(row, bankFormat, accountType = 'checking', accountId = null) {
     const dateStr = row[bankFormat.date_column];
     const description = row[bankFormat.description_column].trim();
     
@@ -117,6 +117,9 @@ class CSVProcessorService {
         } else if (creditAmount > 0) {
           amount = creditAmount;
           isIncome = true;
+        } else {
+          // Skip rows where both debit and credit are 0 or empty
+          throw new Error(`Both debit and credit amounts are zero or empty - skipping row`);
         }
         break;
       
@@ -138,6 +141,7 @@ class CSVProcessorService {
       date: parsedDate,
       amount,
       original_description: description,
+      account_id: accountId,
       account_type: accountType,
       is_income: isIncome,
       reference: row[bankFormat.reference_column] || null
@@ -207,6 +211,7 @@ class CSVProcessorService {
           merchant_id: categorization.merchant_id,
           category: categorization.category,
           subcategory: categorization.subcategory,
+          account_id: rawTransaction.account_id,
           account_type: rawTransaction.account_type,
           is_income: rawTransaction.is_income,
           is_recurring: false,

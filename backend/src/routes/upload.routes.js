@@ -46,11 +46,11 @@ router.post('/', upload.single('file'), async (req, res) => {
       });
     }
 
-    const { bank, accountType } = validateUploadParams(req.body);
+    const { bank, accountType, accountId } = validateUploadParams(req.body);
     
     console.log(`Processing CSV file: ${req.file.filename} with AI-powered format detection for ${accountType} account`);
     
-    const result = await csvProcessor.processCSVFile(req.file.path, bank, accountType);
+    const result = await csvProcessor.processCSVFile(req.file.path, bank, accountType, accountId);
     
     fs.unlinkSync(req.file.path);
     

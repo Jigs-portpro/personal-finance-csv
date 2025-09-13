@@ -11,12 +11,14 @@ import {
   DollarSign, 
   Settings,
   Menu,
-  X 
+  X,
+  CreditCard
 } from 'lucide-react';
 import { useState } from 'react';
 
 const navigation = [
   { name: 'Dashboard', href: '/', icon: Home },
+  { name: 'Accounts', href: '/accounts', icon: CreditCard },
   { name: 'Upload', href: '/upload', icon: Upload },
   { name: 'Transactions', href: '/transactions', icon: Receipt },
   { name: 'Analytics', href: '/analytics', icon: BarChart3 },

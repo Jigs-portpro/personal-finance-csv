@@ -31,11 +31,47 @@ api.interceptors.response.use(
   }
 );
 
+export const accountsAPI = {
+  getAccounts: async (params?: any) => {
+    const response = await api.get('/api/accounts', { params });
+    return response.data;
+  },
+  
+  getAccount: async (id: string) => {
+    const response = await api.get(`/api/accounts/${id}`);
+    return response.data;
+  },
+  
+  createAccount: async (accountData: any) => {
+    const response = await api.post('/api/accounts', accountData);
+    return response.data;
+  },
+  
+  updateAccount: async (id: string, updates: any) => {
+    const response = await api.put(`/api/accounts/${id}`, updates);
+    return response.data;
+  },
+  
+  deleteAccount: async (id: string) => {
+    const response = await api.delete(`/api/accounts/${id}`);
+    return response.data;
+  },
+  
+  getAccountBalance: async (id: string) => {
+    const response = await api.get(`/api/accounts/${id}/balance`);
+    return response.data;
+  },
+};
+
 export const uploadAPI = {
-  uploadCSV: async (file: File, bank: string) => {
+  uploadCSV: async (file: File, bank: string, accountType: string, accountId?: string) => {
     const formData = new FormData();
-    formData.append('csvFile', file);
+    formData.append('file', file);
     formData.append('bank', bank);
+    formData.append('accountType', accountType);
+    if (accountId) {
+      formData.append('accountId', accountId);
+    }
     
     const response = await api.post('/api/upload', formData, {
       headers: {
@@ -92,6 +128,33 @@ export const transactionsAPI = {
   
   deleteTransaction: async (id: string) => {
     const response = await api.delete(`/api/transactions/${id}`);
+    return response.data;
+  },
+
+  getFilterOptions: async () => {
+    const response = await api.get('/api/transactions/filters/options');
+    return response.data;
+  },
+
+  bulkUpdateCategory: async (transactionIds: string[], category: string, subcategory: string) => {
+    const response = await api.put('/api/transactions/bulk/category', {
+      transaction_ids: transactionIds,
+      category,
+      subcategory,
+    });
+    return response.data;
+  },
+
+  bulkUpdateDescription: async (transactionIds: string[], cleanedDescription: string) => {
+    const response = await api.put('/api/transactions/bulk/description', {
+      transaction_ids: transactionIds,
+      cleaned_description: cleanedDescription,
+    });
+    return response.data;
+  },
+
+  getFixedCategories: async () => {
+    const response = await api.get('/api/transactions/categories/fixed');
     return response.data;
   },
 };

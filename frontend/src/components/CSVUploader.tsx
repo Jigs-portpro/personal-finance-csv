@@ -2,8 +2,8 @@
 
 import React, { useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { Upload, FileText, AlertCircle, CheckCircle, Loader2 } from 'lucide-react';
-import { uploadAPI } from '../utils/api';
+import { Upload, FileText, AlertCircle, CheckCircle, Loader2, CreditCard, Wallet, PiggyBank, TrendingUp, Plus } from 'lucide-react';
+import { uploadAPI, accountsAPI } from '../utils/api';
 import { formatFileSize } from '../utils/formatters';
 import toast from 'react-hot-toast';
 
@@ -19,9 +19,42 @@ interface BankFormat {
   required_columns: string[];
 }
 
+interface Account {
+  account_id: string;
+  account_name: string;
+  account_type: string;
+  bank_name: string;
+  last_four?: string;
+  is_active: boolean;
+}
+
+interface AccountFormData {
+  account_name: string;
+  account_type: string;
+  bank_name: string;
+  last_four: string;
+}
+
+const ACCOUNT_TYPE_OPTIONS = [
+  { value: 'checking', label: 'Checking', icon: Wallet },
+  { value: 'savings', label: 'Savings', icon: PiggyBank },
+  { value: 'credit_card', label: 'Credit Card', icon: CreditCard },
+  { value: 'investment', label: 'Investment', icon: TrendingUp },
+];
+
 const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className = '' }) => {
   const [isUploading, setIsUploading] = useState(false);
   const [selectedBank, setSelectedBank] = useState('');
+  const [selectedAccountType, setSelectedAccountType] = useState('checking');
+  const [selectedAccount, setSelectedAccount] = useState('');
+  const [accounts, setAccounts] = useState<Account[]>([]);
+  const [showNewAccountForm, setShowNewAccountForm] = useState(false);
+  const [newAccountForm, setNewAccountForm] = useState<AccountFormData>({
+    account_name: '',
+    account_type: 'checking',
+    bank_name: '',
+    last_four: '',
+  });
   const [uploadResult, setUploadResult] = useState<any>(null);
   const [supportedFormats, setSupportedFormats] = useState<BankFormat[]>([]);
 
@@ -37,11 +70,47 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
     fetchFormats();
   }, []);
 
+  React.useEffect(() => {
+    const fetchAccounts = async () => {
+      try {
+        const response = await accountsAPI.getAccounts({ type: selectedAccountType });
+        setAccounts(response.data || []);
+      } catch (error) {
+        console.error('Failed to fetch accounts:', error);
+      }
+    };
+    fetchAccounts();
+  }, [selectedAccountType]);
+
+  const handleCreateAccount = async () => {
+    try {
+      const response = await accountsAPI.createAccount(newAccountForm);
+      const newAccount = response.data;
+      setAccounts([...accounts, newAccount]);
+      setSelectedAccount(newAccount.account_id);
+      setShowNewAccountForm(false);
+      setNewAccountForm({
+        account_name: '',
+        account_type: selectedAccountType,
+        bank_name: '',
+        last_four: '',
+      });
+      toast.success('Account created successfully');
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to create account');
+    }
+  };
+
   const onDrop = useCallback(async (acceptedFiles: File[]) => {
     const file = acceptedFiles[0];
     
     if (!selectedBank) {
       toast.error('Please select a bank format first');
+      return;
+    }
+
+    if (!selectedAccount) {
+      toast.error('Please select an account');
       return;
     }
 
@@ -61,7 +130,7 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
     setUploadResult(null);
 
     try {
-      const result = await uploadAPI.uploadCSV(file, selectedBank);
+      const result = await uploadAPI.uploadCSV(file, selectedBank, selectedAccountType, selectedAccount);
       setUploadResult(result);
       
       if (result.success) {
@@ -80,7 +149,7 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
     } finally {
       setIsUploading(false);
     }
-  }, [selectedBank, onUploadComplete]);
+  }, [selectedBank, selectedAccountType, selectedAccount, onUploadComplete]);
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
@@ -89,12 +158,19 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
       'application/csv': ['.csv'],
     },
     maxFiles: 1,
-    disabled: isUploading || !selectedBank,
+    disabled: isUploading || !selectedBank || !selectedAccount,
   });
 
   const resetUpload = () => {
     setUploadResult(null);
     setSelectedBank('');
+    setSelectedAccount('');
+    setSelectedAccountType('checking');
+  };
+
+  const getAccountIcon = (type: string) => {
+    const option = ACCOUNT_TYPE_OPTIONS.find(opt => opt.value === type);
+    return option ? option.icon : Wallet;
   };
 
   return (
@@ -126,6 +202,114 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
         </div>
       </div>
 
+      {/* Account Type Selection */}
+      <div>
+        <label className="label mb-3">
+          Account Type
+        </label>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {ACCOUNT_TYPE_OPTIONS.map((option) => {
+            const IconComponent = option.icon;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => {
+                  setSelectedAccountType(option.value);
+                  setSelectedAccount('');
+                }}
+                className={`p-3 border rounded-lg text-left transition-colors ${
+                  selectedAccountType === option.value
+                    ? 'border-primary-500 bg-primary-50 text-primary-700'
+                    : 'border-gray-200 hover:border-gray-300 bg-white'
+                }`}
+              >
+                <div className="flex items-center space-x-2">
+                  <IconComponent className="w-4 h-4" />
+                  <span className="font-medium text-sm">{option.label}</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Account Selection */}
+      <div>
+        <label className="label mb-3">
+          Select Account
+        </label>
+        
+        {accounts.length === 0 ? (
+          <div className="text-center py-6 border-2 border-dashed border-gray-200 rounded-lg">
+            <CreditCard className="w-8 h-8 text-gray-400 mx-auto mb-3" />
+            <p className="text-gray-600 mb-3">No {ACCOUNT_TYPE_OPTIONS.find(opt => opt.value === selectedAccountType)?.label.toLowerCase()} accounts found</p>
+            <button
+              onClick={() => {
+                setNewAccountForm({
+                  ...newAccountForm,
+                  account_type: selectedAccountType,
+                });
+                setShowNewAccountForm(true);
+              }}
+              className="btn-outline btn-sm"
+            >
+              <Plus className="w-4 h-4 mr-1" />
+              Create New Account
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-3">
+              {accounts.map((account) => {
+                const IconComponent = getAccountIcon(account.account_type);
+                return (
+                  <button
+                    key={account.account_id}
+                    type="button"
+                    onClick={() => setSelectedAccount(account.account_id)}
+                    className={`p-3 border rounded-lg text-left transition-colors ${
+                      selectedAccount === account.account_id
+                        ? 'border-primary-500 bg-primary-50 text-primary-700'
+                        : 'border-gray-200 hover:border-gray-300 bg-white'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-3">
+                        <IconComponent className="w-5 h-5 text-gray-500" />
+                        <div>
+                          <div className="font-medium">{account.account_name}</div>
+                          <div className="text-sm text-gray-600">{account.bank_name}</div>
+                        </div>
+                      </div>
+                      {account.last_four && (
+                        <div className="text-sm text-gray-500 font-mono">
+                          ****{account.last_four}
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+            
+            <button
+              onClick={() => {
+                setNewAccountForm({
+                  ...newAccountForm,
+                  account_type: selectedAccountType,
+                });
+                setShowNewAccountForm(true);
+              }}
+              className="w-full p-3 border-2 border-dashed border-gray-200 rounded-lg text-gray-600 hover:border-gray-300 hover:text-gray-700 transition-colors"
+            >
+              <Plus className="w-4 h-4 mx-auto mb-1" />
+              <span className="text-sm">Add Another Account</span>
+            </button>
+          </div>
+        )}
+      </div>
+
       {/* Upload Area */}
       <div
         {...getRootProps()}
@@ -135,7 +319,7 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
             : selectedBank
             ? 'border-gray-300 hover:border-gray-400'
             : 'border-gray-200 bg-gray-50'
-        } ${!selectedBank || isUploading ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+        } ${!selectedBank || !selectedAccount || isUploading ? 'cursor-not-allowed' : 'cursor-pointer'}`}
       >
         <input {...getInputProps()} />
         
@@ -151,6 +335,8 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
               <p className="text-lg font-medium text-gray-900">Processing CSV file...</p>
             ) : !selectedBank ? (
               <p className="text-lg font-medium text-gray-500">Select a bank format first</p>
+            ) : !selectedAccount ? (
+              <p className="text-lg font-medium text-gray-500">Select an account</p>
             ) : isDragActive ? (
               <p className="text-lg font-medium text-primary-600">Drop the CSV file here...</p>
             ) : (
@@ -257,6 +443,114 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
                       <li key={index}>{column}</li>
                     ))}
                 </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Account Creation Modal */}
+      {showNewAccountForm && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6">
+              <div className="flex justify-between items-center mb-6">
+                <h2 className="text-xl font-semibold text-gray-900">
+                  Create New Account
+                </h2>
+                <button
+                  onClick={() => {
+                    setShowNewAccountForm(false);
+                    setNewAccountForm({
+                      account_name: '',
+                      account_type: selectedAccountType,
+                      bank_name: '',
+                      last_four: '',
+                    });
+                  }}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  ×
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="label">Account Name</label>
+                  <input
+                    type="text"
+                    value={newAccountForm.account_name}
+                    onChange={(e) => setNewAccountForm({ ...newAccountForm, account_name: e.target.value })}
+                    className="input"
+                    placeholder="e.g., Chase Freedom Checking"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="label">Account Type</label>
+                  <select
+                    value={newAccountForm.account_type}
+                    onChange={(e) => setNewAccountForm({ ...newAccountForm, account_type: e.target.value })}
+                    className="input"
+                    required
+                  >
+                    {ACCOUNT_TYPE_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="label">Bank Name</label>
+                  <input
+                    type="text"
+                    value={newAccountForm.bank_name}
+                    onChange={(e) => setNewAccountForm({ ...newAccountForm, bank_name: e.target.value })}
+                    className="input"
+                    placeholder="e.g., Chase Bank"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="label">Last 4 Digits (Optional)</label>
+                  <input
+                    type="text"
+                    value={newAccountForm.last_four}
+                    onChange={(e) => setNewAccountForm({ ...newAccountForm, last_four: e.target.value.replace(/\D/g, '').slice(0, 4) })}
+                    className="input"
+                    placeholder="1234"
+                    maxLength={4}
+                  />
+                </div>
+
+                <div className="flex space-x-3 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowNewAccountForm(false);
+                      setNewAccountForm({
+                        account_name: '',
+                        account_type: selectedAccountType,
+                        bank_name: '',
+                        last_four: '',
+                      });
+                    }}
+                    className="btn-outline flex-1"
+                  >
+                    Cancel
+                  </button>
+                  <button 
+                    onClick={handleCreateAccount}
+                    className="btn-primary flex-1"
+                    disabled={!newAccountForm.account_name || !newAccountForm.bank_name}
+                  >
+                    Create Account
+                  </button>
+                </div>
               </div>
             </div>
           </div>
