@@ -4,7 +4,7 @@
 export const CATEGORIES = {
   'Income': {
     subcategories: [
-      'Salary/Wages',
+      'Salary',
       'Freelance/Contract',
       'Unemployment Benefits', 
       'Disability Benefits',
@@ -16,6 +16,7 @@ export const CATEGORIES = {
       'Business Income',
       'Side Hustle',
       'Gifts Received',
+      'Refunds',
       'Other Income'
     ],
     is_income: true
@@ -26,7 +27,7 @@ export const CATEGORIES = {
       'Groceries',
       'Restaurants',
       'Fast Food',
-      'Coffee/Cafe', 
+      'Coffee & Tea', 
       'Bars/Alcohol',
       'Food Delivery',
       'Meal Kits',
@@ -38,7 +39,7 @@ export const CATEGORIES = {
 
   'Transportation': {
     subcategories: [
-      'Gas/Fuel',
+      'Gas & Fuel',
       'Car Payment',
       'Car Insurance',
       'Car Maintenance/Repair',
@@ -55,17 +56,20 @@ export const CATEGORIES = {
 
   'Bills & Utilities': {
     subcategories: [
+      'Auto/Property Insurance',
+      'Credit Card Payment',
+      'Insurance',
+      'Internet',
+      'Life Insurance',
+      'Other',
+      'Utilities',
       'Electric',
       'Gas/Heat',
       'Water/Sewer',
-      'Internet',
       'Phone/Mobile',
       'Cable/Streaming',
       'Trash/Recycling',
       'HOA Fees',
-      'Credit Card Payment',
-      'Life Insurance',
-      'Auto/Property Insurance',
       'Other Utilities'
     ],
     is_income: false
@@ -85,8 +89,9 @@ export const CATEGORIES = {
     is_income: false
   },
 
-  'Healthcare & Medical': {
+  'Healthcare': {
     subcategories: [
+      'Pharmacy',
       'Doctor Visits',
       'Dental Care', 
       'Vision Care',
@@ -128,8 +133,19 @@ export const CATEGORIES = {
     is_income: false
   },
 
+  'Travel': {
+    subcategories: [
+      'Flights',
+      'Hotels',
+      'Car Rental',
+      'Other Travel'
+    ],
+    is_income: false
+  },
+
   'Education': {
     subcategories: [
+      'Tuition',
       'Tuition/Fees',
       'Books/Supplies',
       'Student Loans',
@@ -166,6 +182,8 @@ export const CATEGORIES = {
 
   'Financial Services': {
     subcategories: [
+      'Insurance',
+      'Other',
       'Bank Fees',
       'Investment Fees',
       'Tax Preparation',
@@ -191,10 +209,13 @@ export const CATEGORIES = {
 
   'Transfers': {
     subcategories: [
-      'Internal Transfer',
-      'P2P Payment Sent',
-      'P2P Payment Received', 
       'ATM/Cash Withdrawal',
+      'Bank Transfer',
+      'College Savings Plan',
+      'Internal Transfers',
+      'P2P Payments Received',
+      'P2P Payments Sent',
+      'Internal Transfer',
       'Investment Transfer',
       'Savings Transfer',
       'Credit Card Payment',
@@ -228,6 +249,7 @@ export const CATEGORIES = {
   'Other': {
     subcategories: [
       'Miscellaneous',
+      'Other',
       'Uncategorized'
     ],
     is_income: false
