@@ -18,7 +18,10 @@ import {
   Filter,
   Edit2,
   X,
-  Check
+  Check,
+  AlertTriangle,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { transactionsAPI } from '@/utils/api';
 import { format } from 'date-fns';
@@ -99,6 +102,9 @@ export default function TransactionsPage() {
     category: '',
     subcategory: ''
   });
+  
+  // Anomaly details state
+  const [expandedAnomalies, setExpandedAnomalies] = useState<string[]>([]);
 
   // Data fetching
   useEffect(() => {
@@ -277,6 +283,27 @@ export default function TransactionsPage() {
   const handleCancelEdit = () => {
     setEditingTransaction(null);
     setEditForm({ description: '', category: '', subcategory: '' });
+  };
+
+  const toggleAnomalyExpansion = (transactionId: string) => {
+    setExpandedAnomalies(prev => 
+      prev.includes(transactionId)
+        ? prev.filter(id => id !== transactionId)
+        : [...prev, transactionId]
+    );
+  };
+
+  const getAnomalySeverityColor = (severity: string) => {
+    switch (severity) {
+      case 'high':
+        return 'text-red-400 bg-red-400/10 border-red-400/20';
+      case 'medium':
+        return 'text-yellow-400 bg-yellow-400/10 border-yellow-400/20';
+      case 'low':
+        return 'text-blue-400 bg-blue-400/10 border-blue-400/20';
+      default:
+        return 'text-gray-400 bg-gray-400/10 border-gray-400/20';
+    }
   };
 
 
@@ -547,11 +574,39 @@ export default function TransactionsPage() {
 
                   {/* Anomaly Flags */}
                   {transaction.anomaly_flags && transaction.anomaly_flags.length > 0 && (
-                    <div className="flex items-center space-x-2 pt-2 border-t border-gray-700/50">
-                      <div className="h-2 w-2 rounded-full bg-yellow-400"></div>
-                      <span className="text-xs text-yellow-400">
-                        {transaction.anomaly_flags.length} anomal{transaction.anomaly_flags.length === 1 ? 'y' : 'ies'} detected
-                      </span>
+                    <div className="pt-2 border-t border-gray-700/50">
+                      <button
+                        onClick={() => toggleAnomalyExpansion(transaction.transaction_id)}
+                        className="flex items-center space-x-2 text-xs text-yellow-400 hover:text-yellow-300 transition-colors"
+                      >
+                        <AlertTriangle className="h-3 w-3" />
+                        <span>
+                          {transaction.anomaly_flags.length} anomal{transaction.anomaly_flags.length === 1 ? 'y' : 'ies'} detected
+                        </span>
+                        {expandedAnomalies.includes(transaction.transaction_id) ? 
+                          <ChevronUp className="h-3 w-3" /> : 
+                          <ChevronDown className="h-3 w-3" />
+                        }
+                      </button>
+                      
+                      {expandedAnomalies.includes(transaction.transaction_id) && (
+                        <div className="mt-2 space-y-2">
+                          {transaction.anomaly_flags.map((anomaly, index) => (
+                            <div
+                              key={index}
+                              className={`p-2 rounded-md border text-xs ${getAnomalySeverityColor(anomaly.severity)}`}
+                            >
+                              <div className="flex items-center justify-between mb-1">
+                                <span className="font-medium capitalize">{anomaly.type.replace('_', ' ')}</span>
+                                <span className="text-xs opacity-75">
+                                  {anomaly.severity} ({anomaly.confidence}% confidence)
+                                </span>
+                              </div>
+                              <p className="opacity-90">{anomaly.description}</p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -609,13 +664,40 @@ export default function TransactionsPage() {
                               <div className="h-2 w-2 rounded-full bg-blue-400" title="Recurring"></div>
                             )}
                             {transaction.anomaly_flags && transaction.anomaly_flags.length > 0 && (
-                              <div className="h-2 w-2 rounded-full bg-yellow-400" title="Anomaly detected"></div>
+                              <div 
+                                className="h-2 w-2 rounded-full bg-yellow-400 cursor-pointer" 
+                                title={`${transaction.anomaly_flags.length} anomal${transaction.anomaly_flags.length === 1 ? 'y' : 'ies'} detected - Click to expand`}
+                                onClick={() => toggleAnomalyExpansion(transaction.transaction_id)}
+                              ></div>
                             )}
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
+                  
+                  {/* Expanded Anomaly Details for List View */}
+                  {expandedAnomalies.includes(transaction.transaction_id) && 
+                   transaction.anomaly_flags && transaction.anomaly_flags.length > 0 && (
+                    <div className="mt-3 pt-3 border-t border-gray-700/50">
+                      <div className="space-y-2">
+                        {transaction.anomaly_flags.map((anomaly, index) => (
+                          <div
+                            key={index}
+                            className={`p-2 rounded-md border text-xs ${getAnomalySeverityColor(anomaly.severity)}`}
+                          >
+                            <div className="flex items-center justify-between mb-1">
+                              <span className="font-medium capitalize">{anomaly.type.replace('_', ' ')}</span>
+                              <span className="text-xs opacity-75">
+                                {anomaly.severity} ({anomaly.confidence}% confidence)
+                              </span>
+                            </div>
+                            <p className="opacity-90">{anomaly.description}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

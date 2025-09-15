@@ -301,14 +301,14 @@ Return ONLY a JSON object with this exact format:
   async detectAnomalies(transaction) {
     const anomalies = [];
     
-    // Check for duplicates
-    const duplicates = await Transaction.findDuplicates(transaction, 24);
+    // Check for duplicates with a stricter 2-hour window
+    const duplicates = await Transaction.findDuplicates(transaction, 2);
     if (duplicates.length > 0) {
       anomalies.push({
         type: 'duplicate',
         severity: 'high',
-        description: `Potential duplicate of ${duplicates.length} similar transaction(s)`,
-        confidence: 90
+        description: `Potential duplicate of ${duplicates.length} similar transaction(s) within 2 hours`,
+        confidence: 85
       });
     }
     

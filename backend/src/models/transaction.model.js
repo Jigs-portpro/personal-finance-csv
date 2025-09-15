@@ -147,7 +147,7 @@ transactionSchema.methods.markAsRecurring = function(pattern) {
   return this.save();
 };
 
-transactionSchema.statics.findDuplicates = function(transaction, timeWindowHours = 24) {
+transactionSchema.statics.findDuplicates = function(transaction, timeWindowHours = 2) {
   const timeWindow = timeWindowHours * 60 * 60 * 1000;
   const startTime = new Date(transaction.date.getTime() - timeWindow);
   const endTime = new Date(transaction.date.getTime() + timeWindow);
@@ -156,7 +156,8 @@ transactionSchema.statics.findDuplicates = function(transaction, timeWindowHours
     _id: { $ne: transaction._id },
     amount: transaction.amount,
     date: { $gte: startTime, $lte: endTime },
-    $or: [
+    account_id: transaction.account_id,
+    $and: [
       { cleaned_description: transaction.cleaned_description },
       { merchant_id: transaction.merchant_id }
     ]
