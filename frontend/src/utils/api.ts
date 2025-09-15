@@ -110,6 +110,11 @@ export const transactionsAPI = {
     });
     return response.data;
   },
+
+  updateTransaction: async (id: string, updates: any) => {
+    const response = await api.put(`/api/transactions/${id}`, updates);
+    return response.data;
+  },
   
   searchTransactions: async (term: string, params?: any) => {
     const response = await api.get(`/api/transactions/search/${term}`, { params });

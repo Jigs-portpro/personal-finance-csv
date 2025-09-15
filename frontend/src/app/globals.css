@@ -1,146 +1,302 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
-  html {
-    font-family: Inter, system-ui, sans-serif;
+  :root {
+    /* Light mode variables - matching Archon */
+    --background: 0 0% 98%;
+    --foreground: 240 10% 3.9%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --primary: 271 91% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --accent: 271 91% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.5rem;
+    --purple-accent: 271 91% 65%;
+    --green-accent: 160 84% 39%;
+    --pink-accent: 330 90% 65%;
+    --blue-accent: 217 91% 60%;
   }
   
+  .dark {
+    /* Dark mode variables - matching Archon */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+    --primary: 271 91% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --accent: 271 91% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --ring: 240 3.7% 15.9%;
+    --radius: 0.5rem;
+    --purple-accent: 271 91% 65%;
+    --green-accent: 160 84% 39%;
+    --pink-accent: 330 90% 65%;
+    --blue-accent: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
   body {
-    @apply bg-gray-50 text-gray-900;
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
 @layer components {
-  .btn {
-    @apply inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  /* Grid pattern for background (actually used in MainLayout) */
+  .neon-grid {
+    background-image:
+      linear-gradient(to right, #a855f720 1px, transparent 1px),
+      linear-gradient(to bottom, #a855f720 1px, transparent 1px);
+    background-size: 40px 40px;
   }
   
-  .btn-primary {
-    @apply btn bg-primary-600 text-white hover:bg-primary-700 px-4 py-2;
+  .dark .neon-grid {
+    background-image:
+      linear-gradient(to right, #a855f730 1px, transparent 1px),
+      linear-gradient(to bottom, #a855f730 1px, transparent 1px);
   }
-  
-  .btn-secondary {
-    @apply btn bg-gray-100 text-gray-900 hover:bg-gray-200 px-4 py-2;
+
+  /* Glassmorphism button styles - from Archon */
+  .glass-button {
+    @apply backdrop-blur-md bg-gradient-to-b from-white/80 to-white/60 dark:from-white/10 dark:to-black/30;
+    @apply border border-gray-200 dark:border-zinc-800/50;
+    @apply shadow-[0_10px_30px_-15px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_30px_-15px_rgba(0,0,0,0.7)];
+    @apply transition-all duration-300;
   }
-  
-  .btn-outline {
-    @apply btn border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 px-4 py-2;
+
+  .glass-button:hover {
+    @apply bg-cyan-500/10 dark:bg-cyan-400/10;
   }
-  
-  .btn-sm {
-    @apply px-3 py-1.5 text-xs;
+
+  /* Custom scrollbar styles */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--blue-accent) / 0.30) transparent;
   }
-  
-  .btn-lg {
-    @apply px-6 py-3 text-base;
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
   }
-  
-  .card {
-    @apply rounded-lg border border-gray-200 bg-white p-6 shadow-sm;
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
   }
-  
-  .input {
-    @apply flex w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--blue-accent) / 0.30);
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
   }
-  
-  .label {
-    @apply text-sm font-medium leading-none text-gray-700;
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--blue-accent) / 0.50);
   }
-  
-  .error-text {
-    @apply text-sm text-red-600;
+
+  .dark .custom-scrollbar {
+    scrollbar-color: hsl(var(--blue-accent) / 0.45) transparent;
   }
-  
-  .success-text {
-    @apply text-sm text-green-600;
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--blue-accent) / 0.40);
   }
-  
-  .badge {
-    @apply inline-flex items-center rounded-full px-2 py-1 text-xs font-medium;
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--blue-accent) / 0.60);
   }
-  
-  .badge-success {
-    @apply badge bg-green-100 text-green-800;
+
+  /* Finance-specific glassmorphism cards - Enhanced Archon style with lamp-like glow */
+  .finance-card {
+    @apply backdrop-blur-md bg-gradient-to-b from-white/80 to-white/60 dark:from-white/10 dark:to-black/30;
+    @apply border border-gray-200/80 dark:border-zinc-700/60;
+    @apply rounded-xl p-6;
+    @apply transition-all duration-300;
+    position: relative;
+    box-shadow: 
+      0 1px 3px 0 rgba(0, 0, 0, 0.1),
+      0 1px 2px 0 rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 0 0 1px rgba(168, 85, 247, 0.1);
   }
-  
-  .badge-warning {
-    @apply badge bg-yellow-100 text-yellow-800;
+
+  .finance-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(135deg, 
+      rgba(168, 85, 247, 0.2) 0%, 
+      rgba(59, 130, 246, 0.1) 25%,
+      transparent 50%,
+      rgba(168, 85, 247, 0.1) 75%,
+      rgba(168, 85, 247, 0.2) 100%
+    );
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
   }
-  
-  .badge-error {
-    @apply badge bg-red-100 text-red-800;
+
+  .dark .finance-card {
+    box-shadow: 
+      0 1px 3px 0 rgba(0, 0, 0, 0.7),
+      0 1px 2px 0 rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 0 20px -5px rgba(168, 85, 247, 0.1);
   }
-  
-  .badge-info {
-    @apply badge bg-blue-100 text-blue-800;
+
+  .finance-card:hover {
+    @apply border-purple-400/60 dark:border-purple-400/40;
+    transform: translateY(-2px);
+    box-shadow: 
+      0 4px 25px -5px rgba(168, 85, 247, 0.25),
+      0 10px 30px -5px rgba(59, 130, 246, 0.15),
+      0 20px 40px -10px rgba(168, 85, 247, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+      0 0 0 1px rgba(168, 85, 247, 0.3);
   }
-  
-  .table {
-    @apply w-full border-collapse;
+
+  .dark .finance-card:hover {
+    box-shadow: 
+      0 4px 25px -5px rgba(168, 85, 247, 0.4),
+      0 10px 30px -5px rgba(59, 130, 246, 0.3),
+      0 20px 40px -10px rgba(168, 85, 247, 0.2),
+      0 30px 60px -15px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 0 0 1px rgba(168, 85, 247, 0.4),
+      0 0 30px -5px rgba(168, 85, 247, 0.3);
   }
-  
-  .table th {
-    @apply border-b border-gray-200 bg-gray-50 px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500;
+
+  /* Transaction card specific styling with lamp-like glow */
+  .transaction-card {
+    @apply backdrop-blur-md bg-gradient-to-b from-white/90 to-white/70 dark:from-white/5 dark:to-black/20;
+    @apply border border-gray-200/60 dark:border-zinc-700/40;
+    @apply rounded-lg p-4;
+    @apply transition-all duration-300;
+    position: relative;
+    box-shadow: 
+      0 1px 3px 0 rgba(0, 0, 0, 0.05),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 0 0 1px rgba(59, 130, 246, 0.08);
   }
-  
-  .table td {
-    @apply border-b border-gray-100 px-4 py-4 text-sm text-gray-900;
+
+  .transaction-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(135deg, 
+      rgba(59, 130, 246, 0.15) 0%, 
+      rgba(168, 85, 247, 0.08) 25%,
+      transparent 50%,
+      rgba(59, 130, 246, 0.08) 75%,
+      rgba(59, 130, 246, 0.15) 100%
+    );
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
   }
-  
-  .table tr:hover {
-    @apply bg-gray-50;
+
+  .dark .transaction-card {
+    box-shadow: 
+      0 1px 3px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.03),
+      0 0 0 1px rgba(255, 255, 255, 0.03),
+      0 0 15px -3px rgba(59, 130, 246, 0.08);
   }
-  
-  .loading-spinner {
-    @apply animate-spin rounded-full border-2 border-gray-200 border-t-primary-600;
+
+  .transaction-card:hover {
+    @apply border-blue-300/40 dark:border-blue-400/30;
+    transform: translateY(-1px);
+    box-shadow: 
+      0 2px 15px -3px rgba(59, 130, 246, 0.2),
+      0 5px 20px -3px rgba(168, 85, 247, 0.1),
+      0 10px 25px -5px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+      0 0 0 1px rgba(59, 130, 246, 0.25);
   }
-  
-  .stats-card {
-    @apply card border-l-4;
-  }
-  
-  .stats-card.positive {
-    @apply border-l-green-500;
-  }
-  
-  .stats-card.negative {
-    @apply border-l-red-500;
-  }
-  
-  .stats-card.neutral {
-    @apply border-l-blue-500;
+
+  .dark .transaction-card:hover {
+    box-shadow: 
+      0 2px 15px -3px rgba(59, 130, 246, 0.3),
+      0 5px 20px -3px rgba(168, 85, 247, 0.2),
+      0 10px 25px -5px rgba(0, 0, 0, 0.6),
+      0 15px 35px -8px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 0 0 1px rgba(59, 130, 246, 0.3),
+      0 0 20px -3px rgba(59, 130, 246, 0.2);
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Animation delays */
+.animation-delay-150 {
+  animation-delay: 150ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+/* Pulse glow animation - from Archon */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 20px 10px hsl(var(--blue-accent) / 0.50),
+      0 0 40px 20px hsl(var(--blue-accent) / 0.30);
   }
-  
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  50% {
+    box-shadow:
+      0 0 30px 15px hsl(var(--blue-accent) / 0.70),
+      0 0 60px 30px hsl(var(--blue-accent) / 0.40);
   }
-  
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .gradient-primary {
-    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  }
-  
-  .gradient-success {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  }
-  
-  .gradient-warning {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-  }
-  
-  .gradient-error {
-    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-glow {
+    animation: none !important;
   }
 }

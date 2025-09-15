@@ -215,6 +215,139 @@ const sanitizeObject = (obj) => {
   return sanitized;
 };
 
+// Enhanced validation schemas for better security
+const bulkCategoryUpdateSchema = Joi.object({
+  transaction_ids: Joi.array()
+    .items(Joi.string().uuid().required())
+    .min(1)
+    .max(1000)
+    .required()
+    .messages({
+      'array.min': 'At least one transaction ID is required',
+      'array.max': 'Cannot update more than 1000 transactions at once'
+    }),
+  category: Joi.string().valid(
+    'Food & Dining',
+    'Transportation', 
+    'Shopping',
+    'Entertainment',
+    'Bills & Utilities',
+    'Healthcare',
+    'Travel',
+    'Education',
+    'Personal Care',
+    'Income',
+    'Transfers',
+    'Technology',
+    'Financial Services',
+    'Other'
+  ).required(),
+  subcategory: Joi.string().trim().min(1).max(100).optional()
+});
+
+const accountSchema = Joi.object({
+  account_id: Joi.string().uuid().required(),
+  account_name: Joi.string().trim().min(1).max(100).required(),
+  account_type: Joi.string().valid('checking', 'savings', 'credit_card', 'investment').required(),
+  bank_name: Joi.string().trim().min(1).max(100).required(),
+  balance: Joi.number().optional(),
+  currency: Joi.string().length(3).uppercase().default('USD').optional()
+});
+
+const dateRangeSchema = Joi.object({
+  start_date: Joi.date().iso().max('now').required(),
+  end_date: Joi.date().iso().min(Joi.ref('start_date')).max('now').required()
+}).messages({
+  'date.max': 'Dates cannot be in the future',
+  'date.min': 'End date must be after start date'
+});
+
+// ID validation schema
+const idSchema = Joi.object({
+  id: Joi.string().uuid().required().messages({
+    'string.uuid': 'Invalid ID format. Must be a valid UUID.'
+  })
+});
+
+// File upload validation
+const fileValidationSchema = Joi.object({
+  fieldname: Joi.string().valid('file').required(),
+  originalname: Joi.string().pattern(/\.(csv)$/i).required().messages({
+    'string.pattern.base': 'Only CSV files are allowed'
+  }),
+  mimetype: Joi.string().valid('text/csv', 'application/csv', 'text/plain').required(),
+  size: Joi.number().max(52428800).required().messages({ // 50MB
+    'number.max': 'File size cannot exceed 50MB'
+  })
+});
+
+const validateBulkCategoryUpdate = (data) => {
+  const { error, value } = bulkCategoryUpdateSchema.validate(data);
+  if (error) {
+    throw new Error(`Bulk category update validation error: ${error.details[0].message}`);
+  }
+  return value;
+};
+
+const validateAccount = (account) => {
+  const { error, value } = accountSchema.validate(account);
+  if (error) {
+    throw new Error(`Account validation error: ${error.details[0].message}`);
+  }
+  return value;
+};
+
+const validateDateRange = (dates) => {
+  const { error, value } = dateRangeSchema.validate(dates);
+  if (error) {
+    throw new Error(`Date range validation error: ${error.details[0].message}`);
+  }
+  return value;
+};
+
+const validateId = (id) => {
+  const { error, value } = idSchema.validate({ id });
+  if (error) {
+    throw new Error(`ID validation error: ${error.details[0].message}`);
+  }
+  return value.id;
+};
+
+const validateFileUpload = (file) => {
+  const { error, value } = fileValidationSchema.validate(file);
+  if (error) {
+    throw new Error(`File validation error: ${error.details[0].message}`);
+  }
+  return value;
+};
+
+// Enhanced request validation middleware
+const createValidationMiddleware = (schema, property = 'body') => {
+  return (req, res, next) => {
+    const { error, value } = schema.validate(req[property], { 
+      abortEarly: false,
+      stripUnknown: true 
+    });
+    
+    if (error) {
+      const errors = error.details.map(detail => ({
+        field: detail.path.join('.'),
+        message: detail.message,
+        value: detail.context?.value
+      }));
+      
+      return res.status(400).json({
+        success: false,
+        message: 'Validation failed',
+        errors: errors
+      });
+    }
+    
+    req[property] = value;
+    next();
+  };
+};
+
 export {
   validateTransaction,
   validateUploadParams,
@@ -225,6 +358,17 @@ export {
   validateCSVRow,
   validateEmail,
   validatePassword,
+  validateBulkCategoryUpdate,
+  validateAccount,
+  validateDateRange,
+  validateId,
+  validateFileUpload,
   sanitizeString,
-  sanitizeObject
+  sanitizeObject,
+  createValidationMiddleware,
+  bulkCategoryUpdateSchema,
+  accountSchema,
+  dateRangeSchema,
+  idSchema,
+  fileValidationSchema
 };

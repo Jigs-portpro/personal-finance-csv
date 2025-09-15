@@ -1,51 +1,25 @@
 'use client';
 
 import * as React from 'react';
-import { useState, useEffect, useMemo, lazy, Suspense } from 'react';
-import { 
-  PieChart, 
-  Pie, 
-  Cell, 
-  BarChart, 
-  Bar, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
-  ResponsiveContainer,
-  LineChart,
-  Line
-} from 'recharts';
+import { useState, useEffect, useMemo } from 'react';
 import { 
   TrendingUp, 
   TrendingDown, 
   DollarSign, 
   CreditCard, 
-  AlertCircle,
   Calendar,
   Upload,
   ArrowRight,
-  Receipt
+  Receipt,
+  Activity,
+  Target,
+  BarChart3,
+  PieChart,
+  ExternalLink,
+  RefreshCcw
 } from 'lucide-react';
-import { transactionsAPI } from '../utils/api';
-import { formatCurrency, formatPercentage, getCategoryColor } from '../utils/formatters';
+import { formatCurrency } from '../utils/formatters';
 import Link from 'next/link';
-import { BackgroundGradient } from '@/components/ui/aceternity/background-gradient';
-import { TextGenerateEffect } from '@/components/ui/aceternity/text-generate-effect';
-import { HoverEffect } from '@/components/ui/aceternity/hover-effect';
-// import { SimplifiedSparkles } from '@/components/ui/aceternity/sparkles-core';
-import NumberTicker from '@/components/ui/aceternity/number-ticker';
-
-// Lazy load heavy components for better performance
-const AnimatedPieChart = lazy(() => import('@/components/ui/aceternity/animated-chart').then(module => ({ default: module.AnimatedPieChart })));
-const BackgroundBeams = lazy(() => import('@/components/ui/aceternity/background-beams').then(module => ({ default: module.BackgroundBeams })));
-
-// Loading components for lazy-loaded elements
-const ChartSkeleton = () => (
-  <div className="animate-pulse h-[300px] bg-gray-200 rounded-lg flex items-center justify-center">
-    <div className="text-gray-500">Loading chart...</div>
-  </div>
-);
 
 interface Transaction {
   transaction_id: string;
@@ -67,13 +41,84 @@ interface DashboardStats {
   categoryBreakdown: Array<{category: string; amount: number; count: number}>;
 }
 
-// The backend now handles smart categorization, so we simplified the frontend logic
+interface FinanceCard {
+  title: string;
+  description: string;
+  value?: string;
+  count?: number;
+  status: 'Active' | 'Pending' | 'Completed';
+  updated: string;
+  icon: React.ReactNode;
+  link: string;
+}
 
 const Dashboard = () => {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [hasData, setHasData] = useState(false);
+
+  // Create finance cards that mimic the knowledge base design
+  const financeCards: FinanceCard[] = useMemo(() => {
+    if (!stats) return [];
+    
+    return [
+      {
+        title: "Account Overview",
+        description: `Your financial accounts overview with ${stats.totalTransactions.toLocaleString()} total transactions across all connected accounts and cards.`,
+        count: stats.totalTransactions,
+        status: 'Active',
+        updated: new Date().toLocaleDateString(),
+        icon: <CreditCard className="h-5 w-5" />,
+        link: "/accounts"
+      },
+      {
+        title: "Transaction Analytics",
+        description: `Comprehensive transaction analysis with smart categorization and spending pattern recognition across all your financial data.`,
+        count: Math.floor(stats.totalExpenses),
+        status: 'Active', 
+        updated: new Date().toLocaleDateString(),
+        icon: <BarChart3 className="h-5 w-5" />,
+        link: "/transactions"
+      },
+      {
+        title: "Income Tracking",
+        description: `Track and analyze your income sources with detailed breakdowns and trend analysis to understand your earning patterns.`,
+        count: Math.floor(stats.totalIncome),
+        status: 'Active',
+        updated: new Date().toLocaleDateString(),
+        icon: <TrendingUp className="h-5 w-5" />,
+        link: "/analytics"
+      },
+      {
+        title: "Budget Management",
+        description: `Intelligent budget tracking and expense categorization with AI-powered insights to help you manage your finances better.`,
+        count: stats.categoryBreakdown.length,
+        status: 'Active',
+        updated: new Date().toLocaleDateString(),
+        icon: <Target className="h-5 w-5" />,
+        link: "/analytics"
+      },
+      {
+        title: "Recurring Payments",
+        description: `Monitor and manage your recurring payments, subscriptions, and automatic transactions to avoid unexpected charges.`,
+        count: transactions.filter(t => t.is_recurring).length,
+        status: transactions.filter(t => t.is_recurring).length > 0 ? 'Active' : 'Pending',
+        updated: new Date().toLocaleDateString(),
+        icon: <RefreshCcw className="h-5 w-5" />,
+        link: "/subscriptions"
+      },
+      {
+        title: "Financial Reports",
+        description: `Generate detailed financial reports and export your data in various formats for accounting and tax preparation purposes.`,
+        count: 946,
+        status: 'Active',
+        updated: new Date().toLocaleDateString(),
+        icon: <Receipt className="h-5 w-5" />,
+        link: "/analytics"
+      }
+    ];
+  }, [stats, transactions]);
 
   useEffect(() => {
     fetchDashboardData();
@@ -140,17 +185,11 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="p-8">
-        <div className="animate-pulse space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="h-32 bg-gray-200 rounded-lg"></div>
-            ))}
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="h-80 bg-gray-200 rounded-lg"></div>
-            <div className="h-80 bg-gray-200 rounded-lg"></div>
-          </div>
+      <div className="space-y-6">
+        <div className="animate-pulse grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[...Array(6)].map((_, i) => (
+            <div key={i} className="h-48 bg-gray-800/50 rounded-lg border border-gray-700"></div>
+          ))}
         </div>
       </div>
     );
@@ -158,392 +197,166 @@ const Dashboard = () => {
 
   if (!hasData) {
     return (
-      <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50">
-        {/* <SimplifiedSparkles className="absolute inset-0 z-0" /> */}
-        <BackgroundGradient className="min-h-screen flex items-center justify-center">
-          <div className="relative z-10 text-center py-12 px-8 max-w-4xl mx-auto">
-            <div className="mb-8">
-              <Upload className="w-20 h-20 text-blue-600 mx-auto mb-6 animate-pulse" />
-            </div>
-            <TextGenerateEffect
-              words="Welcome to Personal Finance Tracker"
-              className="text-4xl md:text-6xl font-bold text-gray-900 mb-6"
-            />
-            <div className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              Get started by uploading your bank CSV files to see intelligent categorization and insights with AI-powered analysis.
-            </div>
-            <BackgroundGradient className="inline-block rounded-full p-1">
-              <Link 
-                href="/upload" 
-                className="inline-flex items-center px-8 py-4 bg-white text-blue-600 font-semibold rounded-full hover:bg-gray-50 transition-colors duration-300 shadow-lg"
-              >
-                Upload Your First CSV
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
-            </BackgroundGradient>
-          </div>
-        </BackgroundGradient>
+      <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-6">
+        <div className="text-center">
+          <Upload className="w-16 h-16 text-emerald-400 mx-auto mb-4 animate-pulse" />
+          <h2 className="text-2xl font-semibold text-white mb-2">Welcome to Finance Hub</h2>
+          <p className="text-gray-400 mb-6 max-w-md">
+            Get started by uploading your bank CSV files to see intelligent categorization and insights with AI-powered analysis.
+          </p>
+          <Link 
+            href="/upload" 
+            className="inline-flex items-center px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition-colors duration-200"
+          >
+            Upload Your First CSV
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </div>
       </div>
     );
   }
 
   if (!stats) {
     return (
-      <div className="p-8">
-        <div className="text-center py-12">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Processing your transaction data...</p>
+      <div className="flex items-center justify-center min-h-[60vh]">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500 mx-auto mb-4"></div>
+          <p className="text-gray-400">Processing your transaction data...</p>
         </div>
       </div>
     );
   }
 
-  const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4', '#84CC16', '#F97316'];
-
-  // Memoize heavy calculations for better performance
-  const memoizedStats = useMemo(() => {
-    return stats;
-  }, [stats?.totalTransactions, stats?.totalIncome, stats?.totalExpenses, stats?.netAmount]);
-
-  const statsCards = useMemo(() => {
-    if (!stats) return [];
-    
-    return [
-      {
-        title: "Total Transactions",
-        description: "All imported transactions",
-        value: (
-          <NumberTicker 
-            value={stats.totalTransactions} 
-            className="text-2xl font-bold text-gray-900"
-            delay={0.2}
-          />
-        ),
-        icon: <Receipt className="w-6 h-6 text-blue-600" />,
-        color: "text-gray-900"
-      },
-      {
-        title: "Total Income",
-        description: "Money earned",
-        value: (
-          <div className="text-2xl font-bold text-green-600">
-            $<NumberTicker 
-              value={stats.totalIncome} 
-              className="text-green-600"
-              delay={0.4}
-              decimalPlaces={2}
-            />
-          </div>
-        ),
-        icon: <TrendingUp className="w-6 h-6 text-green-600" />,
-        color: "text-green-600"
-      },
-      {
-        title: "Total Expenses", 
-        description: "Money spent",
-        value: (
-          <div className="text-2xl font-bold text-red-600">
-            $<NumberTicker 
-              value={stats.totalExpenses} 
-              className="text-red-600"
-              delay={0.6}
-              decimalPlaces={2}
-            />
-          </div>
-        ),
-        icon: <TrendingDown className="w-6 h-6 text-red-600" />,
-        color: "text-red-600"
-      },
-      {
-        title: "Net Amount",
-        description: "Income minus expenses",
-        value: (
-          <div className={`text-2xl font-bold ${stats.netAmount >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-            {stats.netAmount >= 0 ? '+$' : '-$'}
-            <NumberTicker 
-              value={Math.abs(stats.netAmount)} 
-              className={stats.netAmount >= 0 ? 'text-green-600' : 'text-red-600'}
-              delay={0.8}
-              decimalPlaces={2}
-            />
-          </div>
-        ),
-        icon: <DollarSign className={`w-6 h-6 ${stats.netAmount >= 0 ? 'text-green-600' : 'text-red-600'}`} />,
-        color: stats.netAmount >= 0 ? 'text-green-600' : 'text-red-600'
-      }
-    ];
-  }, [stats]);
-
-  const renderMainDiv = () => (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50">
-      {/* <SimplifiedSparkles className="absolute inset-0 z-0 opacity-20" aria-hidden="true" /> */}
-      <div className="relative z-10 p-4 sm:p-6 max-w-7xl mx-auto space-y-6 sm:space-y-8">
-        {/* Hero Header */}
-        <header aria-labelledby="dashboard-title">
-          <BackgroundGradient className="rounded-3xl mb-6 sm:mb-8">
-            <div className="p-4 sm:p-8 text-center">
-              <h1 id="dashboard-title">
-                <TextGenerateEffect
-                  words="Financial Dashboard"
-                  className="text-2xl sm:text-4xl md:text-5xl font-bold text-white mb-4"
-                />
-              </h1>
-              <p className="text-lg sm:text-xl text-gray-200 mb-6 px-2" aria-describedby="dashboard-summary">
-                <span id="dashboard-summary">Comprehensive overview of {stats.totalTransactions.toLocaleString()} transactions with AI-powered insights</span>
-              </p>
-              <Link 
-                href="/upload" 
-                className="inline-flex items-center px-6 py-3 bg-white/20 backdrop-blur-sm text-white font-semibold rounded-full hover:bg-white/30 transition-all duration-300"
-                aria-label="Upload more financial data files"
-              >
-                <Upload className="w-4 h-4 mr-2" aria-hidden="true" />
-                Upload More Data
-              </Link>
-            </div>
-          </BackgroundGradient>
-        </header>
-
-        {/* Enhanced Stats Cards */}
-        <HoverEffect items={statsCards} className="mb-6 sm:mb-8" />
-
-      {/* Charts Row */}
-      <section aria-labelledby="charts-section">
-        <h2 id="charts-section" className="sr-only">Financial Data Visualization</h2>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-          {/* Category Breakdown */}
-          <article aria-labelledby="category-chart-title">
-            <BackgroundGradient className="rounded-2xl p-1">
-          <Suspense fallback={
-            <div className="bg-white rounded-xl p-4 sm:p-6 h-full">
-              <div className="animate-pulse">
-                <div className="h-6 bg-gray-200 rounded w-48 mb-4"></div>
-                <ChartSkeleton />
-              </div>
-            </div>
-          }>
-            <BackgroundBeams className="bg-white rounded-xl p-4 sm:p-6 h-full">
-              <div className="relative z-10">
-                <h3 id="category-chart-title" className="text-lg font-semibold text-gray-900 mb-4">
-                  Expenses by Category
-                </h3>
-                {stats.categoryBreakdown.length > 0 ? (
-                  <div className="h-[300px]">
-                    <Suspense fallback={<ChartSkeleton />}>
-                      <AnimatedPieChart 
-                        data={stats.categoryBreakdown}
-                        colors={COLORS}
-                      />
-                    </Suspense>
-                  </div>
-                ) : (
-                  <div className="h-64 flex items-center justify-center text-gray-500">
-                    No expense data available
-                  </div>
-                )}
-              </div>
-            </BackgroundBeams>
-          </Suspense>
-        </BackgroundGradient>
-          </article>
-
-        {/* Top Categories List */}
-        <article aria-labelledby="category-list-title">
-          <BackgroundGradient className="rounded-2xl p-1">
-          <Suspense fallback={
-            <div className="bg-white rounded-xl p-4 sm:p-6 h-full">
-              <div className="animate-pulse">
-                <div className="h-6 bg-gray-200 rounded w-48 mb-4"></div>
-                <div className="space-y-4">
-                  {[...Array(6)].map((_, i) => (
-                    <div key={i} className="flex justify-between items-center">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-4 h-4 bg-gray-200 rounded-full"></div>
-                        <div className="h-4 bg-gray-200 rounded w-24"></div>
-                      </div>
-                      <div className="h-4 bg-gray-200 rounded w-16"></div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          }>
-            <BackgroundBeams className="bg-white rounded-xl p-4 sm:p-6 h-full">
-            <div className="relative z-10">
-              <h3 id="category-list-title" className="text-lg font-semibold text-gray-900 mb-4">
-                Top Expense Categories
-              </h3>
-              <div className="space-y-4">
-                {stats.categoryBreakdown.slice(0, 8).map((category, index) => {
-                  const percentage = (category.amount / stats.totalExpenses) * 100;
-                  return (
-                    <div key={category.category} className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <div 
-                          className="w-4 h-4 rounded-full" 
-                          style={{ backgroundColor: COLORS[index % COLORS.length] }}
-                        ></div>
-                        <div>
-                          <p className="font-medium text-sm">{category.category}</p>
-                          <p className="text-xs text-gray-500">{category.count} transactions</p>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-semibold">
-                          $<NumberTicker 
-                            value={category.amount} 
-                            className="font-semibold"
-                            delay={0.2 * index}
-                            decimalPlaces={0}
-                          />
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          <NumberTicker 
-                            value={percentage} 
-                            className="text-xs text-gray-500"
-                            delay={0.3 * index}
-                            decimalPlaces={1}
-                          />%
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </BackgroundBeams>
-          </Suspense>
-        </BackgroundGradient>
-          </article>
+  return (
+    <div className="space-y-8">
+      {/* Page Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-white">Finance Dashboard</h1>
+          <p className="text-gray-400 mt-1">Monitor your financial health and insights</p>
         </div>
-      </section>
-
-      {/* Bottom Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-        {/* Recent Transactions */}
-        <BackgroundGradient className="rounded-2xl p-1">
-          <div className="bg-white rounded-xl p-4 sm:p-6 h-full">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900">
-              Recent Transactions
-            </h3>
-            <Link href="/transactions" className="text-blue-600 hover:text-blue-700 text-sm font-medium">
-              View all →
-            </Link>
-          </div>
-          
-          <div className="space-y-3">
-            {stats.recentTransactions.map((transaction, index) => (
-              <div key={transaction.transaction_id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                <div className="flex items-center space-x-3">
-                  <Calendar className="w-4 h-4 text-gray-400" />
-                  <div>
-                    <p className="font-medium text-sm">{transaction.cleaned_description}</p>
-                    <div className="flex items-center space-x-2">
-                      <p className="text-xs text-gray-500">{transaction.category}</p>
-                      {transaction.is_recurring && (
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                          Recurring
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-                <span className={`font-semibold ${
-                  transaction.is_income ? 'text-green-600' : 'text-red-600'
-                }`}>
-                  {transaction.is_income ? '+' : '-'}{formatCurrency(Math.abs(transaction.amount))}
-                </span>
-              </div>
-            ))}
-          </div>
-          </div>
-        </BackgroundGradient>
-
-        {/* Quick Insights */}
-        <BackgroundGradient className="rounded-2xl p-1">
-          <div className="bg-white rounded-xl p-4 sm:p-6 h-full">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900">
-              Quick Insights
-            </h3>
-          </div>
-          
-          <div className="space-y-4">
-            <div className="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
-              <TrendingUp className="w-5 h-5 text-blue-600" />
-              <div>
-                <p className="text-sm font-medium text-gray-900">
-                  Average expense: {stats.categoryBreakdown.reduce((sum, cat) => sum + cat.count, 0) > 0 
-                    ? formatCurrency(stats.totalExpenses / stats.categoryBreakdown.reduce((sum, cat) => sum + cat.count, 0))
-                    : formatCurrency(0)}
-                </p>
-                <p className="text-xs text-gray-600">
-                  {stats.categoryBreakdown.reduce((sum, cat) => sum + cat.count, 0)} actual spending transactions (excludes transfers)
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
-              <Receipt className="w-5 h-5 text-green-600" />
-              <div>
-                <p className="text-sm font-medium text-gray-900">
-                  Top category: {stats.categoryBreakdown[0]?.category || 'N/A'}
-                </p>
-                <p className="text-xs text-gray-600">
-                  {formatCurrency(stats.categoryBreakdown[0]?.amount || 0)} in expenses
-                </p>
-              </div>
-            </div>
-
-            {transactions.filter(t => t.is_recurring).length > 0 && (
-              <div className="flex items-center space-x-3 p-3 bg-purple-50 rounded-lg">
-                <CreditCard className="w-5 h-5 text-purple-600" />
-                <div>
-                  <p className="text-sm font-medium text-gray-900">
-                    {transactions.filter(t => t.is_recurring).length} recurring transactions detected
-                  </p>
-                  <p className="text-xs text-gray-600">
-                    <Link href="/subscriptions" className="text-purple-600 hover:text-purple-700">
-                      Manage subscriptions →
-                    </Link>
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-          </div>
-        </BackgroundGradient>
+        <button className="glass-button px-4 py-2 text-sm text-blue-400 hover:text-blue-300 rounded-lg">
+          + New Module
+        </button>
       </div>
 
-      {/* Quick Actions */}
-      <BackgroundGradient className="rounded-2xl p-1">
-        <div className="bg-white rounded-xl p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-          <Link href="/upload" className="btn-outline text-center">
-            <Upload className="w-5 h-5 mx-auto mb-2" />
-            Upload CSV
-          </Link>
-          <Link href="/transactions" className="btn-outline text-center">
-            <Calendar className="w-5 h-5 mx-auto mb-2" />
-            View Transactions
-          </Link>
-          <Link href="/subscriptions" className="btn-outline text-center">
-            <CreditCard className="w-5 h-5 mx-auto mb-2" />
-            Manage Subscriptions
-          </Link>
-          <Link href="/analytics" className="btn-outline text-center">
-            <TrendingUp className="w-5 h-5 mx-auto mb-2" />
-            View Analytics
-          </Link>
+      {/* Quick Stats Overview - Now at top with glassmorphism */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="finance-card group">
+          <div className="flex items-center space-x-3">
+            <div className="h-10 w-10 rounded-lg bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30">
+              <DollarSign className="h-5 w-5 text-emerald-400" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-400">Total Income</p>
+              <p className="text-xl font-bold text-white">{formatCurrency(stats.totalIncome)}</p>
+            </div>
+          </div>
+          <div className="absolute bottom-0 left-[15%] right-[15%] w-[70%] mx-auto h-[2px] bg-emerald-500 shadow-[0_0_10px_2px_rgba(16,185,129,0.4)] dark:shadow-[0_0_20px_5px_rgba(16,185,129,0.7)] opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
+        
+        <div className="finance-card group">
+          <div className="flex items-center space-x-3">
+            <div className="h-10 w-10 rounded-lg bg-red-500/20 flex items-center justify-center border border-red-500/30">
+              <TrendingDown className="h-5 w-5 text-red-400" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-400">Total Expenses</p>
+              <p className="text-xl font-bold text-white">{formatCurrency(stats.totalExpenses)}</p>
+            </div>
+          </div>
+          <div className="absolute bottom-0 left-[15%] right-[15%] w-[70%] mx-auto h-[2px] bg-red-500 shadow-[0_0_10px_2px_rgba(239,68,68,0.4)] dark:shadow-[0_0_20px_5px_rgba(239,68,68,0.7)] opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
-      </BackgroundGradient>
+        
+        <div className="finance-card group">
+          <div className="flex items-center space-x-3">
+            <div className="h-10 w-10 rounded-lg bg-blue-500/20 flex items-center justify-center border border-blue-500/30">
+              <Receipt className="h-5 w-5 text-blue-400" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-400">Transactions</p>
+              <p className="text-xl font-bold text-white">{stats.totalTransactions.toLocaleString()}</p>
+            </div>
+          </div>
+          <div className="absolute bottom-0 left-[15%] right-[15%] w-[70%] mx-auto h-[2px] bg-blue-500 shadow-[0_0_10px_2px_rgba(59,130,246,0.4)] dark:shadow-[0_0_20px_5px_rgba(59,130,246,0.7)] opacity-0 group-hover:opacity-100 transition-opacity" />
+        </div>
+        
+        <div className="finance-card group">
+          <div className="flex items-center space-x-3">
+            <div className={`h-10 w-10 rounded-lg ${stats.netAmount >= 0 ? 'bg-emerald-500/20 border-emerald-500/30' : 'bg-red-500/20 border-red-500/30'} flex items-center justify-center border`}>
+              {stats.netAmount >= 0 ? 
+                <TrendingUp className="h-5 w-5 text-emerald-400" /> :
+                <TrendingDown className="h-5 w-5 text-red-400" />
+              }
+            </div>
+            <div>
+              <p className="text-sm text-gray-400">Net Balance</p>
+              <p className={`text-xl font-bold ${stats.netAmount >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                {stats.netAmount >= 0 ? '+' : ''}{formatCurrency(stats.netAmount)}
+              </p>
+            </div>
+          </div>
+          <div className={`absolute bottom-0 left-[15%] right-[15%] w-[70%] mx-auto h-[2px] ${stats.netAmount >= 0 ? 'bg-emerald-500 shadow-[0_0_10px_2px_rgba(16,185,129,0.4)] dark:shadow-[0_0_20px_5px_rgba(16,185,129,0.7)]' : 'bg-red-500 shadow-[0_0_10px_2px_rgba(239,68,68,0.4)] dark:shadow-[0_0_20px_5px_rgba(239,68,68,0.7)]'} opacity-0 group-hover:opacity-100 transition-opacity`} />
+        </div>
+      </div>
+
+      {/* Finance Module Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {financeCards.map((card, index) => (
+          <Link key={card.title} href={card.link}>
+            <div className="finance-card group cursor-pointer relative overflow-hidden">
+              {/* Card Header */}
+              <div className="flex items-start justify-between mb-4">
+                <div className="flex items-center space-x-3">
+                  <div className="text-blue-400 group-hover:text-blue-300 transition-colors">
+                    {card.icon}
+                  </div>
+                  <h3 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors">
+                    {card.title}
+                  </h3>
+                </div>
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ExternalLink className="h-4 w-4 text-gray-400" />
+                </div>
+              </div>
+
+              {/* Card Description */}
+              <p className="text-gray-400 text-sm mb-6 leading-relaxed">
+                {card.description}
+              </p>
+
+              {/* Card Footer */}
+              <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center space-x-4">
+                  <span className="text-gray-500">Updated: {card.updated}</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  {card.count && (
+                    <div className="flex items-center space-x-1">
+                      <div className="h-2 w-2 rounded-full bg-orange-400" />
+                      <span className="text-orange-400 font-medium">{card.count.toLocaleString()}</span>
+                    </div>
+                  )}
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium border ${
+                    card.status === 'Active' 
+                      ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' 
+                      : card.status === 'Pending'
+                      ? 'bg-orange-500/20 text-orange-400 border-orange-500/30'
+                      : 'bg-gray-500/20 text-gray-400 border-gray-500/30'
+                  }`}>
+                    {card.status}
+                  </span>
+                </div>
+              </div>
+
+              {/* Hover neon line effect */}
+              <div className="absolute bottom-0 left-[15%] right-[15%] w-[70%] mx-auto h-[2px] bg-blue-500 shadow-[0_0_10px_2px_rgba(59,130,246,0.4)] dark:shadow-[0_0_20px_5px_rgba(59,130,246,0.7)] opacity-0 group-hover:opacity-100 transition-opacity" />
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   );
-
-  return renderMainDiv();
 };
 
 export default Dashboard;

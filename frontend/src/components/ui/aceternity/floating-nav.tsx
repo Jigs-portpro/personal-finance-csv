@@ -19,21 +19,49 @@ export const FloatingNav = ({
   const pathname = usePathname();
   const [visible, setVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const [isScrollingDown, setIsScrollingDown] = useState(false);
 
   useEffect(() => {
+    let timeoutId: NodeJS.Timeout;
+
     const updatePosition = () => {
       const window = globalThis.window;
       if (window !== undefined) {
         const scrollY = window.scrollY;
-        setVisible(scrollY < 50 || scrollY < lastScrollY);
+        const scrollingDown = scrollY > lastScrollY;
+        
+        setIsScrollingDown(scrollingDown);
+        
+        // Always show at top of page
+        if (scrollY < 100) {
+          setVisible(true);
+        } 
+        // Hide when scrolling down past 200px with some momentum
+        else if (scrollingDown && scrollY > 200 && scrollY - lastScrollY > 10) {
+          setVisible(false);
+        }
+        // Show when scrolling up with some momentum or when hovering near top
+        else if (!scrollingDown && (scrollY - lastScrollY < -10 || scrollY < 150)) {
+          setVisible(true);
+        }
+        
+        // Auto-show after 2 seconds of no scrolling (for UX)
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+          setVisible(true);
+        }, 2000);
+        
         setLastScrollY(scrollY);
       }
     };
 
     const window = globalThis.window;
     if (window !== undefined) {
-      window.addEventListener("scroll", updatePosition);
-      return () => window.removeEventListener("scroll", updatePosition);
+      window.addEventListener("scroll", updatePosition, { passive: true });
+      return () => {
+        window.removeEventListener("scroll", updatePosition);
+        clearTimeout(timeoutId);
+      };
     }
   }, [lastScrollY]);
 

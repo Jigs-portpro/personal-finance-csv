@@ -7,6 +7,19 @@ import multer from 'multer';
 
 import { connectDB } from './utils/database.js';
 
+// Security middleware
+import {
+  apiRateLimit,
+  uploadRateLimit,
+  speedLimiter,
+  sanitizeInput,
+  preventNoSQLInjection,
+  securityLogger,
+  securityHeaders,
+  validateRequestSize,
+  validateOrigin
+} from './middleware/security.js';
+
 import uploadRoutes from './routes/upload.routes.js';
 import transactionRoutes from './routes/transactions.routes.js';
 import merchantRoutes from './routes/merchants.routes.js';
@@ -19,14 +32,51 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(helmet());
+// Enhanced security headers with Helmet
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrc: ["'self'"],
+      imgSrc: ["'self'", "data:", "https:"],
+    },
+  },
+  hsts: {
+    maxAge: 31536000,
+    includeSubDomains: true,
+    preload: true
+  }
+}));
 
+// Custom security headers
+app.use(securityHeaders);
+
+// CORS with enhanced validation
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: process.env.FRONTEND_URL || 'http://localhost:3040',
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  optionsSuccessStatus: 200 // For legacy browser support
 }));
+
+// Origin validation middleware
+app.use(validateOrigin);
+
+// Security logging
+app.use(securityLogger);
+
+// Request size validation
+app.use(validateRequestSize);
+
+// Rate limiting and slow down
+app.use(apiRateLimit);
+app.use(speedLimiter);
+
+// Input sanitization and NoSQL injection protection
+app.use(sanitizeInput);
+app.use(preventNoSQLInjection);
 
 app.use(morgan('combined'));
 
@@ -42,7 +92,8 @@ app.get('/health', (req, res) => {
   });
 });
 
-app.use('/api/upload', uploadRoutes);
+// Apply stricter rate limiting to upload endpoints
+app.use('/api/upload', uploadRateLimit, uploadRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/merchants', merchantRoutes);
 app.use('/api/analytics', analyticsRoutes);

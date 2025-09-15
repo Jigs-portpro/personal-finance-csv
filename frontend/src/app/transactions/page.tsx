@@ -1,55 +1,51 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import toast from 'react-hot-toast';
-import { ColumnDef } from '@tanstack/react-table';
-import { DataTable } from '@/components/ui/data-table';
 import { 
   Calendar, 
-  DollarSign, 
   Tag, 
   ArrowUpRight, 
   ArrowDownLeft,
   TrendingUp,
   CreditCard,
   Receipt,
-  Wallet,
-  PiggyBank,
+  Search,
+  Download,
+  ExternalLink,
+  Grid3X3,
+  List,
   Filter,
-  Edit,
-  Check,
+  Edit2,
   X,
-  AlertCircle
+  Check
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { transactionsAPI } from '@/utils/api';
-import { BackgroundGradient } from '@/components/ui/aceternity/background-gradient';
-import { HoverEffect } from '@/components/ui/aceternity/hover-effect';
-import { SimplifiedSparkles } from '@/components/ui/aceternity/sparkles-core';
-import { PlaceholdersAndVanishInput } from '@/components/ui/aceternity/placeholders-and-vanish-input';
-import NumberTicker from '@/components/ui/aceternity/number-ticker';
+import { format } from 'date-fns';
+import { getAllCategories, getSubcategoriesForCategory } from '@/config/categories';
 
 interface Transaction {
+  _id: string;
   transaction_id: string;
   date: string;
   amount: number;
   original_description: string;
   cleaned_description: string;
+  merchant_id: string;
   category: string;
   subcategory: string;
-  account_type: string;
   account_id: string;
-  account_name?: string;
-  bank_name?: string;
+  account_type: 'checking' | 'savings' | 'credit_card' | 'investment';
   is_income: boolean;
   is_recurring: boolean;
-  merchant_id?: string;
-  created_at: string;
-}
-
-interface CategoryData {
-  category: string;
-  subcategories: string[];
+  account_name?: string;
+  bank_name?: string;
+  anomaly_flags?: Array<{
+    type: string;
+    severity: string;
+    description: string;
+    confidence: number;
+  }>;
 }
 
 interface FilterOptions {
@@ -61,660 +57,628 @@ interface FilterOptions {
   }>;
 }
 
-const formatCurrency = (amount: number) => {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD'
-  }).format(Math.abs(amount));
-};
-
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  });
-};
-
-const getCategoryIcon = (category: string) => {
-  const iconMap: Record<string, any> = {
-    'Food & Dining': '🍽️',
-    'Transportation': '🚗',
-    'Shopping': '🛍️',
-    'Entertainment': '🎬',
-    'Bills & Utilities': '💡',
-    'Healthcare': '🏥',
-    'Travel': '✈️',
-    'Education': '📚',
-    'Personal Care': '💄',
-    'Income': '💰',
-    'Transfers': '🔄',
-    'Technology': '💻',
-    'Financial Services': '🏦',
-    'Other': '📋'
-  };
-  return iconMap[category] || '📋';
-};
-
-const getCategoryColor = (category: string) => {
-  const colorMap: Record<string, string> = {
-    'Food & Dining': 'bg-orange-100 text-orange-800',
-    'Transportation': 'bg-blue-100 text-blue-800',
-    'Shopping': 'bg-purple-100 text-purple-800',
-    'Entertainment': 'bg-pink-100 text-pink-800',
-    'Bills & Utilities': 'bg-yellow-100 text-yellow-800',
-    'Healthcare': 'bg-red-100 text-red-800',
-    'Travel': 'bg-indigo-100 text-indigo-800',
-    'Education': 'bg-green-100 text-green-800',
-    'Personal Care': 'bg-teal-100 text-teal-800',
-    'Income': 'bg-emerald-100 text-emerald-800',
-    'Transfers': 'bg-gray-100 text-gray-800',
-    'Technology': 'bg-cyan-100 text-cyan-800',
-    'Financial Services': 'bg-slate-100 text-slate-800',
-    'Other': 'bg-neutral-100 text-neutral-800'
-  };
-  return colorMap[category] || 'bg-gray-100 text-gray-800';
-};
-
-const getAccountIcon = (type: string) => {
-  switch (type) {
-    case 'checking':
-      return <Wallet className="h-4 w-4 text-blue-600" />;
-    case 'savings':
-      return <PiggyBank className="h-4 w-4 text-green-600" />;
-    case 'credit_card':
-      return <CreditCard className="h-4 w-4 text-purple-600" />;
-    case 'investment':
-      return <TrendingUp className="h-4 w-4 text-yellow-600" />;
-    default:
-      return <Wallet className="h-4 w-4 text-gray-600" />;
-  }
-};
-
 export default function TransactionsPage() {
+  // State management
   const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [filterOptions, setFilterOptions] = useState<FilterOptions>({ categories: [], accounts: [] });
-  const [loading, setLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [searchTerm, setSearchTerm] = useState<string>('');
+  const [searchInput, setSearchInput] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [selectedAccount, setSelectedAccount] = useState<string>('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalCount, setTotalCount] = useState(0);
+  const [viewMode, setViewMode] = useState<'list' | 'card'>('card');
+  // Filter options
+  const [filterOptions, setFilterOptions] = useState<FilterOptions>({
+    categories: [],
+    accounts: []
+  });
+  
+  // Stats state
   const [stats, setStats] = useState({
     total: 0,
     income: 0,
     expenses: 0,
     net: 0
   });
+  
+  // Bulk edit state
   const [selectedTransactions, setSelectedTransactions] = useState<string[]>([]);
   const [showBulkEdit, setShowBulkEdit] = useState(false);
   const [bulkEditCategory, setBulkEditCategory] = useState('');
   const [bulkEditSubcategory, setBulkEditSubcategory] = useState('');
-  const [bulkEditDescription, setBulkEditDescription] = useState('');
-  const [categoriesData, setCategoriesData] = useState<CategoryData[]>([]);
-  const [bulkEditLoading, setBulkEditLoading] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
+  
+  // Individual edit state
+  const [editingTransaction, setEditingTransaction] = useState<string | null>(null);
+  const [editForm, setEditForm] = useState({
+    description: '',
+    category: '',
+    subcategory: ''
+  });
 
-  const columns: ColumnDef<Transaction>[] = [
-    {
-      id: 'select',
-      header: ({ table }) => (
-        <input
-          type="checkbox"
-          checked={table.getIsAllPageRowsSelected()}
-          onChange={(e) => {
-            table.toggleAllPageRowsSelected(!!e.target.checked);
-            handleSelectAll(!!e.target.checked);
-          }}
-          className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-        />
-      ),
-      cell: ({ row }) => (
-        <input
-          type="checkbox"
-          checked={selectedTransactions.includes(row.original.transaction_id)}
-          onChange={(e) => handleSelectTransaction(row.original.transaction_id, e.target.checked)}
-          className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-        />
-      ),
-      enableSorting: false,
-    },
-    {
-      accessorKey: 'date',
-    header: 'Date',
-    cell: ({ row }) => {
-      const date = row.getValue('date') as string;
-      return (
-        <div className="flex items-center space-x-2">
-          <Calendar className="h-4 w-4 text-gray-400" />
-          <span className="font-medium">{formatDate(date)}</span>
-        </div>
-      );
-    },
-    sortingFn: 'datetime',
-  },
-  {
-    accessorKey: 'cleaned_description',
-    header: 'Description',
-    cell: ({ row }) => {
-      const cleaned = row.getValue('cleaned_description') as string;
-      const original = row.original.original_description;
-      const isRecurring = row.original.is_recurring;
-      
-      return (
-        <div className="max-w-xs">
-          <div className="font-medium text-gray-900 truncate">{cleaned}</div>
-          {original !== cleaned && (
-            <div className="text-xs text-gray-500 truncate" title={original}>
-              {original}
-            </div>
-          )}
-          {isRecurring && (
-            <span className="inline-flex items-center px-2 py-1 mt-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">
-              🔄 Recurring
-            </span>
-          )}
-        </div>
-      );
-    },
-    filterFn: 'includesString',
-  },
-  {
-    accessorKey: 'category',
-    header: 'Category',
-    cell: ({ row }) => {
-      const category = row.getValue('category') as string;
-      const subcategory = row.original.subcategory;
-      
-      return (
-        <div className="flex items-center space-x-2">
-          <span className="text-lg">{getCategoryIcon(category)}</span>
-          <div>
-            <div className={cn(
-              'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
-              getCategoryColor(category)
-            )}>
-              {category}
-            </div>
-            {subcategory && (
-              <div className="text-xs text-gray-500 mt-1">{subcategory}</div>
-            )}
-          </div>
-        </div>
-      );
-    },
-    filterFn: 'includesString',
-  },
-  {
-    accessorKey: 'account_name',
-    header: 'Account',
-    cell: ({ row }) => {
-      const accountName = row.getValue('account_name') as string;
-      const accountType = row.original.account_type;
-      const bankName = row.original.bank_name;
-      
-      return (
-        <div className="flex items-center space-x-2">
-          {getAccountIcon(accountType)}
-          <div>
-            <div className="font-medium text-gray-900">
-              {accountName || `${accountType.replace('_', ' ')}`}
-            </div>
-            {bankName && (
-              <div className="text-xs text-gray-500">{bankName}</div>
-            )}
-          </div>
-        </div>
-      );
-    },
-    filterFn: 'includesString',
-  },
-  {
-    accessorKey: 'amount',
-    header: 'Amount',
-    cell: ({ row }) => {
-      const amount = row.getValue('amount') as number;
-      const isIncome = row.original.is_income;
-      
-      return (
-        <div className="flex items-center space-x-2">
-          {isIncome ? (
-            <ArrowUpRight className="h-4 w-4 text-green-600" />
-          ) : (
-            <ArrowDownLeft className="h-4 w-4 text-red-600" />
-          )}
-          <span className={cn(
-            'font-semibold',
-            isIncome ? 'text-green-600' : 'text-red-600'
-          )}>
-            {isIncome ? '+' : '-'}{formatCurrency(amount)}
-          </span>
-        </div>
-      );
-    },
-    sortingFn: 'alphanumeric',
-  },
-];
+  // Data fetching
+  useEffect(() => {
+    fetchTransactions();
+  }, [searchTerm, selectedCategory, selectedAccount, currentPage]);
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    fetchFilterOptions();
+  }, []); // Only fetch filter options once on mount
 
-  const fetchData = async () => {
+  // Debounced search effect
+  useEffect(() => {
+    const debounceTimer = setTimeout(() => {
+      setSearchTerm(searchInput);
+      setCurrentPage(1); // Reset to first page on search
+    }, 300);
+
+    return () => clearTimeout(debounceTimer);
+  }, [searchInput]);
+
+
+  const fetchTransactions = async () => {
     try {
-      setLoading(true);
+      setIsLoading(true);
+      const params = new URLSearchParams({
+        page: currentPage.toString(),
+        limit: '25',
+        ...(searchTerm && { search: searchTerm }),
+        ...(selectedCategory && { category: selectedCategory }),
+        ...(selectedAccount && { account: selectedAccount }),
+      });
+
+      const paramsObj = Object.fromEntries(params);
+      const response = await transactionsAPI.getTransactions(paramsObj);
       
-      const [transactionsResponse, filterOptionsResponse, categoriesResponse] = await Promise.all([
-        transactionsAPI.getTransactions({ limit: 10000 }),
-        transactionsAPI.getFilterOptions(),
-        transactionsAPI.getFixedCategories()
-      ]);
-      
-      if (transactionsResponse.success) {
-        const txns = transactionsResponse.data;
-        setTransactions(txns);
+      if (response.success) {
+        setTransactions(response.data);
+        setTotalPages(response.pagination?.total_pages || 1);
+        setTotalCount(response.pagination?.total_count || 0);
         
-        // Calculate stats
-        const income = txns.filter((t: Transaction) => t.is_income).reduce((sum: number, t: Transaction) => sum + Math.abs(t.amount), 0);
-        const expenses = txns.filter((t: Transaction) => !t.is_income).reduce((sum: number, t: Transaction) => sum + Math.abs(t.amount), 0);
-        
-        setStats({
-          total: txns.length,
-          income,
-          expenses,
-          net: income - expenses
-        });
+        // Use API stats if available, otherwise calculate from current data
+        if (response.stats) {
+          setStats({
+            total: response.stats.total_count || response.pagination?.total_count || 0,
+            income: response.stats.total_income || 0,
+            expenses: response.stats.total_expenses || 0,
+            net: (response.stats.total_income || 0) - (response.stats.total_expenses || 0)
+          });
+        } else {
+          // Fallback to calculating from current page data
+          const income = response.data.filter((t: Transaction) => t.is_income).reduce((sum: number, t: Transaction) => sum + Math.abs(t.amount), 0);
+          const expenses = response.data.filter((t: Transaction) => !t.is_income && t.category !== 'Transfers').reduce((sum: number, t: Transaction) => sum + Math.abs(t.amount), 0);
+          
+          setStats({
+            total: response.pagination?.total_count || response.data.length,
+            income,
+            expenses,
+            net: income - expenses
+          });
+        }
       }
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to fetch transactions';
+      setError(errorMessage);
       
-      if (filterOptionsResponse.success) {
-        setFilterOptions(filterOptionsResponse.data);
+      if (errorMessage.includes('Too many requests')) {
+        toast.error('Server is busy. Please wait a moment and try again.');
+        // Retry after 2 seconds
+        setTimeout(() => {
+          fetchTransactions();
+        }, 2000);
+      } else {
+        toast.error('Failed to load transactions');
       }
-      
-      if (categoriesResponse.success) {
-        setCategoriesData(categoriesResponse.data.categories);
-      }
-      
-    } catch (err: any) {
-      setError(err.message || 'Failed to fetch data');
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   };
 
-  // Handle bulk edit functions
-  const handleBulkUpdateCategory = async () => {
-    if (!bulkEditCategory || !bulkEditSubcategory) {
-      toast.error('Please select both category and subcategory');
+  const fetchFilterOptions = async () => {
+    try {
+      const response = await transactionsAPI.getFilterOptions();
+      if (response.success) {
+        setFilterOptions(response.data);
+      }
+    } catch (err) {
+      console.error('Failed to fetch filter options:', err);
+    }
+  };
+
+  const handleBulkCategoryUpdate = async () => {
+    if (selectedTransactions.length === 0 || !bulkEditCategory || !bulkEditSubcategory) {
+      toast.error('Please select transactions and choose a category/subcategory');
       return;
     }
 
     try {
-      setBulkEditLoading(true);
-      const response = await transactionsAPI.bulkUpdateCategory(selectedTransactions, bulkEditCategory, bulkEditSubcategory);
-      
+      const response = await transactionsAPI.bulkUpdateCategory(
+        selectedTransactions,
+        bulkEditCategory,
+        bulkEditSubcategory
+      );
+
       if (response.success) {
-        toast.success(`Successfully updated ${response.data.modified_count} transactions`);
-        await fetchData(); // Refresh data
+        toast.success(`Updated ${response.data.modified_count} transactions`);
         setSelectedTransactions([]);
         setShowBulkEdit(false);
         setBulkEditCategory('');
         setBulkEditSubcategory('');
+        fetchTransactions();
       }
-    } catch (error: any) {
-      toast.error(`Error updating transactions: ${error.message}`);
-    } finally {
-      setBulkEditLoading(false);
+    } catch (err) {
+      toast.error('Failed to update transactions');
     }
   };
 
-  const handleBulkUpdateDescription = async () => {
-    if (!bulkEditDescription.trim()) {
-      toast.error('Please enter a description');
-      return;
-    }
+  const handleEditTransaction = (transaction: Transaction) => {
+    setEditingTransaction(transaction.transaction_id);
+    setEditForm({
+      description: transaction.cleaned_description,
+      category: transaction.category,
+      subcategory: transaction.subcategory
+    });
+  };
+
+  const handleSaveEdit = async () => {
+    if (!editingTransaction) return;
 
     try {
-      setBulkEditLoading(true);
-      const response = await transactionsAPI.bulkUpdateDescription(selectedTransactions, bulkEditDescription.trim());
-      
+      const response = await transactionsAPI.updateTransaction(editingTransaction, {
+        cleaned_description: editForm.description,
+        category: editForm.category,
+        subcategory: editForm.subcategory
+      });
+
       if (response.success) {
-        toast.success(`Successfully updated descriptions for ${response.data.modified_count} transactions`);
-        await fetchData(); // Refresh data
-        setSelectedTransactions([]);
-        setShowBulkEdit(false);
-        setBulkEditDescription('');
+        toast.success('Transaction updated successfully');
+        setEditingTransaction(null);
+        setEditForm({ description: '', category: '', subcategory: '' });
+        fetchTransactions();
       }
-    } catch (error: any) {
-      toast.error(`Error updating descriptions: ${error.message}`);
-    } finally {
-      setBulkEditLoading(false);
+    } catch (err) {
+      toast.error('Failed to update transaction');
     }
   };
 
-  const handleSelectTransaction = (transactionId: string, isSelected: boolean) => {
-    if (isSelected) {
-      setSelectedTransactions(prev => [...prev, transactionId]);
-    } else {
-      setSelectedTransactions(prev => prev.filter(id => id !== transactionId));
-    }
+  const handleCancelEdit = () => {
+    setEditingTransaction(null);
+    setEditForm({ description: '', category: '', subcategory: '' });
   };
 
-  const handleSelectAll = (isSelected: boolean) => {
-    if (isSelected) {
-      setSelectedTransactions(filteredTransactions.map(t => t.transaction_id));
-    } else {
-      setSelectedTransactions([]);
-    }
-  };
 
-  const getSubcategoriesForCategory = (category: string): string[] => {
-    const categoryData = categoriesData.find(c => c.category === category);
-    return categoryData ? categoryData.subcategories : [];
-  };
-
-  // Filter transactions based on selected filters and search term
-  const filteredTransactions = transactions.filter((transaction) => {
-    if (selectedCategory && transaction.category !== selectedCategory) return false;
-    if (selectedAccount && transaction.account_id !== selectedAccount) return false;
-    if (searchTerm && !transaction.cleaned_description.toLowerCase().includes(searchTerm.toLowerCase()) && 
-        !transaction.original_description.toLowerCase().includes(searchTerm.toLowerCase()) &&
-        !transaction.category.toLowerCase().includes(searchTerm.toLowerCase())) return false;
-    return true;
-  });
-
-  if (loading) {
-    return (
-      <div className="p-6 max-w-7xl mx-auto">
-        <div className="animate-pulse space-y-6">
-          <div className="h-8 bg-gray-200 rounded w-64"></div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="h-24 bg-gray-200 rounded"></div>
-            ))}
-          </div>
-          <div className="h-96 bg-gray-200 rounded"></div>
-        </div>
-      </div>
-    );
-  }
 
   if (error) {
     return (
-      <div className="p-6 max-w-7xl mx-auto">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <p className="text-red-800">{error}</p>
+      <div className="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-800 flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-red-500 text-xl mb-4">⚠️ Error Loading Transactions</div>
+          <p className="text-gray-600 dark:text-gray-400">{error}</p>
         </div>
       </div>
     );
   }
 
-  const statsCards = [
-    {
-      title: "Total Transactions",
-      description: "All imported transactions",
-      value: <NumberTicker value={stats.total} className="text-2xl font-bold text-gray-900" delay={0.2} />,
-      icon: <Receipt className="w-6 h-6 text-blue-600" />,
-      color: "text-gray-900"
-    },
-    {
-      title: "Total Income",
-      description: "Money earned",
-      value: (
-        <div className="text-2xl font-bold text-green-600">
-          +$<NumberTicker value={stats.income} className="text-green-600" delay={0.4} decimalPlaces={2} />
-        </div>
-      ),
-      icon: <ArrowUpRight className="w-6 h-6 text-green-600" />,
-      color: "text-green-600"
-    },
-    {
-      title: "Total Expenses", 
-      description: "Money spent",
-      value: (
-        <div className="text-2xl font-bold text-red-600">
-          -$<NumberTicker value={stats.expenses} className="text-red-600" delay={0.6} decimalPlaces={2} />
-        </div>
-      ),
-      icon: <ArrowDownLeft className="w-6 h-6 text-red-600" />,
-      color: "text-red-600"
-    },
-    {
-      title: "Net Amount",
-      description: "Income minus expenses",
-      value: (
-        <div className={`text-2xl font-bold ${stats.net >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-          {stats.net >= 0 ? '+$' : '-$'}
-          <NumberTicker value={Math.abs(stats.net)} className={stats.net >= 0 ? 'text-green-600' : 'text-red-600'} delay={0.8} decimalPlaces={2} />
-        </div>
-      ),
-      icon: <DollarSign className={`w-6 h-6 ${stats.net >= 0 ? 'text-green-600' : 'text-red-600'}`} />,
-      color: stats.net >= 0 ? 'text-green-600' : 'text-red-600'
-    }
-  ];
-
-  const searchPlaceholders = [
-    "Search by description...",
-    "Find transactions by merchant...", 
-    "Search by category...",
-    "Look for specific amounts...",
-    "Search transaction details..."
-  ];
-
   return (
-    <div className="min-h-screen relative overflow-hidden">
-      <SimplifiedSparkles className="absolute inset-0 z-0 opacity-10" />
-      <div className="relative z-10 p-6 max-w-7xl mx-auto space-y-6">
-        {/* Modern Header */}
-        <BackgroundGradient className="rounded-3xl p-1">
-          <div className="bg-white rounded-2xl p-6 text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">Transaction Center</h1>
-            <p className="text-gray-600">
-              Analyze and manage all your imported transactions with advanced filtering and search
-            </p>
-            
-            {/* Modern Search */}
-            <div className="mt-6 max-w-2xl mx-auto">
-              <PlaceholdersAndVanishInput
-                placeholders={searchPlaceholders}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                onSubmit={(e) => e.preventDefault()}
-                className="h-12"
-              />
-            </div>
+    <div className="space-y-6">
+
+      {/* Search and Filters */}
+      <div className="flex items-center gap-4 flex-wrap p-4">
+          {/* Search Input */}
+          <div className="relative flex-1 min-w-64">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+            <input
+              type="text"
+              placeholder="Search transactions..."
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              className="w-full rounded-lg bg-gray-800/50 py-2 pl-10 pr-4 text-sm text-white placeholder-gray-400 border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
+            />
           </div>
-        </BackgroundGradient>
+          
+          {/* Category Filter */}
+          <select
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            className="rounded-lg bg-gray-800/50 py-2 px-3 text-sm text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none min-w-36"
+          >
+            <option value="">All Categories</option>
+            {filterOptions.categories.map((category) => (
+              <option key={category} value={category}>{category}</option>
+            ))}
+          </select>
+          
+          {/* Account Filter */}
+          <select
+            value={selectedAccount}
+            onChange={(e) => setSelectedAccount(e.target.value)}
+            className="rounded-lg bg-gray-800/50 py-2 px-3 text-sm text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none min-w-32"
+          >
+            <option value="">All Accounts</option>
+            {filterOptions.accounts.map((account) => (
+              <option key={account.account_id} value={account.account_id}>
+                {account.account_name} ({account.account_type})
+              </option>
+            ))}
+          </select>
 
-        {/* Enhanced Stats Cards */}
-        <HoverEffect items={statsCards} />
-
-        {/* Modern Filters */}
-        <BackgroundGradient className="rounded-2xl p-1">
-          <div className="bg-white rounded-xl p-6">
-            <div className="flex items-center gap-4 flex-wrap">
-              <div className="flex items-center gap-2">
-                <Filter className="h-5 w-5 text-blue-600" />
-                <span className="text-sm font-semibold text-gray-900">Advanced Filters:</span>
-              </div>
-              
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-4 py-2 border border-gray-300 rounded-full text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white shadow-sm"
-              >
-                <option value="">All Categories</option>
-                {filterOptions.categories.map((category) => (
-                  <option key={category} value={category}>
-                    {getCategoryIcon(category)} {category}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={selectedAccount}
-                onChange={(e) => setSelectedAccount(e.target.value)}
-                className="px-4 py-2 border border-gray-300 rounded-full text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white shadow-sm"
-              >
-                <option value="">All Accounts</option>
-                {filterOptions.accounts.map((account) => (
-                  <option key={account.account_id} value={account.account_id}>
-                    {account.account_name || `${account.account_type.replace('_', ' ')}`}
-                  </option>
-                ))}
-              </select>
-
-              {(selectedCategory || selectedAccount || searchTerm) && (
-                <button
-                  onClick={() => {
-                    setSelectedCategory('');
-                    setSelectedAccount('');
-                    setSearchTerm('');
-                  }}
-                  className="px-4 py-2 text-sm bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full transition-colors"
-                >
-                  Clear All Filters
-                </button>
-              )}
-            </div>
-          </div>
-        </BackgroundGradient>
-
-      {/* Bulk Edit Actions */}
-      {selectedTransactions.length > 0 && (
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h3 className="text-lg font-semibold text-blue-900">
-                {selectedTransactions.length} transaction{selectedTransactions.length > 1 ? 's' : ''} selected
-              </h3>
-            </div>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setShowBulkEdit(!showBulkEdit)}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2"
-              >
-                <Edit className="w-4 h-4" />
-                Bulk Edit
-              </button>
-              <button
-                onClick={() => setSelectedTransactions([])}
-                className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 flex items-center gap-2"
-              >
-                <X className="w-4 h-4" />
-                Clear Selection
-              </button>
-            </div>
+          {/* View Toggle */}
+          <div className="flex items-center rounded-lg bg-gray-800/50 p-1">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                console.log('List view clicked');
+                setViewMode('list');
+              }}
+              className={`p-2 rounded-md transition-all duration-200 ${
+                viewMode === 'list'
+                  ? 'bg-emerald-600/20 text-emerald-400'
+                  : 'text-gray-400 hover:text-gray-300'
+              }`}
+              title="List View"
+            >
+              <List className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                console.log('Card view clicked');
+                setViewMode('card');
+              }}
+              className={`p-2 rounded-md transition-all duration-200 ${
+                viewMode === 'card'
+                  ? 'bg-emerald-600/20 text-emerald-400'
+                  : 'text-gray-400 hover:text-gray-300'
+              }`}
+              title="Card View"
+            >
+              <Grid3X3 className="h-4 w-4" />
+            </button>
           </div>
 
-          {showBulkEdit && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-blue-200">
-              {/* Bulk Category Update */}
-              <div className="space-y-4">
-                <h4 className="font-semibold text-blue-900">Update Category</h4>
-                <div className="space-y-3">
-                  <select
-                    value={bulkEditCategory}
-                    onChange={(e) => {
-                      setBulkEditCategory(e.target.value);
-                      setBulkEditSubcategory('');
-                    }}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  >
-                    <option value="">Select Category</option>
-                    {categoriesData.map((categoryData) => (
-                      <option key={categoryData.category} value={categoryData.category}>
-                        {categoryData.category}
-                      </option>
-                    ))}
-                  </select>
-
-                  <select
-                    value={bulkEditSubcategory}
-                    onChange={(e) => setBulkEditSubcategory(e.target.value)}
-                    disabled={!bulkEditCategory}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100"
-                  >
-                    <option value="">Select Subcategory</option>
-                    {getSubcategoriesForCategory(bulkEditCategory).map((subcategory) => (
-                      <option key={subcategory} value={subcategory}>
-                        {subcategory}
-                      </option>
-                    ))}
-                  </select>
-
-                  <button
-                    onClick={handleBulkUpdateCategory}
-                    disabled={!bulkEditCategory || !bulkEditSubcategory || bulkEditLoading}
-                    className="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                  >
-                    {bulkEditLoading ? (
-                      <>
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                        Updating...
-                      </>
-                    ) : (
-                      <>
-                        <Check className="w-4 h-4" />
-                        Update Categories
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Bulk Description Update */}
-              <div className="space-y-4">
-                <h4 className="font-semibold text-blue-900">Update Description</h4>
-                <div className="space-y-3">
-                  <input
-                    type="text"
-                    value={bulkEditDescription}
-                    onChange={(e) => setBulkEditDescription(e.target.value)}
-                    placeholder="Enter new description..."
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  />
-
-                  <button
-                    onClick={handleBulkUpdateDescription}
-                    disabled={!bulkEditDescription.trim() || bulkEditLoading}
-                    className="w-full px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                  >
-                    {bulkEditLoading ? (
-                      <>
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                        Updating...
-                      </>
-                    ) : (
-                      <>
-                        <Check className="w-4 h-4" />
-                        Update Descriptions
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            </div>
+          {/* Clear All Button */}
+          {(searchInput || selectedCategory || selectedAccount) && (
+            <button
+              onClick={() => {
+                setSearchInput('');
+                setSearchTerm('');
+                setSelectedCategory('');
+                setSelectedAccount('');
+                setCurrentPage(1);
+              }}
+              className="px-3 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm transition-colors"
+            >
+              Clear All
+            </button>
           )}
+
+          {/* Bulk Edit Button */}
+          {selectedTransactions.length > 0 && (
+            <button
+              onClick={() => setShowBulkEdit(true)}
+              className="px-3 py-2 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 text-sm transition-colors"
+            >
+              Edit Selected ({selectedTransactions.length})
+            </button>
+          )}
+
+          {/* Export Button */}
+          <button className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 text-gray-300 hover:text-white text-sm transition-colors border border-gray-700">
+            <Download className="h-4 w-4" />
+            <span>Export</span>
+          </button>
+      </div>
+
+
+      {/* Transactions Display */}
+      <div className="space-y-4">
+        {isLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-500 mx-auto mb-4"></div>
+              <p className="text-gray-400">Loading transactions...</p>
+            </div>
+          </div>
+        ) : viewMode === 'card' ? (
+          /* Card View */
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+            {transactions.map((transaction) => (
+              <div key={transaction.transaction_id} className="transaction-card">
+                {/* Transaction Content */}
+                <div className="space-y-3">
+                  {/* Header with Amount */}
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1 min-w-0 pr-8">
+                      {editingTransaction === transaction.transaction_id ? (
+                        <input
+                          type="text"
+                          value={editForm.description}
+                          onChange={(e) => setEditForm({...editForm, description: e.target.value})}
+                          className="w-full bg-gray-800/50 text-white text-sm rounded px-2 py-1 border border-gray-600 focus:border-emerald-500 focus:outline-none"
+                          autoFocus
+                        />
+                      ) : (
+                        <h3 className="text-sm font-medium text-white truncate" title={transaction.cleaned_description}>
+                          {transaction.cleaned_description}
+                        </h3>
+                      )}
+                      <p className="text-xs text-gray-400 mt-1">
+                        {format(new Date(transaction.date), "MMM dd, yyyy")}
+                      </p>
+                    </div>
+                    <div className="text-right flex items-center space-x-2">
+                      <span className={`text-lg font-semibold ${transaction.is_income ? 'text-emerald-400' : 'text-red-400'}`}>
+                        ${Math.abs(transaction.amount).toFixed(2)}
+                      </span>
+                      {editingTransaction === transaction.transaction_id ? (
+                        <div className="flex space-x-1">
+                          <button
+                            onClick={handleSaveEdit}
+                            className="p-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+                            title="Save"
+                          >
+                            <Check className="h-4 w-4" />
+                          </button>
+                          <button
+                            onClick={handleCancelEdit}
+                            className="p-1 text-red-400 hover:text-red-300 transition-colors"
+                            title="Cancel"
+                          >
+                            <X className="h-4 w-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => handleEditTransaction(transaction)}
+                          className="p-1 text-gray-400 hover:text-white transition-colors"
+                          title="Edit"
+                        >
+                          <Edit2 className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Category and Account */}
+                  <div className="flex items-center space-x-4 text-xs">
+                    <div className="flex items-center space-x-2">
+                      <Tag className="h-3 w-3 text-gray-400" />
+                      {editingTransaction === transaction.transaction_id ? (
+                        <div className="flex space-x-2">
+                          <select
+                            value={editForm.category}
+                            onChange={(e) => {
+                              setEditForm({
+                                ...editForm, 
+                                category: e.target.value,
+                                subcategory: ''
+                              });
+                            }}
+                            className="bg-gray-800/50 text-white text-xs rounded px-1 py-0.5 border border-gray-600 focus:border-emerald-500 focus:outline-none"
+                          >
+                            <option value="">Select Category</option>
+                            {getAllCategories().map((category) => (
+                              <option key={category} value={category}>{category}</option>
+                            ))}
+                          </select>
+                          {editForm.category && (
+                            <select
+                              value={editForm.subcategory}
+                              onChange={(e) => setEditForm({...editForm, subcategory: e.target.value})}
+                              className="bg-gray-800/50 text-white text-xs rounded px-1 py-0.5 border border-gray-600 focus:border-emerald-500 focus:outline-none"
+                            >
+                              <option value="">Select Subcategory</option>
+                              {getSubcategoriesForCategory(editForm.category).map((subcategory) => (
+                                <option key={subcategory} value={subcategory}>{subcategory}</option>
+                              ))}
+                            </select>
+                          )}
+                        </div>
+                      ) : (
+                        <div>
+                          <span className="text-white font-medium">{transaction.category}</span>
+                          <span className="text-gray-400 ml-1">• {transaction.subcategory}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Account Info */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2 text-xs">
+                      <CreditCard className="h-3 w-3 text-gray-400" />
+                      <div>
+                        <span className="text-gray-300">{transaction.account_name || 'Unknown'}</span>
+                        <span className="text-gray-400 ml-2 capitalize">
+                          {transaction.account_type?.replace('_', ' ')}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Selection Checkbox - Bottom Right */}
+                    <input
+                      type="checkbox"
+                      checked={selectedTransactions.includes(transaction.transaction_id)}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setSelectedTransactions([...selectedTransactions, transaction.transaction_id]);
+                        } else {
+                          setSelectedTransactions(selectedTransactions.filter(id => id !== transaction.transaction_id));
+                        }
+                      }}
+                      className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    />
+                  </div>
+
+                  {/* Anomaly Flags */}
+                  {transaction.anomaly_flags && transaction.anomaly_flags.length > 0 && (
+                    <div className="flex items-center space-x-2 pt-2 border-t border-gray-700/50">
+                      <div className="h-2 w-2 rounded-full bg-yellow-400"></div>
+                      <span className="text-xs text-yellow-400">
+                        {transaction.anomaly_flags.length} anomal{transaction.anomaly_flags.length === 1 ? 'y' : 'ies'} detected
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Recurring Indicator */}
+                  {transaction.is_recurring && (
+                    <div className="flex items-center space-x-2">
+                      <div className="h-2 w-2 rounded-full bg-blue-400"></div>
+                      <span className="text-xs text-blue-400">Recurring transaction</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          /* List View */
+          <div className="finance-card">
+            <div className="divide-y divide-gray-700/50">
+              {transactions.map((transaction) => (
+                <div key={transaction.transaction_id} className="py-4 first:pt-0 last:pb-0">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4 flex-1 min-w-0">
+                      <input
+                        type="checkbox"
+                        checked={selectedTransactions.includes(transaction.transaction_id)}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedTransactions([...selectedTransactions, transaction.transaction_id]);
+                          } else {
+                            setSelectedTransactions(selectedTransactions.filter(id => id !== transaction.transaction_id));
+                          }
+                        }}
+                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                      />
+                      
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-sm font-medium text-white truncate" title={transaction.cleaned_description}>
+                            {transaction.cleaned_description}
+                          </h3>
+                          <span className={`text-lg font-semibold ml-4 ${transaction.is_income ? 'text-emerald-400' : 'text-red-400'}`}>
+                            ${Math.abs(transaction.amount).toFixed(2)}
+                          </span>
+                        </div>
+                        
+                        <div className="flex items-center justify-between mt-1">
+                          <div className="flex items-center space-x-4 text-xs text-gray-400">
+                            <span>{format(new Date(transaction.date), "MMM dd, yyyy")}</span>
+                            <span>{transaction.category} • {transaction.subcategory}</span>
+                            <span>{transaction.account_name || 'Unknown'}</span>
+                          </div>
+                          
+                          <div className="flex items-center space-x-2">
+                            {transaction.is_recurring && (
+                              <div className="h-2 w-2 rounded-full bg-blue-400" title="Recurring"></div>
+                            )}
+                            {transaction.anomaly_flags && transaction.anomaly_flags.length > 0 && (
+                              <div className="h-2 w-2 rounded-full bg-yellow-400" title="Anomaly detected"></div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between finance-card">
+          <div className="text-sm text-gray-400">
+            Showing {((currentPage - 1) * 25) + 1} to {Math.min(currentPage * 25, totalCount)} of {totalCount} transactions
+          </div>
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={() => setCurrentPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              className="px-3 py-1.5 rounded-md bg-gray-700 hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm transition-colors"
+            >
+              Previous
+            </button>
+            <span className="px-3 py-1.5 text-sm text-gray-300">
+              Page {currentPage} of {totalPages}
+            </span>
+            <button
+              onClick={() => setCurrentPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className="px-3 py-1.5 rounded-md bg-gray-700 hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm transition-colors"
+            >
+              Next
+            </button>
+          </div>
         </div>
       )}
 
-        {/* Modern Transactions Table */}
-        <BackgroundGradient className="rounded-2xl p-1">
-          <div className="bg-white rounded-xl">
-            <div className="px-6 py-4 border-b border-gray-100">
-              <h2 className="text-xl font-bold text-gray-900">
-                {filteredTransactions.length === transactions.length 
-                  ? 'All Transactions' 
-                  : `Filtered Results (${filteredTransactions.length} of ${transactions.length})`
-                }
-              </h2>
-              <p className="text-sm text-gray-500 mt-1">
-                {searchTerm && `Searching for: "${searchTerm}"`}
-              </p>
+      {/* Bulk Edit Modal */}
+      {showBulkEdit && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="finance-card max-w-md w-full">
+            <h3 className="text-xl font-semibold mb-4 text-white">Edit {selectedTransactions.length} Transactions</h3>
+            
+            <div className="space-y-4 mb-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Category</label>
+                <select
+                  value={bulkEditCategory}
+                  onChange={(e) => {
+                    setBulkEditCategory(e.target.value);
+                    setBulkEditSubcategory('');
+                  }}
+                  className="w-full rounded-lg bg-gray-800/50 py-2 px-3 text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
+                >
+                  <option value="">Select Category</option>
+                  {getAllCategories().map((category) => (
+                    <option key={category} value={category}>{category}</option>
+                  ))}
+                </select>
+              </div>
+
+              {bulkEditCategory && (
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">Subcategory</label>
+                  <select
+                    value={bulkEditSubcategory}
+                    onChange={(e) => setBulkEditSubcategory(e.target.value)}
+                    className="w-full rounded-lg bg-gray-800/50 py-2 px-3 text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
+                  >
+                    <option value="">Select Subcategory</option>
+                    {getSubcategoriesForCategory(bulkEditCategory).map((subcategory) => (
+                      <option key={subcategory} value={subcategory}>{subcategory}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </div>
-            <div className="overflow-hidden">
-              <DataTable columns={columns} data={filteredTransactions} />
+
+            <div className="flex space-x-3">
+              <button
+                onClick={() => setShowBulkEdit(false)}
+                className="flex-1 px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleBulkCategoryUpdate}
+                disabled={!bulkEditCategory || !bulkEditSubcategory}
+                className="flex-1 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-colors"
+              >
+                Update
+              </button>
             </div>
           </div>
-        </BackgroundGradient>
-      </div>
+        </div>
+      )}
     </div>
   );
 }
