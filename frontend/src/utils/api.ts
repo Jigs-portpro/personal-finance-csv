@@ -94,7 +94,15 @@ export const uploadAPI = {
 
 export const transactionsAPI = {
   getTransactions: async (params?: any) => {
-    const response = await api.get('/api/transactions', { params });
+    // Add timestamp to prevent caching
+    const paramsWithTimestamp = {
+      ...params,
+      _t: Date.now()
+    };
+    
+    const response = await api.get('/api/transactions', { 
+      params: paramsWithTimestamp
+    });
     return response.data;
   },
   

@@ -87,8 +87,10 @@ export default function TransactionsPage() {
   // Bulk edit state
   const [selectedTransactions, setSelectedTransactions] = useState<string[]>([]);
   const [showBulkEdit, setShowBulkEdit] = useState(false);
+  const [bulkEditMode, setBulkEditMode] = useState<'category' | 'description'>('category');
   const [bulkEditCategory, setBulkEditCategory] = useState('');
   const [bulkEditSubcategory, setBulkEditSubcategory] = useState('');
+  const [bulkEditDescription, setBulkEditDescription] = useState('');
   
   // Individual edit state
   const [editingTransaction, setEditingTransaction] = useState<string | null>(null);
@@ -204,12 +206,41 @@ export default function TransactionsPage() {
         toast.success(`Updated ${response.data.modified_count} transactions`);
         setSelectedTransactions([]);
         setShowBulkEdit(false);
+        setBulkEditMode('category');
         setBulkEditCategory('');
         setBulkEditSubcategory('');
+        setBulkEditDescription('');
         fetchTransactions();
       }
     } catch (err) {
       toast.error('Failed to update transactions');
+    }
+  };
+
+  const handleBulkDescriptionUpdate = async () => {
+    if (selectedTransactions.length === 0 || !bulkEditDescription.trim()) {
+      toast.error('Please select transactions and enter a description');
+      return;
+    }
+
+    try {
+      const response = await transactionsAPI.bulkUpdateDescription(
+        selectedTransactions,
+        bulkEditDescription.trim()
+      );
+
+      if (response.success) {
+        toast.success(`Updated descriptions for ${response.data.modified_count} transactions`);
+        setSelectedTransactions([]);
+        setShowBulkEdit(false);
+        setBulkEditMode('category');
+        setBulkEditCategory('');
+        setBulkEditSubcategory('');
+        setBulkEditDescription('');
+        fetchTransactions();
+      }
+    } catch (err) {
+      toast.error('Failed to update transaction descriptions');
     }
   };
 
@@ -626,51 +657,106 @@ export default function TransactionsPage() {
           <div className="finance-card max-w-md w-full">
             <h3 className="text-xl font-semibold mb-4 text-white">Edit {selectedTransactions.length} Transactions</h3>
             
-            <div className="space-y-4 mb-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Category</label>
-                <select
-                  value={bulkEditCategory}
-                  onChange={(e) => {
-                    setBulkEditCategory(e.target.value);
-                    setBulkEditSubcategory('');
-                  }}
-                  className="w-full rounded-lg bg-gray-800/50 py-2 px-3 text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
+            {/* Mode Selection */}
+            <div className="mb-4">
+              <div className="flex space-x-2 bg-gray-800/50 p-1 rounded-lg">
+                <button
+                  onClick={() => setBulkEditMode('category')}
+                  className={`flex-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                    bulkEditMode === 'category'
+                      ? 'bg-emerald-600 text-white'
+                      : 'text-gray-300 hover:text-white hover:bg-gray-700'
+                  }`}
                 >
-                  <option value="">Select Category</option>
-                  {getAllCategories().map((category) => (
-                    <option key={category} value={category}>{category}</option>
-                  ))}
-                </select>
+                  Category
+                </button>
+                <button
+                  onClick={() => setBulkEditMode('description')}
+                  className={`flex-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                    bulkEditMode === 'description'
+                      ? 'bg-emerald-600 text-white'
+                      : 'text-gray-300 hover:text-white hover:bg-gray-700'
+                  }`}
+                >
+                  Description
+                </button>
               </div>
+            </div>
+            
+            <div className="space-y-4 mb-6">
+              {bulkEditMode === 'category' ? (
+                <>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-300 mb-2">Category</label>
+                    <select
+                      value={bulkEditCategory}
+                      onChange={(e) => {
+                        setBulkEditCategory(e.target.value);
+                        setBulkEditSubcategory('');
+                      }}
+                      className="w-full rounded-lg bg-gray-800/50 py-2 px-3 text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
+                    >
+                      <option value="">Select Category</option>
+                      {getAllCategories().map((category) => (
+                        <option key={category} value={category}>{category}</option>
+                      ))}
+                    </select>
+                  </div>
 
-              {bulkEditCategory && (
+                  {bulkEditCategory && (
+                    <div>
+                      <label className="block text-sm font-medium text-gray-300 mb-2">Subcategory</label>
+                      <select
+                        value={bulkEditSubcategory}
+                        onChange={(e) => setBulkEditSubcategory(e.target.value)}
+                        className="w-full rounded-lg bg-gray-800/50 py-2 px-3 text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
+                      >
+                        <option value="">Select Subcategory</option>
+                        {getSubcategoriesForCategory(bulkEditCategory).map((subcategory) => (
+                          <option key={subcategory} value={subcategory}>{subcategory}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+                </>
+              ) : (
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Subcategory</label>
-                  <select
-                    value={bulkEditSubcategory}
-                    onChange={(e) => setBulkEditSubcategory(e.target.value)}
+                  <label className="block text-sm font-medium text-gray-300 mb-2">Clean Name</label>
+                  <input
+                    type="text"
+                    value={bulkEditDescription}
+                    onChange={(e) => setBulkEditDescription(e.target.value)}
+                    placeholder="Enter new description for all selected transactions"
                     className="w-full rounded-lg bg-gray-800/50 py-2 px-3 text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
-                  >
-                    <option value="">Select Subcategory</option>
-                    {getSubcategoriesForCategory(bulkEditCategory).map((subcategory) => (
-                      <option key={subcategory} value={subcategory}>{subcategory}</option>
-                    ))}
-                  </select>
+                    autoFocus
+                  />
+                  <p className="text-xs text-gray-400 mt-1">
+                    This will replace the clean name for all selected transactions
+                  </p>
                 </div>
               )}
             </div>
 
             <div className="flex space-x-3">
               <button
-                onClick={() => setShowBulkEdit(false)}
+                onClick={() => {
+                  setShowBulkEdit(false);
+                  setBulkEditMode('category');
+                  setBulkEditCategory('');
+                  setBulkEditSubcategory('');
+                  setBulkEditDescription('');
+                }}
                 className="flex-1 px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white transition-colors"
               >
                 Cancel
               </button>
               <button
-                onClick={handleBulkCategoryUpdate}
-                disabled={!bulkEditCategory || !bulkEditSubcategory}
+                onClick={bulkEditMode === 'category' ? handleBulkCategoryUpdate : handleBulkDescriptionUpdate}
+                disabled={
+                  bulkEditMode === 'category'
+                    ? !bulkEditCategory || !bulkEditSubcategory
+                    : !bulkEditDescription.trim()
+                }
                 className="flex-1 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-colors"
               >
                 Update

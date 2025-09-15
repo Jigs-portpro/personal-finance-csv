@@ -56,6 +56,14 @@ router.get('/', async (req, res) => {
     if (filters.is_recurring !== undefined) {
       query.is_recurring = filters.is_recurring;
     }
+    
+    // Add search functionality
+    if (filters.search) {
+      query.$or = [
+        { original_description: new RegExp(filters.search, 'i') },
+        { cleaned_description: new RegExp(filters.search, 'i') }
+      ];
+    }
 
     const sortField = pagination.sort_by || 'date';
     const sortOrder = pagination.sort_order === 'asc' ? 1 : -1;

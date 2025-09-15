@@ -58,7 +58,9 @@ const transactionFiltersSchema = Joi.object({
   amount_min: Joi.number().optional(),
   amount_max: Joi.number().optional(),
   is_income: Joi.boolean().optional(),
-  is_recurring: Joi.boolean().optional()
+  is_recurring: Joi.boolean().optional(),
+  search: Joi.string().trim().min(1).max(200).optional(),
+  _t: Joi.number().optional() // Cache busting timestamp
 }).and('start_date', 'end_date').options({ allowUnknown: false, stripUnknown: true });
 
 const analyticsParamsSchema = Joi.object({
