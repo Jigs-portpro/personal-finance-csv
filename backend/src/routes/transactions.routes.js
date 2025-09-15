@@ -39,6 +39,10 @@ router.get('/', async (req, res) => {
       query.merchant_id = filters.merchant;
     }
     
+    if (filters.account) {
+      query.account_id = filters.account;
+    }
+    
     if (filters.amount_min !== undefined || filters.amount_max !== undefined) {
       query.amount = {};
       if (filters.amount_min !== undefined) {

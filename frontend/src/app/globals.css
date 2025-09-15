@@ -201,17 +201,18 @@
       0 0 30px -5px rgba(168, 85, 247, 0.3);
   }
 
-  /* Transaction card specific styling with lamp-like glow */
+  /* Transaction card specific styling with enhanced borders and lamp-like glow */
   .transaction-card {
     @apply backdrop-blur-md bg-gradient-to-b from-white/90 to-white/70 dark:from-white/5 dark:to-black/20;
-    @apply border border-gray-200/60 dark:border-zinc-700/40;
+    @apply border border-gray-300/80 dark:border-zinc-600/60;
     @apply rounded-lg p-4;
     @apply transition-all duration-300;
     position: relative;
     box-shadow: 
-      0 1px 3px 0 rgba(0, 0, 0, 0.05),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
-      0 0 0 1px rgba(59, 130, 246, 0.08);
+      0 2px 8px 0 rgba(0, 0, 0, 0.08),
+      0 1px 3px 0 rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+      0 0 0 1px rgba(59, 130, 246, 0.12);
   }
 
   .transaction-card::before {
@@ -239,10 +240,11 @@
 
   .dark .transaction-card {
     box-shadow: 
-      0 1px 3px 0 rgba(0, 0, 0, 0.6),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.03),
-      0 0 0 1px rgba(255, 255, 255, 0.03),
-      0 0 15px -3px rgba(59, 130, 246, 0.08);
+      0 2px 8px 0 rgba(0, 0, 0, 0.7),
+      0 1px 3px 0 rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 0 20px -5px rgba(59, 130, 246, 0.15);
   }
 
   .transaction-card:hover {

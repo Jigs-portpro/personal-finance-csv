@@ -55,6 +55,7 @@ const transactionFiltersSchema = Joi.object({
   category: Joi.string().optional(),
   subcategory: Joi.string().optional(),
   merchant: Joi.string().optional(),
+  account: Joi.string().optional(),
   amount_min: Joi.number().optional(),
   amount_max: Joi.number().optional(),
   is_income: Joi.boolean().optional(),

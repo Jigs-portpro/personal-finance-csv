@@ -21,7 +21,10 @@ import {
   Check,
   AlertTriangle,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown
 } from 'lucide-react';
 import { transactionsAPI } from '@/utils/api';
 import { format } from 'date-fns';
@@ -68,11 +71,16 @@ export default function TransactionsPage() {
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [searchInput, setSearchInput] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>('');
   const [selectedAccount, setSelectedAccount] = useState<string>('');
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [viewMode, setViewMode] = useState<'list' | 'card'>('card');
+  
+  // Sorting state
+  const [sortField, setSortField] = useState<string>('date');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   // Filter options
   const [filterOptions, setFilterOptions] = useState<FilterOptions>({
     categories: [],
@@ -109,7 +117,7 @@ export default function TransactionsPage() {
   // Data fetching
   useEffect(() => {
     fetchTransactions();
-  }, [searchTerm, selectedCategory, selectedAccount, currentPage]);
+  }, [searchTerm, selectedCategory, selectedSubcategory, selectedAccount, currentPage, sortField, sortOrder]);
 
   useEffect(() => {
     fetchFilterOptions();
@@ -134,7 +142,10 @@ export default function TransactionsPage() {
         limit: '25',
         ...(searchTerm && { search: searchTerm }),
         ...(selectedCategory && { category: selectedCategory }),
+        ...(selectedSubcategory && { subcategory: selectedSubcategory }),
         ...(selectedAccount && { account: selectedAccount }),
+        sort_by: sortField,
+        sort_order: sortOrder
       });
 
       const paramsObj = Object.fromEntries(params);
@@ -285,6 +296,24 @@ export default function TransactionsPage() {
     setEditForm({ description: '', category: '', subcategory: '' });
   };
 
+  const handleSort = (field: string) => {
+    if (sortField === field) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortField(field);
+      setSortOrder('desc');
+    }
+    setCurrentPage(1);
+  };
+
+  const handleSelectAll = () => {
+    if (selectedTransactions.length === transactions.length) {
+      setSelectedTransactions([]);
+    } else {
+      setSelectedTransactions(transactions.map(t => t.transaction_id));
+    }
+  };
+
   const toggleAnomalyExpansion = (transactionId: string) => {
     setExpandedAnomalies(prev => 
       prev.includes(transactionId)
@@ -336,16 +365,40 @@ export default function TransactionsPage() {
             />
           </div>
           
-          {/* Category Filter */}
+          {/* Category/Subcategory Filter */}
           <select
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-            className="rounded-lg bg-gray-800/50 py-2 px-3 text-sm text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none min-w-36"
+            value={selectedCategory ? `${selectedCategory}${selectedSubcategory ? `|${selectedSubcategory}` : ''}` : ''}
+            onChange={(e) => {
+              const value = e.target.value;
+              if (!value) {
+                setSelectedCategory('');
+                setSelectedSubcategory('');
+              } else if (value.includes('|')) {
+                const [category, subcategory] = value.split('|');
+                setSelectedCategory(category);
+                setSelectedSubcategory(subcategory);
+              } else {
+                setSelectedCategory(value);
+                setSelectedSubcategory('');
+              }
+              setCurrentPage(1);
+            }}
+            className="rounded-lg bg-gray-800/50 py-2 px-3 text-sm text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none min-w-48"
           >
             <option value="">All Categories</option>
-            {filterOptions.categories.map((category) => (
-              <option key={category} value={category}>{category}</option>
-            ))}
+            {getAllCategories().map((category) => {
+              const subcategories = getSubcategoriesForCategory(category);
+              return [
+                <option key={category} value={category} className="font-semibold">
+                  📁 {category}
+                </option>,
+                ...subcategories.map(subcategory => (
+                  <option key={`${category}|${subcategory}`} value={`${category}|${subcategory}`} className="pl-4">
+                    &nbsp;&nbsp;&nbsp;📄 {subcategory}
+                  </option>
+                ))
+              ];
+            })}
           </select>
           
           {/* Account Filter */}
@@ -405,6 +458,7 @@ export default function TransactionsPage() {
                 setSearchInput('');
                 setSearchTerm('');
                 setSelectedCategory('');
+                setSelectedSubcategory('');
                 setSelectedAccount('');
                 setCurrentPage(1);
               }}
@@ -414,14 +468,36 @@ export default function TransactionsPage() {
             </button>
           )}
 
-          {/* Bulk Edit Button */}
-          {selectedTransactions.length > 0 && (
-            <button
-              onClick={() => setShowBulkEdit(true)}
-              className="px-3 py-2 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 text-sm transition-colors"
-            >
-              Edit Selected ({selectedTransactions.length})
-            </button>
+          {/* Select All and Bulk Edit */}
+          {transactions.length > 0 && (
+            <div className="flex items-center space-x-2">
+              <button
+                onClick={handleSelectAll}
+                className="px-3 py-2 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 text-sm transition-colors flex items-center space-x-2"
+              >
+                <input
+                  type="checkbox"
+                  checked={selectedTransactions.length === transactions.length && transactions.length > 0}
+                  onChange={() => {}}
+                  className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 pointer-events-none"
+                />
+                <span>
+                  {selectedTransactions.length === transactions.length && transactions.length > 0 
+                    ? 'Deselect All' 
+                    : `Select All (${transactions.length})`
+                  }
+                </span>
+              </button>
+              
+              {selectedTransactions.length > 0 && (
+                <button
+                  onClick={() => setShowBulkEdit(true)}
+                  className="px-3 py-2 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 text-sm transition-colors"
+                >
+                  Edit Selected ({selectedTransactions.length})
+                </button>
+              )}
+            </div>
           )}
 
           {/* Export Button */}
@@ -431,6 +507,79 @@ export default function TransactionsPage() {
           </button>
       </div>
 
+
+      {/* Sort Controls */}
+      {transactions.length > 0 && (
+        <div className="flex items-center justify-between finance-card py-3">
+          <div className="flex items-center space-x-4 text-sm text-gray-400">
+            <span>Sort by:</span>
+            <div className="flex space-x-2">
+              <button
+                onClick={() => handleSort('date')}
+                className={`flex items-center space-x-1 px-3 py-1.5 rounded-md transition-colors ${
+                  sortField === 'date'
+                    ? 'bg-emerald-600/20 text-emerald-400'
+                    : 'hover:bg-gray-700/50 text-gray-400 hover:text-white'
+                }`}
+              >
+                <Calendar className="h-4 w-4" />
+                <span>Date</span>
+                {sortField === 'date' && (
+                  sortOrder === 'asc' ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />
+                )}
+              </button>
+              
+              <button
+                onClick={() => handleSort('amount')}
+                className={`flex items-center space-x-1 px-3 py-1.5 rounded-md transition-colors ${
+                  sortField === 'amount'
+                    ? 'bg-emerald-600/20 text-emerald-400'
+                    : 'hover:bg-gray-700/50 text-gray-400 hover:text-white'
+                }`}
+              >
+                <span>$</span>
+                <span>Amount</span>
+                {sortField === 'amount' && (
+                  sortOrder === 'asc' ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />
+                )}
+              </button>
+              
+              <button
+                onClick={() => handleSort('cleaned_description')}
+                className={`flex items-center space-x-1 px-3 py-1.5 rounded-md transition-colors ${
+                  sortField === 'cleaned_description'
+                    ? 'bg-emerald-600/20 text-emerald-400'
+                    : 'hover:bg-gray-700/50 text-gray-400 hover:text-white'
+                }`}
+              >
+                <span>Description</span>
+                {sortField === 'cleaned_description' && (
+                  sortOrder === 'asc' ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />
+                )}
+              </button>
+              
+              <button
+                onClick={() => handleSort('category')}
+                className={`flex items-center space-x-1 px-3 py-1.5 rounded-md transition-colors ${
+                  sortField === 'category'
+                    ? 'bg-emerald-600/20 text-emerald-400'
+                    : 'hover:bg-gray-700/50 text-gray-400 hover:text-white'
+                }`}
+              >
+                <Tag className="h-4 w-4" />
+                <span>Category</span>
+                {sortField === 'category' && (
+                  sortOrder === 'asc' ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />
+                )}
+              </button>
+            </div>
+          </div>
+          
+          <div className="text-sm text-gray-400">
+            {totalCount} transactions{selectedCategory && ` in ${selectedCategory}`}{selectedSubcategory && ` • ${selectedSubcategory}`}
+          </div>
+        </div>
+      )}
 
       {/* Transactions Display */}
       <div className="space-y-4">
