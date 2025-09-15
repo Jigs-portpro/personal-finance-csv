@@ -1,6 +1,6 @@
 import express from 'express';
 import Merchant from '../models/merchant.model.js';
-import categorizationService from '../services/categorization.service.js';
+import categorizationService from '../services/improvedCategorization.service.js';
 import { validatePagination, validateMerchantUpdate } from '../utils/validators.js';
 
 const router = express.Router();
