@@ -249,7 +249,7 @@
   }
 
   .dark .transaction-card:hover {
-    box-shadow: 
+    box-shadow:
       0 2px 15px -3px rgba(59, 130, 246, 0.3),
       0 5px 20px -3px rgba(168, 85, 247, 0.2),
       0 10px 25px -5px rgba(0, 0, 0, 0.6),
@@ -257,6 +257,100 @@
       inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
       0 0 0 1px rgba(59, 130, 246, 0.3),
       0 0 20px -3px rgba(59, 130, 246, 0.2);
+  }
+
+  /* Standardized button styles with purple glow on hover */
+  .glow-button {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 relative overflow-hidden;
+    @apply bg-gray-800/50 text-white border border-gray-700;
+    @apply hover:border-purple-400/50 hover:text-purple-300;
+  }
+
+  .glow-button:hover {
+    box-shadow:
+      0 0 20px rgba(168, 85, 247, 0.4),
+      0 0 40px rgba(168, 85, 247, 0.2),
+      0 0 60px rgba(168, 85, 247, 0.1);
+  }
+
+  /* Primary glow button - purple/violet accent */
+  .glow-button-primary {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 relative overflow-hidden;
+    @apply bg-purple-600 text-white border border-purple-500;
+    @apply hover:bg-purple-700 hover:border-purple-400;
+  }
+
+  .glow-button-primary:hover {
+    box-shadow:
+      0 0 20px rgba(168, 85, 247, 0.5),
+      0 0 40px rgba(168, 85, 247, 0.3),
+      0 0 60px rgba(168, 85, 247, 0.15);
+  }
+
+  /* Secondary glow button - cyan accent */
+  .glow-button-secondary {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 relative overflow-hidden;
+    @apply bg-cyan-600 text-white border border-cyan-500;
+    @apply hover:bg-cyan-700 hover:border-cyan-400;
+  }
+
+  .glow-button-secondary:hover {
+    box-shadow:
+      0 0 20px rgba(34, 197, 199, 0.5),
+      0 0 40px rgba(34, 197, 199, 0.3),
+      0 0 60px rgba(34, 197, 199, 0.15);
+  }
+
+  /* Success glow button - green accent */
+  .glow-button-success {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 relative overflow-hidden;
+    @apply bg-emerald-600 text-white border border-emerald-500;
+    @apply hover:bg-emerald-700 hover:border-emerald-400;
+  }
+
+  .glow-button-success:hover {
+    box-shadow:
+      0 0 20px rgba(16, 185, 129, 0.5),
+      0 0 40px rgba(16, 185, 129, 0.3),
+      0 0 60px rgba(16, 185, 129, 0.15);
+  }
+
+  /* Danger glow button - red accent */
+  .glow-button-danger {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 relative overflow-hidden;
+    @apply bg-red-600 text-white border border-red-500;
+    @apply hover:bg-red-700 hover:border-red-400;
+  }
+
+  .glow-button-danger:hover {
+    box-shadow:
+      0 0 20px rgba(239, 68, 68, 0.5),
+      0 0 40px rgba(239, 68, 68, 0.3),
+      0 0 60px rgba(239, 68, 68, 0.15);
+  }
+
+  /* Ghost glow button - transparent with glow on hover */
+  .glow-button-ghost {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 relative overflow-hidden;
+    @apply bg-transparent text-gray-300 border border-gray-700;
+    @apply hover:border-purple-400/50 hover:text-purple-300 hover:bg-purple-600/10;
+  }
+
+  .glow-button-ghost:hover {
+    box-shadow:
+      0 0 20px rgba(168, 85, 247, 0.3),
+      0 0 40px rgba(168, 85, 247, 0.15),
+      0 0 60px rgba(168, 85, 247, 0.08);
+  }
+
+  /* Small button variants */
+  .glow-button-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  /* Large button variants */
+  .glow-button-lg {
+    @apply px-6 py-3 text-lg;
   }
 }
 

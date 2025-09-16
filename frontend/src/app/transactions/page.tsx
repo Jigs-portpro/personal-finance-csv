@@ -350,9 +350,19 @@ export default function TransactionsPage() {
 
   return (
     <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex justify-between items-center mb-8">
+        <div>
+          <h1 className="text-3xl font-bold text-white">Transactions</h1>
+          <p className="text-gray-300 mt-2">
+            View and manage your financial transactions
+          </p>
+        </div>
+        <Receipt className="h-12 w-12 text-cyan-400" />
+      </div>
 
       {/* Search and Filters */}
-      <div className="flex items-center gap-4 flex-wrap p-4">
+      <div className="flex items-center gap-4 flex-wrap">
           {/* Search Input */}
           <div className="relative flex-1 min-w-64">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -462,7 +472,7 @@ export default function TransactionsPage() {
                 setSelectedAccount('');
                 setCurrentPage(1);
               }}
-              className="px-3 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm transition-colors"
+              className="glow-button-ghost glow-button-sm"
             >
               Clear All
             </button>
@@ -473,7 +483,7 @@ export default function TransactionsPage() {
             <div className="flex items-center space-x-2">
               <button
                 onClick={handleSelectAll}
-                className="px-3 py-2 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 text-sm transition-colors flex items-center space-x-2"
+                className="glow-button-secondary glow-button-sm flex items-center space-x-2"
               >
                 <input
                   type="checkbox"
@@ -492,7 +502,7 @@ export default function TransactionsPage() {
               {selectedTransactions.length > 0 && (
                 <button
                   onClick={() => setShowBulkEdit(true)}
-                  className="px-3 py-2 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 text-sm transition-colors"
+                  className="glow-button-success glow-button-sm"
                 >
                   Edit Selected ({selectedTransactions.length})
                 </button>
@@ -501,7 +511,7 @@ export default function TransactionsPage() {
           )}
 
           {/* Export Button */}
-          <button className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 text-gray-300 hover:text-white text-sm transition-colors border border-gray-700">
+          <button className="glow-button glow-button-sm flex items-center space-x-2">
             <Download className="h-4 w-4" />
             <span>Export</span>
           </button>
@@ -510,7 +520,7 @@ export default function TransactionsPage() {
 
       {/* Sort Controls */}
       {transactions.length > 0 && (
-        <div className="flex items-center justify-between finance-card py-3">
+        <div className="flex items-center justify-between py-3">
           <div className="flex items-center space-x-4 text-sm text-gray-400">
             <span>Sort by:</span>
             <div className="flex space-x-2">
@@ -856,7 +866,7 @@ export default function TransactionsPage() {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between finance-card">
+        <div className="flex items-center justify-between py-4">
           <div className="text-sm text-gray-400">
             Showing {((currentPage - 1) * 25) + 1} to {Math.min(currentPage * 25, totalCount)} of {totalCount} transactions
           </div>

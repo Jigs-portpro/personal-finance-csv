@@ -206,15 +206,12 @@ export default function AnalyticsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen py-8 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      <div className="min-h-screen py-8 bg-black neon-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div
-              className="rounded-xl p-8 mx-auto max-w-md"
-              style={getGlassStyle(0.15)}
-            >
+            <div className="finance-card mx-auto max-w-md">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400 mx-auto"></div>
-              <p className="mt-4 text-white/80">Loading sophisticated analytics...</p>
+              <p className="mt-4 text-gray-300">Loading sophisticated analytics...</p>
             </div>
           </div>
         </div>
@@ -224,15 +221,12 @@ export default function AnalyticsPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen py-8 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      <div className="min-h-screen py-8 bg-black neon-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div
-            className="rounded-xl p-6 border border-red-300/30"
-            style={{...getGlassStyle(0.15), background: 'rgba(239, 68, 68, 0.1)'}}
-          >
+          <div className="finance-card border-red-500/30 bg-red-900/20">
             <div className="flex items-center">
               <AlertTriangle className="w-5 h-5 text-red-400 mr-3" />
-              <p className="text-red-200">{error}</p>
+              <p className="text-red-300">{error}</p>
             </div>
           </div>
         </div>
@@ -242,18 +236,15 @@ export default function AnalyticsPage() {
 
   if (!overview) {
     return (
-      <div className="min-h-screen py-8 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      <div className="min-h-screen py-8 bg-black neon-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div
-            className="rounded-xl p-12 text-center"
-            style={getGlassStyle(0.15)}
-          >
-            <BarChart3 className="mx-auto h-12 w-12 text-blue-400 mb-4" />
+          <div className="finance-card p-12 text-center">
+            <BarChart3 className="mx-auto h-12 w-12 text-cyan-400 mb-4" />
             <h3 className="text-lg font-medium text-white mb-2">No data available</h3>
-            <p className="text-white/70 mb-4">Upload CSV files to see sophisticated analytics</p>
+            <p className="text-gray-300 mb-4">Upload CSV files to see sophisticated analytics</p>
             <Link
               href="/upload"
-              className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm font-medium rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-200 shadow-lg"
+              className="inline-flex items-center px-6 py-3 bg-cyan-600 text-white text-sm font-medium rounded-lg hover:bg-cyan-700 transition-all duration-200"
             >
               Upload CSV File
             </Link>
@@ -264,57 +255,43 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div className="min-h-screen py-8 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full blur-3xl transform -translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-pink-400 to-red-600 rounded-full blur-3xl transform translate-x-1/2 translate-y-1/2"></div>
-      </div>
+    <div className="min-h-screen py-8 bg-black neon-grid">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header */}
-        <div className="mb-8">
-          <div
-            className="rounded-xl p-6 mb-6"
-            style={getGlassStyle(0.15)}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center">
-                <Link
-                  href="/upload"
-                  className="inline-flex items-center text-blue-400 hover:text-blue-300 mr-6 transition-colors"
-                >
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Upload
-                </Link>
-                <div>
-                  <h1 className="text-3xl font-bold text-white">Financial Command Center</h1>
-                  <p className="text-white/70 mt-1">
-                    {overview.total_stats.total_transactions} transactions • {overview.total_stats.unique_merchants} merchants • {overview.total_stats.categories_count} categories
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-4">
-                <button
-                  onClick={() => setIsDarkMode(!isDarkMode)}
-                  className="p-2 rounded-lg hover:bg-white/10 transition-colors"
-                >
-                  <Eye className="w-5 h-5 text-white/70" />
-                </button>
-                <button className="p-2 rounded-lg hover:bg-white/10 transition-colors">
-                  <Settings className="w-5 h-5 text-white/70" />
-                </button>
-              </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Page Header */}
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <div className="flex items-center mb-2">
+              <Link
+                href="/upload"
+                className="inline-flex items-center text-cyan-400 hover:text-cyan-300 mr-4 transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Upload
+              </Link>
             </div>
+            <h1 className="text-3xl font-bold text-white">Financial Command Center</h1>
+            <p className="text-gray-300 mt-1">
+              {overview.total_stats.total_transactions} transactions • {overview.total_stats.unique_merchants} merchants • {overview.total_stats.categories_count} categories
+            </p>
+          </div>
+          <div className="flex items-center space-x-4">
+            <button
+              onClick={() => setIsDarkMode(!isDarkMode)}
+              className="p-2 rounded-lg hover:bg-gray-700/50 transition-colors"
+            >
+              <Eye className="w-5 h-5 text-gray-400" />
+            </button>
+            <button className="p-2 rounded-lg hover:bg-gray-700/50 transition-colors">
+              <Settings className="w-5 h-5 text-gray-400" />
+            </button>
+            <BarChart3 className="h-12 w-12 text-cyan-400" />
           </div>
         </div>
 
         {/* Widget Selector */}
         <div className="mb-8">
-          <div
-            className="rounded-xl p-2"
-            style={getGlassStyle(0.1)}
-          >
+          <div className="finance-card p-2">
             <div className="flex flex-wrap gap-2">
               {[
                 { key: 'overview', label: 'Overview', icon: BarChart3 },
@@ -331,8 +308,8 @@ export default function AnalyticsPage() {
                   onClick={() => setSelectedView(key as WidgetType)}
                   className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                     selectedView === key
-                      ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg'
-                      : 'text-white/70 hover:text-white hover:bg-white/10'
+                      ? 'bg-cyan-600 text-white shadow-lg'
+                      : 'text-gray-300 hover:text-white hover:bg-gray-700/50'
                   }`}
                 >
                   <Icon className="w-4 h-4 mr-2" />
@@ -348,10 +325,7 @@ export default function AnalyticsPage() {
           <div className="space-y-6">
             {/* Key Metrics Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div
-                className="rounded-xl p-6 group hover:scale-105 transition-all duration-300"
-                style={getGlassStyle(0.15)}
-              >
+              <div className="finance-card group hover:scale-105 transition-all duration-300">
                 <div className="flex items-center">
                   <div className="flex-shrink-0">
                     <div className="p-3 rounded-xl bg-gradient-to-br from-red-400 to-red-600">
@@ -359,17 +333,14 @@ export default function AnalyticsPage() {
                     </div>
                   </div>
                   <div className="ml-4">
-                    <p className="text-sm font-medium text-white/70">Total Spending</p>
+                    <p className="text-sm font-medium text-gray-300">Total Spending</p>
                     <p className="text-2xl font-bold text-white">{formatCurrency(overview.total_stats.total_spending)}</p>
-                    <p className="text-xs text-white/50 mt-1">Excluding transfers</p>
+                    <p className="text-xs text-gray-400 mt-1">Excluding transfers</p>
                   </div>
                 </div>
               </div>
 
-              <div
-                className="rounded-xl p-6 group hover:scale-105 transition-all duration-300"
-                style={getGlassStyle(0.15)}
-              >
+              <div className="finance-card group hover:scale-105 transition-all duration-300">
                 <div className="flex items-center">
                   <div className="flex-shrink-0">
                     <div className="p-3 rounded-xl bg-gradient-to-br from-green-400 to-green-600">
@@ -377,17 +348,14 @@ export default function AnalyticsPage() {
                     </div>
                   </div>
                   <div className="ml-4">
-                    <p className="text-sm font-medium text-white/70">Total Income</p>
+                    <p className="text-sm font-medium text-gray-300">Total Income</p>
                     <p className="text-2xl font-bold text-white">{formatCurrency(overview.total_stats.total_income)}</p>
-                    <p className="text-xs text-white/50 mt-1">All income sources</p>
+                    <p className="text-xs text-gray-400 mt-1">All income sources</p>
                   </div>
                 </div>
               </div>
 
-              <div
-                className="rounded-xl p-6 group hover:scale-105 transition-all duration-300"
-                style={getGlassStyle(0.15)}
-              >
+              <div className="finance-card group hover:scale-105 transition-all duration-300">
                 <div className="flex items-center">
                   <div className="flex-shrink-0">
                     <div className={`p-3 rounded-xl bg-gradient-to-br ${overview.total_stats.net_income >= 0 ? 'from-emerald-400 to-emerald-600' : 'from-red-400 to-red-600'}`}>
@@ -395,19 +363,16 @@ export default function AnalyticsPage() {
                     </div>
                   </div>
                   <div className="ml-4">
-                    <p className="text-sm font-medium text-white/70">Net Income</p>
+                    <p className="text-sm font-medium text-gray-300">Net Income</p>
                     <p className={`text-2xl font-bold ${overview.total_stats.net_income >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
                       {formatCurrency(overview.total_stats.net_income)}
                     </p>
-                    <p className="text-xs text-white/50 mt-1">Income - Spending</p>
+                    <p className="text-xs text-gray-400 mt-1">Income - Spending</p>
                   </div>
                 </div>
               </div>
 
-              <div
-                className="rounded-xl p-6 group hover:scale-105 transition-all duration-300"
-                style={getGlassStyle(0.15)}
-              >
+              <div className="finance-card group hover:scale-105 transition-all duration-300">
                 <div className="flex items-center">
                   <div className="flex-shrink-0">
                     <div className="p-3 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600">
@@ -415,41 +380,41 @@ export default function AnalyticsPage() {
                     </div>
                   </div>
                   <div className="ml-4">
-                    <p className="text-sm font-medium text-white/70">Avg Transaction</p>
+                    <p className="text-sm font-medium text-gray-300">Avg Transaction</p>
                     <p className="text-2xl font-bold text-white">{formatCurrency(overview.total_stats.avg_transaction)}</p>
-                    <p className="text-xs text-white/50 mt-1">{overview.total_stats.unique_merchants} merchants</p>
+                    <p className="text-xs text-gray-400 mt-1">{overview.total_stats.unique_merchants} merchants</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Account Type Breakdown */}
-            <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-              <h3 className="text-lg font-medium text-gray-900 mb-4">Account Breakdown</h3>
+            <div className="finance-card">
+              <h3 className="text-lg font-medium text-white mb-4">Account Breakdown</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {overview.account_breakdown.map((account) => (
-                  <div key={account.account_type} className="border border-gray-200 rounded-lg p-4">
-                    <h4 className="font-medium text-gray-900 capitalize mb-2">{account.account_type.replace('_', ' ')}</h4>
+                  <div key={account.account_type} className="bg-gray-800/60 border border-gray-600/50 rounded-lg p-4">
+                    <h4 className="font-medium text-white capitalize mb-2">{account.account_type.replace('_', ' ')}</h4>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-gray-600">Spending:</span>
+                        <span className="text-gray-300">Spending:</span>
                         <span className="font-medium text-red-600">{formatCurrency(account.spending)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-600">Income:</span>
+                        <span className="text-gray-300">Income:</span>
                         <span className="font-medium text-green-600">{formatCurrency(account.income)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-600">Transfers:</span>
+                        <span className="text-gray-300">Transfers:</span>
                         <span className="font-medium text-blue-600">{formatCurrency(account.transfers)}</span>
                       </div>
                       <div className="flex justify-between border-t pt-2">
-                        <span className="text-gray-600">Net:</span>
+                        <span className="text-gray-300">Net:</span>
                         <span className={`font-medium ${account.net >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                           {formatCurrency(account.net)}
                         </span>
                       </div>
-                      <div className="flex justify-between text-xs text-gray-500">
+                      <div className="flex justify-between text-xs text-gray-400">
                         <span>Transactions:</span>
                         <span>{account.transaction_count}</span>
                       </div>
@@ -466,12 +431,12 @@ export default function AnalyticsPage() {
           <div className="space-y-6">
             <div
               className="rounded-xl p-6"
-              style={getGlassStyle(0.15)}
+              className="finance-card"
             >
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-xl font-semibold text-white">Cash Flow Analysis</h3>
                 <div className="flex items-center space-x-2">
-                  <span className="text-sm text-white/70">Net Flow:</span>
+                  <span className="text-sm text-gray-300">Net Flow:</span>
                   <span className={`text-lg font-bold ${
                     cashFlowData.summary.net_cash_flow >= 0 ? 'text-green-400' : 'text-red-400'
                   }`}>
@@ -485,28 +450,28 @@ export default function AnalyticsPage() {
                   <div className="text-2xl font-bold text-green-400">
                     {formatCurrency(cashFlowData.summary.total_income)}
                   </div>
-                  <div className="text-sm text-white/70">Total Income</div>
+                  <div className="text-sm text-gray-300">Total Income</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-red-400">
                     {formatCurrency(cashFlowData.summary.total_spending)}
                   </div>
-                  <div className="text-sm text-white/70">Total Spending</div>
+                  <div className="text-sm text-gray-300">Total Spending</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-blue-400">
                     {cashFlowData.summary.average_savings_rate}%
                   </div>
-                  <div className="text-sm text-white/70">Avg Savings Rate</div>
+                  <div className="text-sm text-gray-300">Avg Savings Rate</div>
                 </div>
               </div>
 
               <div className="space-y-3">
                 {cashFlowData.cash_flow_periods.slice(-6).map((period, index) => (
-                  <div key={period.period} className="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                  <div key={period.period} className="flex items-center justify-between p-3 rounded-lg bg-gray-800/40">
                     <div className="flex items-center space-x-4">
                       <div className="text-sm font-medium text-white">{period.period}</div>
-                      <div className="text-xs text-white/70">{period.savings_rate}% savings</div>
+                      <div className="text-xs text-gray-300">{period.savings_rate}% savings</div>
                     </div>
                     <div className="flex items-center space-x-4">
                       <div className="text-sm text-green-400">+{formatCurrency(period.income)}</div>
@@ -529,17 +494,17 @@ export default function AnalyticsPage() {
           <div className="space-y-6">
             <div
               className="rounded-xl p-6"
-              style={getGlassStyle(0.15)}
+              className="finance-card"
             >
               <h3 className="text-xl font-semibold text-white mb-6">Goal Tracking & Projections</h3>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div
                   className="rounded-lg p-4"
-                  style={getGlassStyle(0.1)}
+                  className="bg-gray-800/60 border border-gray-600/50 rounded-lg"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-white/70">Spending Change</span>
+                    <span className="text-sm text-gray-300">Spending Change</span>
                     <span className={`text-sm font-bold ${
                       parseFloat(goalData.comparisons.spending_change) <= 0 ? 'text-green-400' : 'text-red-400'
                     }`}>
@@ -553,10 +518,10 @@ export default function AnalyticsPage() {
 
                 <div
                   className="rounded-lg p-4"
-                  style={getGlassStyle(0.1)}
+                  className="bg-gray-800/60 border border-gray-600/50 rounded-lg"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-white/70">Income Change</span>
+                    <span className="text-sm text-gray-300">Income Change</span>
                     <span className={`text-sm font-bold ${
                       parseFloat(goalData.comparisons.income_change) >= 0 ? 'text-green-400' : 'text-red-400'
                     }`}>
@@ -570,10 +535,10 @@ export default function AnalyticsPage() {
 
                 <div
                   className="rounded-lg p-4"
-                  style={getGlassStyle(0.1)}
+                  className="bg-gray-800/60 border border-gray-600/50 rounded-lg"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-white/70">Daily Burn Rate</span>
+                    <span className="text-sm text-gray-300">Daily Burn Rate</span>
                     <Zap className="w-4 h-4 text-yellow-400" />
                   </div>
                   <div className="text-lg font-bold text-white">
@@ -587,19 +552,19 @@ export default function AnalyticsPage() {
                   <h4 className="text-lg font-medium text-white mb-4">Monthly Projections</h4>
                   <div className="space-y-3">
                     <div className="flex justify-between">
-                      <span className="text-white/70">Projected Spending:</span>
+                      <span className="text-gray-300">Projected Spending:</span>
                       <span className="text-red-400 font-medium">
                         {formatCurrency(goalData.projections.monthly_spending_projection)}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-white/70">Projected Income:</span>
+                      <span className="text-gray-300">Projected Income:</span>
                       <span className="text-green-400 font-medium">
                         {formatCurrency(goalData.projections.monthly_income_projection)}
                       </span>
                     </div>
-                    <div className="flex justify-between border-t border-white/20 pt-2">
-                      <span className="text-white/70">Projected Net:</span>
+                    <div className="flex justify-between border-t border-gray-600/50 pt-2">
+                      <span className="text-gray-300">Projected Net:</span>
                       <span className={`font-bold ${
                         (goalData.projections.monthly_income_projection - goalData.projections.monthly_spending_projection) >= 0
                           ? 'text-green-400' : 'text-red-400'
@@ -614,19 +579,19 @@ export default function AnalyticsPage() {
                   <h4 className="text-lg font-medium text-white mb-4">Period Comparison</h4>
                   <div className="space-y-3">
                     <div className="flex justify-between">
-                      <span className="text-white/70">Previous Period:</span>
-                      <span className="text-white/80">
+                      <span className="text-gray-300">Previous Period:</span>
+                      <span className="text-gray-200">
                         {formatCurrency(goalData.previous_period.total_spending)}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-white/70">Current Period:</span>
-                      <span className="text-white/80">
+                      <span className="text-gray-300">Current Period:</span>
+                      <span className="text-gray-200">
                         {formatCurrency(goalData.current_period.total_spending)}
                       </span>
                     </div>
-                    <div className="flex justify-between border-t border-white/20 pt-2">
-                      <span className="text-white/70">Net Change:</span>
+                    <div className="flex justify-between border-t border-gray-600/50 pt-2">
+                      <span className="text-gray-300">Net Change:</span>
                       <span className={`font-bold ${
                         parseFloat(goalData.comparisons.net_change) >= 0 ? 'text-green-400' : 'text-red-400'
                       }`}>
@@ -644,18 +609,18 @@ export default function AnalyticsPage() {
         {selectedView === 'categories' && (
           <div
             className="rounded-xl p-6"
-            style={getGlassStyle(0.15)}
+            className="finance-card"
           >
             <h3 className="text-xl font-semibold text-white mb-6">Spending by Category</h3>
             <div className="space-y-4">
               {overview.category_breakdown.map((category, index) => (
                 <div
                   key={category.category}
-                  className="rounded-lg border border-white/20"
-                  style={getGlassStyle(0.1)}
+                  className="rounded-lg border border-gray-600/50"
+                  className="bg-gray-800/60 border border-gray-600/50 rounded-lg"
                 >
                   <div
-                    className="p-4 cursor-pointer hover:bg-white/10 transition-colors"
+                    className="p-4 cursor-pointer hover:bg-gray-700/50 transition-colors"
                     onClick={() => setExpandedCategory(expandedCategory === category.category ? null : category.category)}
                   >
                     <div className="flex items-center justify-between">
@@ -663,7 +628,7 @@ export default function AnalyticsPage() {
                         <div className={`w-4 h-4 rounded-full bg-gradient-to-br ${getCategoryColor(index)}`}></div>
                         <div>
                           <span className="font-medium text-white">{category.category}</span>
-                          <span className="text-sm text-white/60 ml-2">
+                          <span className="text-sm text-gray-400 ml-2">
                             ({category.transaction_count} transactions)
                           </span>
                         </div>
@@ -671,9 +636,9 @@ export default function AnalyticsPage() {
                       <div className="flex items-center space-x-4">
                         <div className="text-right">
                           <div className="font-semibold text-white">{formatCurrency(category.amount)}</div>
-                          <div className="text-sm text-white/60">{formatPercentage(category.percentage)}</div>
+                          <div className="text-sm text-gray-400">{formatPercentage(category.percentage)}</div>
                         </div>
-                        <ChevronDown className={`w-5 h-5 text-white/60 transition-transform ${
+                        <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${
                           expandedCategory === category.category ? 'rotate-180' : ''
                         }`} />
                       </div>
@@ -692,20 +657,20 @@ export default function AnalyticsPage() {
 
                   {/* Subcategories */}
                   {expandedCategory === category.category && (
-                    <div className="border-t border-white/20 p-4" style={{background: 'rgba(255, 255, 255, 0.05)'}}>
-                      <h4 className="text-sm font-medium text-white/80 mb-3">Subcategories</h4>
+                    <div className="border-t border-gray-600/50 p-4" style={{background: 'rgba(255, 255, 255, 0.05)'}}>
+                      <h4 className="text-sm font-medium text-gray-200 mb-3">Subcategories</h4>
                       <div className="space-y-2">
                         {category.subcategories.map((sub) => (
                           <div key={sub.name} className="flex items-center justify-between py-2">
                             <div>
-                              <span className="text-sm text-white/90">{sub.name}</span>
-                              <span className="text-xs text-white/50 ml-2">
+                              <span className="text-sm text-gray-200">{sub.name}</span>
+                              <span className="text-xs text-gray-400 ml-2">
                                 ({sub.transaction_count} transactions, {sub.merchant_count} merchants)
                               </span>
                             </div>
                             <div className="text-right">
-                              <div className="text-sm font-medium text-white/90">{formatCurrency(sub.amount)}</div>
-                              <div className="text-xs text-white/50">
+                              <div className="text-sm font-medium text-gray-200">{formatCurrency(sub.amount)}</div>
+                              <div className="text-xs text-gray-400">
                                 {formatPercentage(sub.percentage)} • avg {formatCurrency(sub.avg_amount)}
                               </div>
                             </div>
@@ -724,7 +689,7 @@ export default function AnalyticsPage() {
         {selectedView === 'payees' && payeeAnalysis && (
           <div
             className="rounded-xl p-6"
-            style={getGlassStyle(0.15)}
+            className="finance-card"
           >
             <h3 className="text-xl font-semibold text-white mb-6">Top Spending by Payee</h3>
             <div className="space-y-4">
@@ -732,7 +697,7 @@ export default function AnalyticsPage() {
                 <div
                   key={payee.merchant_id || index}
                   className="rounded-lg p-4 hover:scale-105 transition-all duration-300"
-                  style={getGlassStyle(0.1)}
+                  className="bg-gray-800/60 border border-gray-600/50 rounded-lg"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
@@ -742,7 +707,7 @@ export default function AnalyticsPage() {
                         </div>
                         <div>
                           <h4 className="font-medium text-white">{payee.payee_name}</h4>
-                          <div className="text-sm text-white/60">
+                          <div className="text-sm text-gray-400">
                             {payee.categories.join(', ')} • Last: {payee.days_since_last} days ago
                           </div>
                         </div>
@@ -750,7 +715,7 @@ export default function AnalyticsPage() {
                     </div>
                     <div className="text-right">
                       <div className="font-semibold text-white">{formatCurrency(payee.total_spent)}</div>
-                      <div className="text-sm text-white/60">
+                      <div className="text-sm text-gray-400">
                         {payee.transaction_count} transactions • avg {formatCurrency(payee.avg_transaction)}
                       </div>
                     </div>
@@ -765,7 +730,7 @@ export default function AnalyticsPage() {
         {selectedView === 'accounts' && (
           <div
             className="rounded-xl p-6"
-            style={getGlassStyle(0.15)}
+            className="finance-card"
           >
             <h3 className="text-xl font-semibold text-white mb-6">Account Performance Analysis</h3>
             <div className="space-y-6">
@@ -775,7 +740,7 @@ export default function AnalyticsPage() {
                   <div
                     key={account.account_type}
                     className="rounded-lg p-4 hover:scale-105 transition-all duration-300"
-                    style={getGlassStyle(0.1)}
+                    className="bg-gray-800/60 border border-gray-600/50 rounded-lg"
                   >
                     <h4 className="font-medium text-white capitalize mb-4 flex items-center">
                       <Building className="w-4 h-4 mr-2" />
@@ -783,26 +748,26 @@ export default function AnalyticsPage() {
                     </h4>
                     <div className="space-y-3 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-white/70">Spending:</span>
+                        <span className="text-gray-300">Spending:</span>
                         <span className="font-medium text-red-400">{formatCurrency(account.spending)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-white/70">Income:</span>
+                        <span className="text-gray-300">Income:</span>
                         <span className="font-medium text-green-400">{formatCurrency(account.income)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-white/70">Transfers:</span>
+                        <span className="text-gray-300">Transfers:</span>
                         <span className="font-medium text-blue-400">{formatCurrency(account.transfers)}</span>
                       </div>
-                      <div className="flex justify-between border-t border-white/20 pt-2">
-                        <span className="text-white/70">Net:</span>
+                      <div className="flex justify-between border-t border-gray-600/50 pt-2">
+                        <span className="text-gray-300">Net:</span>
                         <span className={`font-bold ${
                           account.net >= 0 ? 'text-green-400' : 'text-red-400'
                         }`}>
                           {formatCurrency(account.net)}
                         </span>
                       </div>
-                      <div className="flex justify-between text-xs text-white/50">
+                      <div className="flex justify-between text-xs text-gray-400">
                         <span>Transactions:</span>
                         <span>{account.transaction_count}</span>
                       </div>
@@ -819,16 +784,16 @@ export default function AnalyticsPage() {
                     <div
                       key={merchant.merchant_id}
                       className="rounded-lg p-4 hover:scale-105 transition-all duration-300"
-                      style={getGlassStyle(0.1)}
+                      className="bg-gray-800/60 border border-gray-600/50 rounded-lg"
                     >
                       <div className="flex items-start justify-between mb-3">
                         <div>
                           <h4 className="font-medium text-white">{merchant.merchant_name || 'Unknown Merchant'}</h4>
-                          <p className="text-sm text-white/60">{merchant.merchant_category}</p>
+                          <p className="text-sm text-gray-400">{merchant.merchant_category}</p>
                         </div>
                         <div className="text-right">
                           <div className="font-semibold text-white">{formatCurrency(merchant.total_spent)}</div>
-                          <div className="text-xs text-white/50">
+                          <div className="text-xs text-gray-400">
                             {merchant.transaction_count} transactions
                           </div>
                         </div>
@@ -836,16 +801,16 @@ export default function AnalyticsPage() {
 
                       <div className="space-y-2 text-sm">
                         <div className="flex justify-between">
-                          <span className="text-white/70">Avg Transaction:</span>
+                          <span className="text-gray-300">Avg Transaction:</span>
                           <span className="font-medium text-white">{formatCurrency(merchant.avg_transaction)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-white/70">Frequency Score:</span>
+                          <span className="text-gray-300">Frequency Score:</span>
                           <span className="font-medium text-white">{merchant.frequency_score.toFixed(3)}/day</span>
                         </div>
                         <div className="mt-2">
-                          <span className="text-white/60 text-xs">Categories: </span>
-                          <span className="text-xs text-white/80">{merchant.categories.join(', ')}</span>
+                          <span className="text-gray-400 text-xs">Categories: </span>
+                          <span className="text-xs text-gray-200">{merchant.categories.join(', ')}</span>
                         </div>
                       </div>
                     </div>

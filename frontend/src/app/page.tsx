@@ -230,14 +230,12 @@ const Dashboard = () => {
   return (
     <div className="space-y-8">
       {/* Page Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex justify-between items-center mb-8">
         <div>
           <h1 className="text-3xl font-bold text-white">Finance Dashboard</h1>
-          <p className="text-gray-400 mt-1">Monitor your financial health and insights</p>
+          <p className="text-gray-300 mt-2">Monitor your financial health and insights</p>
         </div>
-        <button className="glass-button px-4 py-2 text-sm text-blue-400 hover:text-blue-300 rounded-lg">
-          + New Module
-        </button>
+        <BarChart3 className="h-12 w-12 text-cyan-400" />
       </div>
 
       {/* Quick Stats Overview - Now at top with glassmorphism */}
