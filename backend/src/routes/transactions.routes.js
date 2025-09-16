@@ -236,10 +236,60 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+// Update individual transaction (general endpoint)
+router.put('/:id', async (req, res) => {
+  try {
+    const allowedFields = ['cleaned_description', 'category', 'subcategory'];
+    const updateData = {};
+
+    // Only allow specific fields to be updated
+    Object.keys(req.body).forEach(key => {
+      if (allowedFields.includes(key)) {
+        updateData[key] = req.body[key];
+      }
+    });
+
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'No valid fields to update'
+      });
+    }
+
+    // Add timestamp
+    updateData.updated_at = new Date();
+
+    const transaction = await Transaction.findOneAndUpdate(
+      { transaction_id: req.params.id },
+      updateData,
+      { new: true }
+    );
+
+    if (!transaction) {
+      return res.status(404).json({
+        success: false,
+        message: 'Transaction not found'
+      });
+    }
+
+    res.json({
+      success: true,
+      data: transaction,
+      message: 'Transaction updated successfully'
+    });
+  } catch (error) {
+    console.error('Transaction update error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to update transaction: ${error.message}`
+    });
+  }
+});
+
 router.put('/:id/category', async (req, res) => {
   try {
     const { category, subcategory } = req.body;
-    
+
     if (!category || !subcategory) {
       return res.status(400).json({
         success: false,
@@ -249,7 +299,7 @@ router.put('/:id/category', async (req, res) => {
 
     const transaction = await Transaction.findOneAndUpdate(
       { transaction_id: req.params.id },
-      { 
+      {
         category,
         subcategory,
         updated_at: new Date()
