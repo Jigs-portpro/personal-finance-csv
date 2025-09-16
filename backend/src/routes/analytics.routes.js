@@ -200,10 +200,157 @@ router.get('/summary/period', async (req, res) => {
   }
 });
 
+router.get('/merchants/analysis', async (req, res) => {
+  try {
+    const { start_date, end_date, category, limit = 20, min_amount = 0 } = req.query;
+    
+    const startDate = start_date ? new Date(start_date) : new Date(Date.now() - 365 * 24 * 60 * 60 * 1000);
+    const endDate = end_date ? new Date(end_date) : new Date();
+    
+    const merchantAnalysis = await analyticsService.getMerchantAnalysis(startDate, endDate, category, parseInt(limit), parseFloat(min_amount));
+    
+    res.json({
+      success: true,
+      data: merchantAnalysis
+    });
+  } catch (error) {
+    console.error('Merchant analysis error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to get merchant analysis: ${error.message}`
+    });
+  }
+});
+
+router.get('/categories/detailed', async (req, res) => {
+  try {
+    const { start_date, end_date, include_transfers = false } = req.query;
+    
+    const startDate = start_date ? new Date(start_date) : new Date(Date.now() - 365 * 24 * 60 * 60 * 1000);
+    const endDate = end_date ? new Date(end_date) : new Date();
+    
+    const detailedBreakdown = await analyticsService.getDetailedCategoryBreakdown(startDate, endDate, include_transfers === 'true');
+    
+    res.json({
+      success: true,
+      data: detailedBreakdown
+    });
+  } catch (error) {
+    console.error('Detailed category breakdown error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to get detailed category breakdown: ${error.message}`
+    });
+  }
+});
+
+router.get('/transactions/filtered', async (req, res) => {
+  try {
+    const { 
+      start_date, 
+      end_date, 
+      category, 
+      subcategory, 
+      merchant_id, 
+      account_type,
+      min_amount,
+      max_amount,
+      search,
+      page = 1,
+      limit = 50
+    } = req.query;
+    
+    const filters = {};
+    
+    if (start_date && end_date) {
+      filters.date = { $gte: new Date(start_date), $lte: new Date(end_date) };
+    }
+    
+    if (category) filters.category = category;
+    if (subcategory) filters.subcategory = subcategory;
+    if (merchant_id) filters.merchant_id = merchant_id;
+    if (account_type) filters.account_type = account_type;
+    
+    if (min_amount || max_amount) {
+      filters.amount = {};
+      if (min_amount) filters.amount.$gte = -Math.abs(parseFloat(max_amount) || Infinity);
+      if (max_amount) filters.amount.$lte = -Math.abs(parseFloat(min_amount) || 0);
+    }
+    
+    if (search) {
+      filters.$or = [
+        { cleaned_description: { $regex: search, $options: 'i' } },
+        { original_description: { $regex: search, $options: 'i' } }
+      ];
+    }
+    
+    const filteredTransactions = await analyticsService.getFilteredTransactions(
+      filters, 
+      parseInt(page), 
+      parseInt(limit)
+    );
+    
+    res.json({
+      success: true,
+      data: filteredTransactions
+    });
+  } catch (error) {
+    console.error('Filtered transactions error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to get filtered transactions: ${error.message}`
+    });
+  }
+});
+
+router.get('/spending/by-payee', async (req, res) => {
+  try {
+    const { start_date, end_date, limit = 25, category } = req.query;
+    
+    const startDate = start_date ? new Date(start_date) : new Date(Date.now() - 365 * 24 * 60 * 60 * 1000);
+    const endDate = end_date ? new Date(end_date) : new Date();
+    
+    const payeeAnalysis = await analyticsService.getSpendingByPayee(startDate, endDate, parseInt(limit), category);
+    
+    res.json({
+      success: true,
+      data: payeeAnalysis
+    });
+  } catch (error) {
+    console.error('Spending by payee error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to get spending by payee: ${error.message}`
+    });
+  }
+});
+
+router.get('/overview/comprehensive', async (req, res) => {
+  try {
+    const { start_date, end_date } = req.query;
+    
+    const startDate = start_date ? new Date(start_date) : new Date(Date.now() - 365 * 24 * 60 * 60 * 1000);
+    const endDate = end_date ? new Date(end_date) : new Date();
+    
+    const overview = await analyticsService.getComprehensiveOverview(startDate, endDate);
+    
+    res.json({
+      success: true,
+      data: overview
+    });
+  } catch (error) {
+    console.error('Comprehensive overview error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to get comprehensive overview: ${error.message}`
+    });
+  }
+});
+
 router.get('/export/data', async (req, res) => {
   try {
     const { start_date, end_date, format = 'json' } = req.query;
-    
+
     if (!start_date || !end_date) {
       return res.status(400).json({
         success: false,
@@ -212,7 +359,7 @@ router.get('/export/data', async (req, res) => {
     }
 
     const dashboardData = await analyticsService.getDashboardData(start_date, end_date);
-    
+
     if (format === 'csv') {
       const csvData = this.convertToCSV(dashboardData);
       res.setHeader('Content-Type', 'text/csv');
@@ -231,6 +378,122 @@ router.get('/export/data', async (req, res) => {
     res.status(500).json({
       success: false,
       message: `Failed to export data: ${error.message}`
+    });
+  }
+});
+
+router.get('/cash-flow', async (req, res) => {
+  try {
+    const { start_date, end_date, granularity = 'monthly' } = req.query;
+
+    if (!start_date || !end_date) {
+      return res.status(400).json({
+        success: false,
+        message: 'start_date and end_date are required'
+      });
+    }
+
+    const startDate = new Date(start_date);
+    const endDate = new Date(end_date);
+
+    const cashFlowData = await analyticsService.getCashFlowAnalysis(startDate, endDate, granularity);
+
+    res.json({
+      success: true,
+      data: cashFlowData
+    });
+  } catch (error) {
+    console.error('Cash flow analysis error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to get cash flow analysis: ${error.message}`
+    });
+  }
+});
+
+router.get('/heatmap', async (req, res) => {
+  try {
+    const { start_date, end_date } = req.query;
+
+    if (!start_date || !end_date) {
+      return res.status(400).json({
+        success: false,
+        message: 'start_date and end_date are required'
+      });
+    }
+
+    const startDate = new Date(start_date);
+    const endDate = new Date(end_date);
+
+    const heatmapData = await analyticsService.getSpendingHeatmap(startDate, endDate);
+
+    res.json({
+      success: true,
+      data: heatmapData
+    });
+  } catch (error) {
+    console.error('Spending heatmap error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to get spending heatmap: ${error.message}`
+    });
+  }
+});
+
+router.get('/goals', async (req, res) => {
+  try {
+    const { start_date, end_date } = req.query;
+
+    if (!start_date || !end_date) {
+      return res.status(400).json({
+        success: false,
+        message: 'start_date and end_date are required'
+      });
+    }
+
+    const startDate = new Date(start_date);
+    const endDate = new Date(end_date);
+
+    const goalData = await analyticsService.getGoalTracking(startDate, endDate);
+
+    res.json({
+      success: true,
+      data: goalData
+    });
+  } catch (error) {
+    console.error('Goal tracking error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to get goal tracking: ${error.message}`
+    });
+  }
+});
+
+router.get('/sankey', async (req, res) => {
+  try {
+    const { start_date, end_date } = req.query;
+
+    if (!start_date || !end_date) {
+      return res.status(400).json({
+        success: false,
+        message: 'start_date and end_date are required'
+      });
+    }
+
+    const startDate = new Date(start_date);
+    const endDate = new Date(end_date);
+
+    const sankeyData = await analyticsService.getSankeyDiagramData(startDate, endDate);
+
+    res.json({
+      success: true,
+      data: sankeyData
+    });
+  } catch (error) {
+    console.error('Sankey diagram error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to get sankey diagram data: ${error.message}`
     });
   }
 });
