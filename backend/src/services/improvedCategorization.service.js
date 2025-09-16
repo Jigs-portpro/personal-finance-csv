@@ -175,8 +175,10 @@ Return ONLY a JSON object with this exact format:
 
   async categorizeWithPatterns(description, transactionData) {
     const descLower = description.toLowerCase();
+    const cleanedDesc = this.cleanDescription(description);
+    const cleanedLower = cleanedDesc.toLowerCase();
     const amount = Math.abs(transactionData.amount);
-    
+
     // Income patterns
     if (transactionData.is_income || amount > 1000) {
       if (descLower.includes('payroll') || descLower.includes('salary') || descLower.includes('wages')) {
@@ -187,21 +189,89 @@ Return ONLY a JSON object with this exact format:
       }
     }
 
-    // Expense patterns
-    if (descLower.includes('gas') || descLower.includes('shell') || descLower.includes('exxon')) {
+    // Food & Dining patterns
+    if (cleanedLower === 'starbucks' || descLower.includes('starbucks')) {
+      return await this.createCategorization('Starbucks', 'Food & Dining', 'Coffee/Tea', 90, 'pattern');
+    }
+    if (cleanedLower === 'mcdonalds' || descLower.includes('mcdonald')) {
+      return await this.createCategorization('McDonalds', 'Food & Dining', 'Fast Food', 90, 'pattern');
+    }
+    if (descLower.includes('doordash') || descLower.includes('ubereats') || descLower.includes('grubhub')) {
+      return await this.createCategorization('Food Delivery', 'Food & Dining', 'Delivery', 85, 'pattern');
+    }
+    if (descLower.includes('restaurant') || descLower.includes('pizza') || descLower.includes('cafe')) {
+      return await this.createCategorization('Restaurant', 'Food & Dining', 'Restaurants', 80, 'pattern');
+    }
+
+    // Transportation patterns
+    if (descLower.includes('gas') || descLower.includes('shell') || descLower.includes('exxon') ||
+        descLower.includes('chevron') || descLower.includes('bp') || descLower.includes('mobil')) {
       return await this.createCategorization('Gas Station', 'Transportation', 'Gas/Fuel', 85, 'pattern');
     }
-
-    if (descLower.includes('grocery') || descLower.includes('market') || descLower.includes('food')) {
-      return await this.createCategorization('Groceries', 'Food & Dining', 'Groceries', 80, 'pattern');
+    if (descLower.includes('uber') || descLower.includes('lyft')) {
+      return await this.createCategorization('Rideshare', 'Transportation', 'Public Transportation', 85, 'pattern');
     }
 
-    if (descLower.includes('amazon') || descLower.includes('target') || descLower.includes('walmart')) {
-      return await this.createCategorization('Retail Purchase', 'Shopping', 'Other Shopping', 75, 'pattern');
+    // Shopping patterns
+    if (cleanedLower === 'amazon' || descLower.includes('amazon')) {
+      return await this.createCategorization('Amazon', 'Shopping', 'Online Shopping', 90, 'pattern');
+    }
+    if (cleanedLower === 'target' || descLower.includes('target')) {
+      return await this.createCategorization('Target', 'Shopping', 'General Merchandise', 90, 'pattern');
+    }
+    if (cleanedLower === 'walmart' || descLower.includes('walmart')) {
+      return await this.createCategorization('Walmart', 'Shopping', 'General Merchandise', 90, 'pattern');
+    }
+    if (cleanedLower === 'costco' || descLower.includes('costco')) {
+      return await this.createCategorization('Costco', 'Shopping', 'Warehouse Stores', 90, 'pattern');
+    }
+    if (cleanedLower === 'best buy' || descLower.includes('best buy')) {
+      return await this.createCategorization('Best Buy', 'Shopping', 'Electronics', 90, 'pattern');
+    }
+    if (cleanedLower === 'home depot' || descLower.includes('home depot')) {
+      return await this.createCategorization('Home Depot', 'Shopping', 'Home Improvement', 90, 'pattern');
+    }
+
+    // Groceries patterns
+    if (descLower.includes('grocery') || descLower.includes('market') || descLower.includes('whole foods') ||
+        descLower.includes('trader joe') || descLower.includes('safeway') || descLower.includes('kroger')) {
+      return await this.createCategorization('Groceries', 'Food & Dining', 'Groceries', 85, 'pattern');
+    }
+
+    // Healthcare patterns
+    if (descLower.includes('cvs') || descLower.includes('walgreens') || descLower.includes('pharmacy')) {
+      return await this.createCategorization('Pharmacy', 'Healthcare', 'Pharmacy', 85, 'pattern');
+    }
+
+    // Entertainment patterns
+    if (cleanedLower === 'netflix' || descLower.includes('netflix')) {
+      return await this.createCategorization('Netflix', 'Entertainment', 'Streaming Services', 90, 'pattern');
+    }
+    if (cleanedLower === 'spotify' || descLower.includes('spotify')) {
+      return await this.createCategorization('Spotify', 'Entertainment', 'Music', 90, 'pattern');
+    }
+    if (descLower.includes('movie') || descLower.includes('theater') || descLower.includes('cinema')) {
+      return await this.createCategorization('Movies', 'Entertainment', 'Movies/Events', 80, 'pattern');
+    }
+
+    // Bills & Utilities patterns
+    if (descLower.includes('electric') || descLower.includes('power') || descLower.includes('utility')) {
+      return await this.createCategorization('Electric Bill', 'Bills & Utilities', 'Electric/Utilities', 80, 'pattern');
+    }
+    if (descLower.includes('internet') || descLower.includes('cable') || descLower.includes('wifi')) {
+      return await this.createCategorization('Internet/Cable', 'Bills & Utilities', 'Internet/Cable', 80, 'pattern');
+    }
+    if (descLower.includes('phone') || descLower.includes('wireless') || descLower.includes('cellular')) {
+      return await this.createCategorization('Phone Bill', 'Bills & Utilities', 'Phone/Cellular', 80, 'pattern');
+    }
+
+    // General fallback patterns
+    if (descLower.includes('subscription') || descLower.includes('monthly')) {
+      return await this.createCategorization('Subscription', 'Bills & Utilities', 'Other Bills', 70, 'pattern');
     }
 
     // Default fallback
-    return await this.createCategorization(this.cleanDescription(description), 'Other', 'Miscellaneous', 50, 'fallback');
+    return await this.createCategorization(cleanedDesc, 'Other', 'Miscellaneous', 50, 'fallback');
   }
 
   async getAccountAwareCategorization(transactionData) {
@@ -212,18 +282,16 @@ Return ONLY a JSON object with this exact format:
 
     // 0. Handle returns/refunds for credit cards first (highest priority)
     if (accountType === 'credit_card' && isIncome) {
+      // Only treat as return/refund if there are specific return keywords OR it's a large positive amount
       const isReturn = description.includes('return') ||
                       description.includes('refund') ||
-                      description.includes('credit') ||
+                      description.includes('credit adjustment') ||
                       description.includes('reversal') ||
-                      description.includes('adjustment') ||
                       description.includes('cashback') ||
-                      // Store-specific return patterns
-                      (description.includes('costco') && amount > 0) ||
-                      (description.includes('amazon') && amount > 0 && description.includes('return')) ||
-                      (description.includes('target') && amount > 0 && description.includes('return')) ||
-                      // General positive amount on credit card (likely a credit/return)
-                      (amount > 0 && !description.includes('payment') && !description.includes('autopay'));
+                      // Store-specific return patterns with explicit return keywords
+                      (description.includes('return') && (description.includes('costco') || description.includes('amazon') || description.includes('target'))) ||
+                      // Large positive amounts are likely returns, but small ones might be payments
+                      (amount > 50 && !description.includes('payment') && !description.includes('autopay') && !description.includes('thank'));
 
       if (isReturn) {
         // This is a return/refund - categorize as income but keep original merchant category if possible
@@ -532,7 +600,7 @@ Return ONLY a JSON object with this exact format:
   cleanDescription(description) {
     if (!description) return 'Unknown Transaction';
 
-    return description
+    let cleaned = description
       // Remove payment method prefixes (most common patterns)
       .replace(/^AplPay\s+/gi, '') // Apple Pay transactions
       .replace(/^ApplePay\s+/gi, '') // Alternative Apple Pay format
@@ -553,15 +621,49 @@ Return ONLY a JSON object with this exact format:
       .replace(/^DEBIT\s+/gi, '') // Debit card transactions
       .replace(/^CREDIT\s+/gi, '') // Credit transactions
 
-      // Existing cleaning rules
+      // Remove common transaction codes and patterns
       .replace(/\s+ID:\s*\d+/gi, '') // Remove " ID: 123456"
       .replace(/\s+PPD\s+ID:\s*\d+/gi, '') // Remove " PPD ID: 123456"
       .replace(/\*[A-Z0-9]+/g, '') // Remove "*M82XY4" type codes
       .replace(/\s+\d{5,}/g, '') // Remove long number sequences
-      .replace(/\s{2,}/g, ' ') // Multiple spaces to single
+      .replace(/\s+#\d+/g, '') // Remove store numbers like "#1234"
+
+      // Clean up location information (keep major cities, remove detailed addresses)
+      .replace(/\s+\d+\s+[A-Z\s]+(ST|AVE|BLVD|RD|DR|WAY|LN|CT)\s+/gi, ' ') // Remove street addresses
+      .replace(/\s+(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\s*$/gi, '') // Remove trailing state codes
+
+      // Standardize common merchant names
+      .replace(/STARBUCKS.*$/gi, 'Starbucks')
+      .replace(/MCDONALD.*$/gi, 'McDonalds')
+      .replace(/AMAZON\.COM.*$/gi, 'Amazon')
+      .replace(/TARGET.*$/gi, 'Target')
+      .replace(/WALMART.*$/gi, 'Walmart')
+      .replace(/COSTCO.*$/gi, 'Costco')
+      .replace(/HOME DEPOT.*$/gi, 'Home Depot')
+      .replace(/SHELL.*$/gi, 'Shell')
+      .replace(/EXXON.*$/gi, 'Exxon')
+      .replace(/CHEVRON.*$/gi, 'Chevron')
+      .replace(/BP.*$/gi, 'BP')
+      .replace(/MOBIL.*$/gi, 'Mobil')
+      .replace(/CVS.*$/gi, 'CVS')
+      .replace(/WALGREENS.*$/gi, 'Walgreens')
+      .replace(/WHOLE FOODS.*$/gi, 'Whole Foods')
+      .replace(/TRADER JOE.*$/gi, 'Trader Joes')
+      .replace(/BEST BUY.*$/gi, 'Best Buy')
+      .replace(/NETFLIX.*$/gi, 'Netflix')
+      .replace(/SPOTIFY.*$/gi, 'Spotify')
+      .replace(/UBER.*$/gi, 'Uber')
+      .replace(/LYFT.*$/gi, 'Lyft')
+      .replace(/DOORDASH.*$/gi, 'DoorDash')
+      .replace(/GRUBHUB.*$/gi, 'GrubHub')
+
+      // Multiple spaces to single
+      .replace(/\s{2,}/g, ' ')
       .trim()
       .substring(0, 255) // Limit to 255 characters
       .trim(); // Trim again after substring
+
+    return cleaned;
   }
 
   extractMerchantFromReturn(description) {
