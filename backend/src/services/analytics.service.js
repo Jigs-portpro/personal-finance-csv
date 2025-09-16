@@ -79,7 +79,8 @@ class AnalyticsService {
       {
         $match: {
           date: { $gte: startDate, $lte: endDate },
-          is_income: true
+          is_income: true,
+          category: { $ne: 'Transfers' }
         }
       },
       {
@@ -198,14 +199,24 @@ class AnalyticsService {
               $cond: [{ $eq: ['$is_income', false] }, { $abs: '$amount' }, 0] 
             }
           },
-          income: { 
-            $sum: { 
-              $cond: [{ $eq: ['$is_income', true] }, '$amount', 0] 
+          income: {
+            $sum: {
+              $cond: [
+                { $and: [{ $eq: ['$is_income', true] }, { $ne: ['$category', 'Transfers'] }] },
+                '$amount',
+                0
+              ]
             }
           },
-          net: { 
-            $sum: { 
-              $cond: [{ $eq: ['$is_income', true] }, '$amount', { $multiply: ['$amount', -1] }] 
+          net: {
+            $sum: {
+              $cond: [
+                { $ne: ['$category', 'Transfers'] },
+                {
+                  $cond: [{ $eq: ['$is_income', true] }, '$amount', { $multiply: ['$amount', -1] }]
+                },
+                0
+              ]
             }
           },
           transaction_count: { $sum: 1 }
@@ -887,7 +898,11 @@ class AnalyticsService {
           },
           total_income: {
             $sum: {
-              $cond: [{ $eq: ['$is_income', true] }, '$amount', 0]
+              $cond: [
+                { $and: [{ $eq: ['$is_income', true] }, { $ne: ['$category', 'Transfers'] }] },
+                '$amount',
+                0
+              ]
             }
           },
           transfer_amount: {
@@ -949,7 +964,11 @@ class AnalyticsService {
           },
           income: {
             $sum: {
-              $cond: [{ $eq: ['$is_income', true] }, '$amount', 0]
+              $cond: [
+                { $and: [{ $eq: ['$is_income', true] }, { $ne: ['$category', 'Transfers'] }] },
+                '$amount',
+                0
+              ]
             }
           },
           transfers: {

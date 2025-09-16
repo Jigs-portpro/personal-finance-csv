@@ -111,11 +111,18 @@ class CSVProcessorService {
     switch (bankFormat.amount_format) {
       case 'positive_negative':
         amount = parseFloat(row[bankFormat.amount_column]);
-        // For credit cards, ALL transactions start as expenses by default
-        // Payment detection logic below will override this for actual payments
-        // For bank accounts, positive amounts are deposits (income), negative amounts are withdrawals (expenses)
+        // For credit cards: positive amount in CSV = charge (expense), negative amount in CSV = credit (income)
+        // For bank accounts: positive amounts are deposits (income), negative amounts are withdrawals (expenses)
         if (accountType === 'credit_card') {
-          isIncome = false; // All credit card transactions are expenses by default
+          if (amount > 0) {
+            // Positive amount in CSV = charge/expense to credit card
+            isIncome = false;
+            amount = -Math.abs(amount); // Store as negative for expenses
+          } else {
+            // Negative amount in CSV = credit/return to credit card
+            isIncome = true;
+            amount = Math.abs(amount); // Store as positive for income
+          }
         } else {
           isIncome = amount > 0; // Positive amounts (deposits) are income for bank accounts
         }
@@ -157,44 +164,9 @@ class CSVProcessorService {
         break;
     }
 
-    // Special handling for credit card payments and returns/refunds - override amount-based income detection
-    if (accountType === 'credit_card') {
-      const descriptionLower = description.toLowerCase();
-
-      // Detect payments
-      const isPayment = descriptionLower.includes('payment') ||
-                       descriptionLower.includes('autopay') ||
-                       descriptionLower.includes('auto pay') ||
-                       descriptionLower.includes('thank you');
-
-      // Detect returns/refunds/credits
-      const isReturn = descriptionLower.includes('return') ||
-                      descriptionLower.includes('refund') ||
-                      descriptionLower.includes('credit') ||
-                      descriptionLower.includes('reversal') ||
-                      descriptionLower.includes('adjustment') ||
-                      descriptionLower.includes('cashback') ||
-                      // Store-specific return patterns
-                      (descriptionLower.includes('costco') && amount > 0) ||
-                      (descriptionLower.includes('amazon') && amount > 0 && descriptionLower.includes('return')) ||
-                      (descriptionLower.includes('target') && amount > 0 && descriptionLower.includes('return')) ||
-                      // Check for positive amounts on typically negative transactions (potential returns)
-                      (amount > 0 && !descriptionLower.includes('payment') && !descriptionLower.includes('autopay'));
-
-      if (isPayment || isReturn) {
-        // Both credit card payments and returns/refunds should be income to the card
-        isIncome = true;
-
-        // For payments, ensure amount is negative for consistency
-        if (isPayment && amount > 0) {
-          amount = -amount;
-        }
-        // For returns, ensure amount is positive (credit to the card)
-        if (isReturn && amount < 0) {
-          amount = -amount;
-        }
-      }
-    }
+    // For credit cards, the CSV amount sign is authoritative:
+    // Positive CSV amount = charge (expense), Negative CSV amount = credit (income)
+    // No additional payment/return detection needed
 
     const parsedDate = this.parseDate(dateStr, bankFormat.date_format);
 

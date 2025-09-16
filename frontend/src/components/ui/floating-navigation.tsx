@@ -3,19 +3,21 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
-import { 
-  Home, 
-  CreditCard, 
+import {
+  Home,
+  CreditCard,
   BarChart3,
   Upload,
   Settings,
-  Grid3X3
+  Grid3X3,
+  Building
 } from 'lucide-react'
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
   { href: '/transactions', icon: Grid3X3, label: 'Transactions' },
   { href: '/accounts', icon: CreditCard, label: 'Accounts' },
+  { href: '/merchants', icon: Building, label: 'Merchants' },
   { href: '/analytics', icon: BarChart3, label: 'Analytics' },
   { href: '/upload', icon: Upload, label: 'Upload' },
   { href: '/settings', icon: Settings, label: 'Settings' },

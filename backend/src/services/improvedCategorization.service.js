@@ -287,11 +287,7 @@ Return ONLY a JSON object with this exact format:
                       description.includes('refund') ||
                       description.includes('credit adjustment') ||
                       description.includes('reversal') ||
-                      description.includes('cashback') ||
-                      // Store-specific return patterns with explicit return keywords
-                      (description.includes('return') && (description.includes('costco') || description.includes('amazon') || description.includes('target'))) ||
-                      // Large positive amounts are likely returns, but small ones might be payments
-                      (amount > 50 && !description.includes('payment') && !description.includes('autopay') && !description.includes('thank'));
+                      description.includes('cashback');
 
       if (isReturn) {
         // This is a return/refund - categorize as income but keep original merchant category if possible

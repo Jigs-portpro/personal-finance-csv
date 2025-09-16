@@ -237,6 +237,70 @@ router.post('/recategorize/:id', async (req, res) => {
   }
 });
 
+router.post('/merge', async (req, res) => {
+  try {
+    const { primary_id, secondary_ids } = req.body;
+
+    if (!primary_id || !secondary_ids || !Array.isArray(secondary_ids)) {
+      return res.status(400).json({
+        success: false,
+        message: 'primary_id and secondary_ids array are required'
+      });
+    }
+
+    const primaryMerchant = await Merchant.findOne({ merchant_id: primary_id });
+    if (!primaryMerchant) {
+      return res.status(404).json({
+        success: false,
+        message: 'Primary merchant not found'
+      });
+    }
+
+    const secondaryMerchants = await Merchant.find({
+      merchant_id: { $in: secondary_ids }
+    });
+
+    // Merge original names and patterns
+    const allOriginalNames = new Set(primaryMerchant.original_names);
+    const allPatterns = new Set(primaryMerchant.match_patterns);
+
+    secondaryMerchants.forEach(merchant => {
+      merchant.original_names.forEach(name => allOriginalNames.add(name));
+      merchant.match_patterns.forEach(pattern => allPatterns.add(pattern));
+      allOriginalNames.add(merchant.clean_name);
+    });
+
+    // Update primary merchant
+    primaryMerchant.original_names = Array.from(allOriginalNames);
+    primaryMerchant.match_patterns = Array.from(allPatterns);
+    primaryMerchant.user_verified = true;
+    await primaryMerchant.save();
+
+    // Update all transactions to use primary merchant
+    await Transaction.updateMany(
+      { merchant_id: { $in: secondary_ids } },
+      { merchant_id: primary_id }
+    );
+
+    // Delete secondary merchants
+    await Merchant.deleteMany({
+      merchant_id: { $in: secondary_ids }
+    });
+
+    res.json({
+      success: true,
+      data: primaryMerchant,
+      message: `Merged ${secondaryMerchants.length} merchants into ${primaryMerchant.clean_name}`
+    });
+  } catch (error) {
+    console.error('Merge merchants error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to merge merchants: ${error.message}`
+    });
+  }
+});
+
 router.delete('/:id', async (req, res) => {
   try {
     const merchant = await Merchant.findOneAndDelete({
@@ -252,7 +316,7 @@ router.delete('/:id', async (req, res) => {
 
     await Transaction.updateMany(
       { merchant_id: req.params.id },
-      { 
+      {
         $unset: { merchant_id: "" },
         category: 'Other',
         subcategory: 'Miscellaneous'
