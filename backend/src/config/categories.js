@@ -6,7 +6,7 @@ export const CATEGORIES = {
     subcategories: [
       'Salary/Wages',
       'Freelance/Contract',
-      'Unemployment Benefits', 
+      'Unemployment Benefits',
       'Disability Benefits',
       'Social Security',
       'Tax Refund',
@@ -16,6 +16,7 @@ export const CATEGORIES = {
       'Business Income',
       'Side Hustle',
       'Gifts Received',
+      'Refund/Return',
       'Other Income'
     ],
     is_income: true

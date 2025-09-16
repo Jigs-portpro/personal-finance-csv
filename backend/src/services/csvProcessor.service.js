@@ -104,32 +104,47 @@ class CSVProcessorService {
   parseTransactionRow(row, bankFormat, accountType = 'checking', accountId = null) {
     const dateStr = row[bankFormat.date_column];
     const description = row[bankFormat.description_column].trim();
-    
+
     let amount = 0;
     let isIncome = false;
 
     switch (bankFormat.amount_format) {
       case 'positive_negative':
         amount = parseFloat(row[bankFormat.amount_column]);
-        isIncome = amount > 0;
+        // For credit cards, ALL transactions start as expenses by default
+        // Payment detection logic below will override this for actual payments
+        // For bank accounts, positive amounts are deposits (income), negative amounts are withdrawals (expenses)
+        if (accountType === 'credit_card') {
+          isIncome = false; // All credit card transactions are expenses by default
+        } else {
+          isIncome = amount > 0; // Positive amounts (deposits) are income for bank accounts
+        }
         break;
-      
+
       case 'debit_credit':
         const debitAmount = parseFloat(row[bankFormat.amount_column] || '0');
         const creditAmount = parseFloat(row[bankFormat.credit_column] || '0');
-        
+
         if (debitAmount > 0) {
           amount = -debitAmount;
+          // For credit cards, debits are charges (expenses) - will be overridden by payment detection if needed
+          // For bank accounts, debits are withdrawals (expenses)
           isIncome = false;
         } else if (creditAmount > 0) {
           amount = creditAmount;
-          isIncome = true;
+          // For credit cards, credits are typically payments but we'll let payment detection decide
+          // For bank accounts, credits are deposits (income)
+          if (accountType === 'credit_card') {
+            isIncome = false; // Start as expense, payment detection will override if needed
+          } else {
+            isIncome = true; // Bank account credits are income
+          }
         } else {
           // Skip rows where both debit and credit are 0 or empty
           throw new Error(`Both debit and credit amounts are zero or empty - skipping row`);
         }
         break;
-      
+
       case 'absolute_with_type':
         amount = parseFloat(row[bankFormat.amount_column]);
         const transactionType = row[bankFormat.type_column]?.toLowerCase();
@@ -142,8 +157,47 @@ class CSVProcessorService {
         break;
     }
 
+    // Special handling for credit card payments and returns/refunds - override amount-based income detection
+    if (accountType === 'credit_card') {
+      const descriptionLower = description.toLowerCase();
+
+      // Detect payments
+      const isPayment = descriptionLower.includes('payment') ||
+                       descriptionLower.includes('autopay') ||
+                       descriptionLower.includes('auto pay') ||
+                       descriptionLower.includes('thank you');
+
+      // Detect returns/refunds/credits
+      const isReturn = descriptionLower.includes('return') ||
+                      descriptionLower.includes('refund') ||
+                      descriptionLower.includes('credit') ||
+                      descriptionLower.includes('reversal') ||
+                      descriptionLower.includes('adjustment') ||
+                      descriptionLower.includes('cashback') ||
+                      // Store-specific return patterns
+                      (descriptionLower.includes('costco') && amount > 0) ||
+                      (descriptionLower.includes('amazon') && amount > 0 && descriptionLower.includes('return')) ||
+                      (descriptionLower.includes('target') && amount > 0 && descriptionLower.includes('return')) ||
+                      // Check for positive amounts on typically negative transactions (potential returns)
+                      (amount > 0 && !descriptionLower.includes('payment') && !descriptionLower.includes('autopay'));
+
+      if (isPayment || isReturn) {
+        // Both credit card payments and returns/refunds should be income to the card
+        isIncome = true;
+
+        // For payments, ensure amount is negative for consistency
+        if (isPayment && amount > 0) {
+          amount = -amount;
+        }
+        // For returns, ensure amount is positive (credit to the card)
+        if (isReturn && amount < 0) {
+          amount = -amount;
+        }
+      }
+    }
+
     const parsedDate = this.parseDate(dateStr, bankFormat.date_format);
-    
+
     return {
       date: parsedDate,
       amount,

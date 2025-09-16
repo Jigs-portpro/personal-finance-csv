@@ -5,11 +5,12 @@ A comprehensive full-stack personal finance tracking application with intelligen
 ## 🚀 Features
 
 ### Core Functionality
-- **Smart CSV Processing**: Support for Chase, American Express, and Citibank CSV formats
-- **AI-Powered Categorization**: OpenAI integration for 95%+ confidence transaction categorization
-- **Intelligent Merchant Matching**: Fuzzy string matching for merchant identification
-- **Automatic Duplicate Detection**: Advanced deduplication algorithms
-- **Recurring Payment Detection**: Automatic identification and tracking of subscriptions
+- **Smart CSV Processing**: Robust support for multiple bank formats with proper amount sign interpretation
+- **Bank-Specific Logic**: American Express, Chase (Sapphire/Freedom/Checking), Citibank with specialized parsers
+- **AI-Powered Categorization**: OpenAI integration with enhanced merchant name cleaning
+- **Intelligent Payment Detection**: Automatic detection of payments, returns, and refunds
+- **Payment Method Cleaning**: Removes "AplPay", "GooglePay", etc. prefixes from transaction descriptions
+- **Transfer-Neutral Accounting**: Credit card payments excluded from income calculations for accurate financial insights
 
 ### Analytics & Insights
 - **Real-time Dashboard**: Comprehensive financial overview with interactive charts

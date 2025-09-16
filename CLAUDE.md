@@ -4,23 +4,30 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture Overview
 
-This is a **monorepo** personal finance application with intelligent transaction categorization:
+This is a **monorepo** personal finance application with intelligent transaction categorization and robust multi-bank CSV support:
 
 - **Backend**: Node.js + Express API with MongoDB/Mongoose, OpenAI integration, and smart categorization
-- **Frontend**: Next.js 14 with App Router, Tailwind CSS, and ShadCN/Radix UI components  
+- **Frontend**: Next.js 14 with App Router, Tailwind CSS, and modern glassmorphism UI components
 - **Shared**: TypeScript types shared across backend/frontend
 
 ### Key Architectural Concepts
 
-**Smart Transaction Categorization**: The system uses a multi-tier approach:
-1. Account-aware categorization for transfers, credit card payments, P2P transactions
-2. AI-powered categorization via OpenAI GPT-3.5-turbo
-3. Fuzzy string matching for merchant identification
-4. Fallback keyword-based classification
+**Smart Transaction Categorization**: The system uses a sophisticated multi-tier approach:
+1. **Account-aware categorization** for transfers, credit card payments, P2P transactions, returns/refunds
+2. **Bank-specific CSV parsing** with proper amount sign interpretation per bank
+3. **AI-powered categorization** via OpenAI GPT-3.5-turbo with enhanced prompts
+4. **Fuzzy string matching** for merchant identification with payment method cleaning
+5. **Fallback keyword-based classification** with comprehensive pattern matching
+
+**Multi-Bank CSV Support**: Robust handling of different bank CSV formats:
+- **Amex**: Positive amounts = charges, negative amounts = payments
+- **Chase**: Variable formats with description-based payment/return detection
+- **Auto-detection**: Smart bank format detection with manual override capability
+- **Payment Method Cleaning**: Removes "AplPay", "GooglePay", etc. prefixes from descriptions
 
 **Multi-Account Support**: Designed to handle multiple account types (checking, savings, credit cards) with proper transaction relationship tracking to avoid double-counting transfers.
 
-**Real-time Dashboard**: Uses client-side filtering to exclude "Transfers" category from spending analysis while showing credit card payments in "Bills & Utilities".
+**Real-time Dashboard**: Uses client-side filtering to exclude "Transfers" category from spending/income analysis while maintaining accurate financial insights.
 
 ## Development Commands
 
@@ -45,6 +52,9 @@ cd backend && node src/scripts/clearDatabase.js
 # Individual cleanup scripts
 cd backend && npm run clear-transactions
 cd backend && npm run clear-merchants
+
+# Clean existing transaction descriptions (remove payment method prefixes)
+cd backend && node src/scripts/cleanExistingDescriptions.js
 
 # Remove $0 garbage transactions
 cd backend && node src/scripts/cleanupZeroTransactions.js
@@ -73,17 +83,31 @@ cd frontend && npm run lint
 2. **Categorization**: `categorization.service.js` applies smart account-aware logic first, then AI/fuzzy matching
 3. **Storage**: Transactions stored with merchant relationships via UUID-based foreign keys (not MongoDB ObjectIds)
 
-### Smart Categorization Rules (in `categorization.service.js`)
-- Credit card payments from bank accounts → "Bills & Utilities / Credit Card Payment"
+### Smart Categorization Rules (in `improvedCategorization.service.js`)
+
+**Account-Aware Priority (Highest)**:
+- Credit card payments/autopay → "Transfers / Credit Card Payment"
+- Returns/refunds (positive amounts on credit cards) → "Income / Refund/Return"
 - P2P payments (Zelle, Venmo) → "Transfers / P2P Payments Sent/Received"
-- Internal transfers → "Transfers / Internal Transfers" 
+- Internal transfers → "Transfers / Internal Transfers"
 - Insurance payments → "Bills & Utilities / Life Insurance" or "Auto/Property Insurance"
 - ATM withdrawals → "Transfers / ATM/Cash Withdrawal"
 
+**Payment Method Cleaning**:
+- Removes: "AplPay", "GooglePay", "SamsungPay", "PayPal", "Venmo", "Zelle", "CashApp"
+- Removes: "POS", "ACH", "DEBIT", "CREDIT" prefixes
+- Removes: Transaction codes, ID patterns, long number sequences
+
+**Credit Card Transaction Logic**:
+- **Regular purchases** → `is_income: false` → RED (expenses)
+- **Payments/autopay** → `is_income: true` → GREEN (income to card)
+- **Returns/refunds** → `is_income: true` → GREEN (income to card)
+
 ### Frontend Dashboard Logic
-- Excludes `category === 'Transfers'` from spending/income analysis
-- Uses backend categorization directly (no longer applies client-side filtering)
-- Credit card payments appear as meaningful "Bills & Utilities" expenses
+- **Excludes `category === 'Transfers'`** from all income/expense calculations
+- **Transfer-neutral accounting**: Credit card payments don't inflate income totals
+- **Accurate financial insights**: Only actual income/expenses counted in totals
+- **Consistent UI colors**: RED = expenses, GREEN = income/credits
 
 ## Database Schema Notes
 
@@ -108,10 +132,26 @@ cd frontend && npm run lint
 
 ## CSV Upload Formats
 
-Supports multiple bank formats with auto-detection:
-- **Chase**: Transaction Date, Description, Amount, Type
-- **American Express**: Date, Description, Amount  
+Supports multiple bank formats with smart auto-detection and proper amount sign interpretation:
+
+### **Credit Card Formats**
+- **American Express**: Date, Description, Amount
+  - **Logic**: Positive amounts = charges (expenses), Negative amounts = payments (income)
+- **Chase Sapphire/Freedom**: Transaction Date, Description, Amount, Type
+  - **Logic**: Description-based detection (payments vs purchases vs returns)
 - **Citibank**: Date, Description, Debit, Credit
+  - **Logic**: Separate debit/credit columns
+
+### **Bank Account Formats**
+- **Chase Checking/Savings**: Date, Description, Amount, Type
+  - **Logic**: Positive amounts = deposits (income), Negative amounts = withdrawals (expenses)
+- **Wells Fargo**: Date, Description, Amount
+- **Bank of America**: Date, Description, Amount
+
+### **Special Transaction Detection**
+- **Payments**: Keywords like "payment", "autopay", "thank you"
+- **Returns/Refunds**: Keywords like "return", "refund", positive amounts on credit cards
+- **P2P Transfers**: Zelle, Venmo, PayPal, Apple Pay, Google Pay patterns
 
 ## Common Development Patterns
 
@@ -129,3 +169,38 @@ Supports multiple bank formats with auto-detection:
 - Backend uses Joi validation with detailed error messages
 - Frontend API wrapper in `utils/api.ts` handles error response formatting
 - All endpoints return `{success: boolean, data: any, message?: string}` format
+
+## Recent Critical Fixes & Improvements
+
+### **Credit Card Transaction Logic (2024)**
+Fixed fundamental accounting logic errors in credit card processing:
+
+1. **Amount Sign Interpretation**: Different banks use different CSV conventions
+   - Amex: Positive = charges, Negative = payments
+   - Chase: Variable formats requiring description-based detection
+
+2. **Transaction Type Detection**:
+   - **Payments**: "payment", "autopay", "thank you" → GREEN (income to card)
+   - **Returns/Refunds**: "return", "refund", positive amounts → GREEN (income to card)
+   - **Regular Purchases**: All other transactions → RED (expenses from card)
+
+3. **Transfer Exclusion**: Credit card payments no longer inflate income totals
+   - Dashboard excludes `category === 'Transfers'` from income/expense calculations
+   - Maintains accurate financial insights without double-counting
+
+### **Payment Method Cleaning (2024)**
+Enhanced merchant name normalization:
+- Removes payment method prefixes: "AplPay", "GooglePay", "SamsungPay", etc.
+- Cleans transaction codes and ID patterns
+- Preserves core merchant names for better categorization
+
+### **UI/UX Improvements (2024)**
+- **Consistent page headers** across all pages (no boxed cards around headers)
+- **Glow button styles** with purple hover effects matching modern design
+- **Glassmorphism design** with consistent card heights and layouts
+
+### **Known Working Banks**
+- ✅ **American Express**: Fully supported with proper amount logic
+- ✅ **Chase Sapphire/Freedom**: Description-based payment detection
+- ✅ **Chase Checking**: Standard bank account logic
+- 🚧 **Future**: Citi, Capital One, Wells Fargo (architecture ready)

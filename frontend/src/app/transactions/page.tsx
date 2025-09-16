@@ -166,7 +166,7 @@ export default function TransactionsPage() {
           });
         } else {
           // Fallback to calculating from current page data
-          const income = response.data.filter((t: Transaction) => t.is_income).reduce((sum: number, t: Transaction) => sum + Math.abs(t.amount), 0);
+          const income = response.data.filter((t: Transaction) => t.is_income && t.category !== 'Transfers').reduce((sum: number, t: Transaction) => sum + Math.abs(t.amount), 0);
           const expenses = response.data.filter((t: Transaction) => !t.is_income && t.category !== 'Transfers').reduce((sum: number, t: Transaction) => sum + Math.abs(t.amount), 0);
           
           setStats({

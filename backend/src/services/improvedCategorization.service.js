@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import Merchant from '../models/merchant.model.js';
 import Transaction from '../models/transaction.model.js';
 import openaiService from '../utils/openai.js';
-import { CATEGORIES, GOVERNMENT_PATTERNS, isValidCategory, isValidSubcategory, getDefaultSubcategory } from '../config/categories.js';
+import { CATEGORIES, GOVERNMENT_PATTERNS, isValidCategory, isValidSubcategory, getDefaultSubcategory, isIncomeCategory } from '../config/categories.js';
 
 class ImprovedCategorizationService {
   constructor() {
@@ -49,7 +49,8 @@ class ImprovedCategorizationService {
           subcategory: existingMerchant.subcategory,
           cleaned_description: existingMerchant.clean_name,
           confidence: existingMerchant.confidence,
-          method: 'existing_merchant'
+          method: 'existing_merchant',
+          is_income: isIncomeCategory(existingMerchant.category)
         };
       }
 
@@ -83,7 +84,8 @@ class ImprovedCategorizationService {
           subcategory: pattern.subcategory,
           cleaned_description: pattern.cleanName,
           confidence: 95,
-          method: 'government_pattern'
+          method: 'government_pattern',
+          is_income: isIncomeCategory(pattern.category)
         };
       }
     }
@@ -208,6 +210,34 @@ Return ONLY a JSON object with this exact format:
     const amount = transactionData.amount;
     const isIncome = transactionData.is_income || amount > 0;
 
+    // 0. Handle returns/refunds for credit cards first (highest priority)
+    if (accountType === 'credit_card' && isIncome) {
+      const isReturn = description.includes('return') ||
+                      description.includes('refund') ||
+                      description.includes('credit') ||
+                      description.includes('reversal') ||
+                      description.includes('adjustment') ||
+                      description.includes('cashback') ||
+                      // Store-specific return patterns
+                      (description.includes('costco') && amount > 0) ||
+                      (description.includes('amazon') && amount > 0 && description.includes('return')) ||
+                      (description.includes('target') && amount > 0 && description.includes('return')) ||
+                      // General positive amount on credit card (likely a credit/return)
+                      (amount > 0 && !description.includes('payment') && !description.includes('autopay'));
+
+      if (isReturn) {
+        // This is a return/refund - categorize as income but keep original merchant category if possible
+        const merchantName = this.extractMerchantFromReturn(description);
+        return await this.createCategorization(
+          merchantName + ' Return',
+          'Income',
+          'Refund/Return',
+          95,
+          'return_detection'
+        );
+      }
+    }
+
     // 1. P2P payments (Zelle, Venmo, PayPal, CashApp)
     if (description.includes('zelle') || description.includes('venmo') || description.includes('paypal') ||
         description.includes('cashapp') || description.includes('apple pay') || description.includes('google pay')) {
@@ -221,10 +251,10 @@ Return ONLY a JSON object with this exact format:
     }
 
     // 2. Internal bank transfers (checking ↔ savings)
-    if ((description.includes('transfer') && (description.includes('saving') || description.includes('checking'))) ||
+    if ((description.includes('transfer') && (description.includes('saving') || description.includes('checking') || description.includes('sav') || description.includes('chk'))) ||
         (description.includes('internal transfer')) ||
-        (accountType === 'checking' && description.includes('to savings')) ||
-        (accountType === 'savings' && description.includes('from checking'))) {
+        (accountType === 'checking' && (description.includes('to savings') || description.includes('to sav'))) ||
+        (accountType === 'savings' && (description.includes('from checking') || description.includes('from chk')))) {
       return await this.createCategorization(
         'Internal Transfer',
         'Transfers',
@@ -361,7 +391,8 @@ Return ONLY a JSON object with this exact format:
       subcategory,
       cleaned_description: cleanName,
       confidence,
-      method
+      method,
+      is_income: isIncomeCategory(category)
     };
   }
 
@@ -416,11 +447,40 @@ Return ONLY a JSON object with this exact format:
     }
   }
 
+  toTitleCase(str) {
+    if (!str) return '';
+    return str.toLowerCase().replace(/\b\w/g, l => l.toUpperCase());
+  }
+
+  normalizeDescription(description) {
+    if (!description) return 'Unknown Transaction';
+
+    // Convert to title case for better display
+    let normalized = this.toTitleCase(description);
+
+    // Handle common abbreviations that should stay uppercase
+    normalized = normalized
+      .replace(/\bAtm\b/g, 'ATM')
+      .replace(/\bApi\b/g, 'API')
+      .replace(/\bIrs\b/g, 'IRS')
+      .replace(/\bSsa\b/g, 'SSA')
+      .replace(/\bIdes\b/g, 'IDES')
+      .replace(/\bLlc\b/g, 'LLC')
+      .replace(/\bInc\b/g, 'Inc')
+      .replace(/\bCorp\b/g, 'Corp')
+      .replace(/\bCo\b/g, 'Co');
+
+    return normalized;
+  }
+
   async getOrCreateMerchantId(cleanName, category = null, subcategory = null) {
     try {
+      // Normalize the merchant name for consistent display
+      const normalizedName = this.normalizeDescription(cleanName);
+
       // First, try to find existing merchant by clean name
       const existingMerchant = await Merchant.findOne({
-        clean_name: { $regex: new RegExp(`^${cleanName}$`, 'i') }
+        clean_name: { $regex: new RegExp(`^${normalizedName}$`, 'i') }
       });
 
       if (existingMerchant) {
@@ -444,14 +504,14 @@ Return ONLY a JSON object with this exact format:
 
       // Create new merchant only if no good match found
       const newMerchantId = uuidv4();
-      console.log(`✨ Creating new merchant: ${cleanName} (${newMerchantId})`);
+      console.log(`✨ Creating new merchant: ${normalizedName} (${newMerchantId})`);
 
       // Save the new merchant if category/subcategory provided
       if (category && subcategory) {
         const newMerchant = new Merchant({
           merchant_id: newMerchantId,
-          clean_name: cleanName,
-          original_names: [cleanName],
+          clean_name: normalizedName,
+          original_names: [normalizedName],
           category,
           subcategory,
           confidence_score: 75,
@@ -499,7 +559,36 @@ Return ONLY a JSON object with this exact format:
       .replace(/\*[A-Z0-9]+/g, '') // Remove "*M82XY4" type codes
       .replace(/\s+\d{5,}/g, '') // Remove long number sequences
       .replace(/\s{2,}/g, ' ') // Multiple spaces to single
-      .trim();
+      .trim()
+      .substring(0, 255) // Limit to 255 characters
+      .trim(); // Trim again after substring
+  }
+
+  extractMerchantFromReturn(description) {
+    // Extract merchant name from return description
+    const descLower = description.toLowerCase();
+
+    // Common merchant patterns
+    if (descLower.includes('costco')) return 'Costco';
+    if (descLower.includes('amazon')) return 'Amazon';
+    if (descLower.includes('target')) return 'Target';
+    if (descLower.includes('walmart')) return 'Walmart';
+    if (descLower.includes('home depot')) return 'Home Depot';
+    if (descLower.includes('starbucks')) return 'Starbucks';
+    if (descLower.includes('mcdonalds')) return 'McDonalds';
+    if (descLower.includes('best buy')) return 'Best Buy';
+    if (descLower.includes('apple')) return 'Apple';
+    if (descLower.includes('netflix')) return 'Netflix';
+    if (descLower.includes('spotify')) return 'Spotify';
+
+    // Try to extract from common patterns like "MERCHANT NAME #XXXX"
+    const merchantMatch = description.match(/([A-Z][A-Z\s&]+)(?:\s+#\d+|\s+\d{4,})/);
+    if (merchantMatch) {
+      return merchantMatch[1].trim();
+    }
+
+    // Fallback to cleaned description
+    return this.cleanDescription(description);
   }
 
   async getFallbackCategorization(description) {
