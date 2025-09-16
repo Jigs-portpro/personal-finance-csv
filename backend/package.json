@@ -11,7 +11,9 @@
     "clear-transactions": "node src/scripts/clearTransactions.js",
     "clear-merchants": "node src/scripts/clearMerchants.js",
     "cleanup-merchants": "node src/scripts/cleanupMerchants.js",
-    "test": "jest"
+    "test": "NODE_OPTIONS='--experimental-vm-modules' jest",
+    "test:watch": "NODE_OPTIONS='--experimental-vm-modules' jest --watch",
+    "test:coverage": "NODE_OPTIONS='--experimental-vm-modules' jest --coverage"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

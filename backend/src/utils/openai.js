@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 import dotenv from 'dotenv';
+import { CATEGORIES, getAllCategories, getSubcategoriesForCategory } from '../config/categories.js';
 
 dotenv.config();
 
@@ -51,39 +52,13 @@ class OpenAIService {
   }
 
   buildCategorizationPrompt(merchantName, transactionDescription) {
-    const categories = [
-      'Food & Dining',
-      'Transportation',
-      'Shopping',
-      'Entertainment',
-      'Bills & Utilities',
-      'Healthcare',
-      'Travel',
-      'Education',
-      'Personal Care',
-      'Income',
-      'Transfers',
-      'Technology',
-      'Financial Services',
-      'Other'
-    ];
+    // Use the actual system categories instead of hardcoded ones
+    const categories = getAllCategories();
+    const subcategories = {};
 
-    const subcategories = {
-      'Food & Dining': ['Restaurants', 'Fast Food', 'Groceries', 'Coffee & Tea', 'Alcohol & Bars'],
-      'Transportation': ['Gas & Fuel', 'Parking', 'Public Transportation', 'Ride Share', 'Auto Insurance'],
-      'Shopping': ['Clothing', 'Electronics', 'Home Improvement', 'Online Shopping', 'Department Stores'],
-      'Entertainment': ['Movies & TV', 'Music', 'Games', 'Sports', 'Hobbies'],
-      'Bills & Utilities': ['Phone', 'Internet', 'Electricity', 'Gas', 'Water', 'Insurance'],
-      'Healthcare': ['Doctor', 'Pharmacy', 'Dental', 'Vision', 'Medical Insurance'],
-      'Travel': ['Flights', 'Hotels', 'Rental Cars', 'Travel Insurance', 'Vacation'],
-      'Education': ['Tuition', 'Books & Supplies', 'Online Courses', 'Training'],
-      'Personal Care': ['Hair Care', 'Cosmetics', 'Gym & Fitness', 'Spa & Massage'],
-      'Income': ['Salary', 'Freelance', 'Investment', 'Refunds', 'Bonus'],
-      'Transfers': ['Bank Transfer', 'Credit Card Payment', 'Savings', 'Investment Transfer'],
-      'Technology': ['Software', 'Hardware', 'Apps', 'Streaming Services', 'Cloud Storage'],
-      'Financial Services': ['Bank Fees', 'Investment Fees', 'Insurance', 'Loans', 'Credit Card Fees'],
-      'Other': ['Fees', 'Taxes', 'Donations', 'Gifts', 'Miscellaneous']
-    };
+    categories.forEach(category => {
+      subcategories[category] = getSubcategoriesForCategory(category);
+    });
 
     const context = transactionDescription ? 
       `Merchant: "${merchantName}"\nTransaction Description: "${transactionDescription}"` :
@@ -111,22 +86,7 @@ Return only valid JSON in this exact format:
   }
 
   validateCategorizationResult(result) {
-    const validCategories = [
-      'Food & Dining',
-      'Transportation',
-      'Shopping',
-      'Entertainment',
-      'Bills & Utilities',
-      'Healthcare',
-      'Travel',
-      'Education',
-      'Personal Care',
-      'Income',
-      'Transfers',
-      'Technology',
-      'Financial Services',
-      'Other'
-    ];
+    const validCategories = getAllCategories();
 
     if (!result.category || !validCategories.includes(result.category)) {
       console.log(`⚠️  OpenAI returned invalid category "${result.category}", defaulting to "Other"`);
