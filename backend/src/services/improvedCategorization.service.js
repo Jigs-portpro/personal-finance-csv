@@ -266,6 +266,15 @@ Return ONLY a JSON object with this exact format:
       (description.includes('autopay') && (description.includes('credit') || description.includes('card'))),
       (description.includes('auto pay') && (description.includes('credit') || description.includes('card'))),
 
+      // Payment confirmation patterns (usually on credit card statements)
+      (description.includes('autopay payment') && description.includes('thank you')),
+      (description.includes('mobile payment') && description.includes('thank you')),
+      (description.includes('online payment') && description.includes('thank you')),
+      (description.includes('web payment') && description.includes('thank you')),
+
+      // Generic payment + thank you patterns (common in credit card statements)
+      (description.includes('payment') && description.includes('thank you')),
+
       // General credit card payment indicators
       (description.includes('credit card pmt')),
       (description.includes('cc payment')),
@@ -462,10 +471,31 @@ Return ONLY a JSON object with this exact format:
 
   cleanDescription(description) {
     if (!description) return 'Unknown Transaction';
-    
+
     return description
+      // Remove payment method prefixes (most common patterns)
+      .replace(/^AplPay\s+/gi, '') // Apple Pay transactions
+      .replace(/^ApplePay\s+/gi, '') // Alternative Apple Pay format
+      .replace(/^Apple Pay\s+/gi, '') // Full Apple Pay format
+      .replace(/^GooglePay\s+/gi, '') // Google Pay transactions
+      .replace(/^Google Pay\s+/gi, '') // Full Google Pay format
+      .replace(/^SamsungPay\s+/gi, '') // Samsung Pay transactions
+      .replace(/^Samsung Pay\s+/gi, '') // Full Samsung Pay format
+      .replace(/^PayPal\s+/gi, '') // PayPal prefix
+      .replace(/^Venmo\s+/gi, '') // Venmo prefix
+      .replace(/^Zelle\s+/gi, '') // Zelle prefix
+      .replace(/^CashApp\s+/gi, '') // Cash App prefix
+      .replace(/^Cash App\s+/gi, '') // Cash App full format
+
+      // Remove transaction type indicators
+      .replace(/^POS\s+/gi, '') // Point of Sale
+      .replace(/^ACH\s+/gi, '') // ACH transfers
+      .replace(/^DEBIT\s+/gi, '') // Debit card transactions
+      .replace(/^CREDIT\s+/gi, '') // Credit transactions
+
+      // Existing cleaning rules
       .replace(/\s+ID:\s*\d+/gi, '') // Remove " ID: 123456"
-      .replace(/\s+PPD\s+ID:\s*\d+/gi, '') // Remove " PPD ID: 123456"  
+      .replace(/\s+PPD\s+ID:\s*\d+/gi, '') // Remove " PPD ID: 123456"
       .replace(/\*[A-Z0-9]+/g, '') // Remove "*M82XY4" type codes
       .replace(/\s+\d{5,}/g, '') // Remove long number sequences
       .replace(/\s{2,}/g, ' ') // Multiple spaces to single

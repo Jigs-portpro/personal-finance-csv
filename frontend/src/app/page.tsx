@@ -302,7 +302,7 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {financeCards.map((card, index) => (
           <Link key={card.title} href={card.link}>
-            <div className="finance-card group cursor-pointer relative overflow-hidden">
+            <div className="finance-card group cursor-pointer relative overflow-hidden h-full min-h-[200px] flex flex-col">
               {/* Card Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center space-x-3">
@@ -319,12 +319,12 @@ const Dashboard = () => {
               </div>
 
               {/* Card Description */}
-              <p className="text-gray-400 text-sm mb-6 leading-relaxed">
+              <p className="text-gray-400 text-sm mb-6 leading-relaxed flex-1">
                 {card.description}
               </p>
 
               {/* Card Footer */}
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between text-xs mt-auto">
                 <div className="flex items-center space-x-4">
                   <span className="text-gray-500">Updated: {card.updated}</span>
                 </div>
