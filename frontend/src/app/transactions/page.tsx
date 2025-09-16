@@ -623,9 +623,14 @@ export default function TransactionsPage() {
                           {transaction.cleaned_description}
                         </h3>
                       )}
-                      <p className="text-xs text-gray-400 mt-1">
-                        {format(new Date(transaction.date), "MMM dd, yyyy")}
-                      </p>
+                      <div className="text-xs text-gray-400 mt-1 space-y-1">
+                        <p>{format(new Date(transaction.date), "MMM dd, yyyy")}</p>
+                        {transaction.original_description && transaction.original_description !== transaction.cleaned_description && (
+                          <p className="text-xs text-gray-500 italic" title="Original bank description">
+                            {transaction.original_description}
+                          </p>
+                        )}
+                      </div>
                     </div>
                     <div className="text-right flex items-center space-x-2">
                       <span className={`text-lg font-semibold ${transaction.is_income ? 'text-emerald-400' : 'text-red-400'}`}>

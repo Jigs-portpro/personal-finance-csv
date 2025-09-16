@@ -1,10 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { 
-  Settings as SettingsIcon, 
-  Moon, 
-  Sun, 
+import {
+  Settings as SettingsIcon,
+  Moon,
+  Sun,
   Monitor,
   Palette,
   Eye,
@@ -14,9 +14,11 @@ import {
   Bell,
   Shield,
   User,
-  Smartphone
+  Smartphone,
+  Trash2
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { transactionsAPI, merchantsAPI } from '@/utils/api';
 
 type Theme = 'light' | 'dark' | 'system';
 
@@ -60,6 +62,32 @@ export default function SettingsPage() {
   const handleNotificationChange = (key: string, value: boolean) => {
     setNotifications(prev => ({ ...prev, [key]: value }));
     toast.success('Notification preferences updated');
+  };
+
+  const handleDeleteAllTransactions = async () => {
+    if (!window.confirm('Are you sure you want to delete ALL transactions? This action cannot be undone.')) {
+      return;
+    }
+
+    try {
+      const result = await transactionsAPI.deleteAllTransactions();
+      toast.success(result.message);
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to delete transactions');
+    }
+  };
+
+  const handleDeleteAllMerchants = async () => {
+    if (!window.confirm('Are you sure you want to delete ALL merchants? This will reset all transaction categories. This action cannot be undone.')) {
+      return;
+    }
+
+    try {
+      const result = await merchantsAPI.deleteAllMerchants();
+      toast.success(result.message);
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to delete merchants');
+    }
   };
 
   const themeOptions = [
@@ -182,6 +210,32 @@ export default function SettingsPage() {
               <div>
                 <div className="text-white font-medium">Import Data</div>
                 <div className="text-xs text-gray-400">Import financial data from other sources</div>
+              </div>
+            </div>
+          </button>
+
+          <button
+            onClick={handleDeleteAllTransactions}
+            className="p-4 rounded-lg border border-red-700 bg-red-900/30 hover:border-red-600 hover:bg-red-800/50 transition-all duration-200 text-left"
+          >
+            <div className="flex items-center space-x-3">
+              <Trash2 className="h-4 w-4 text-red-400" />
+              <div>
+                <div className="text-red-300 font-medium">Delete All Transactions</div>
+                <div className="text-xs text-red-400">Remove all transaction records</div>
+              </div>
+            </div>
+          </button>
+
+          <button
+            onClick={handleDeleteAllMerchants}
+            className="p-4 rounded-lg border border-red-700 bg-red-900/30 hover:border-red-600 hover:bg-red-800/50 transition-all duration-200 text-left"
+          >
+            <div className="flex items-center space-x-3">
+              <Trash2 className="h-4 w-4 text-red-400" />
+              <div>
+                <div className="text-red-300 font-medium">Delete All Merchants</div>
+                <div className="text-xs text-red-400">Remove all merchant records & reset categories</div>
               </div>
             </div>
           </button>

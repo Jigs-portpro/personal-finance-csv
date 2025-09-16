@@ -179,6 +179,11 @@ export const transactionsAPI = {
     return response.data;
   },
 
+  deleteAllTransactions: async () => {
+    const response = await api.delete('/api/transactions/all');
+    return response.data;
+  },
+
   getFilterOptions: async () => {
     const response = await api.get('/api/transactions/filters/options');
     return response.data;
@@ -247,6 +252,11 @@ export const merchantsAPI = {
   
   deleteMerchant: async (id: string) => {
     const response = await api.delete(`/api/merchants/${id}`);
+    return response.data;
+  },
+
+  deleteAllMerchants: async () => {
+    const response = await api.delete('/api/merchants/all');
     return response.data;
   },
 };

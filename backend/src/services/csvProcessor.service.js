@@ -247,6 +247,9 @@ class CSVProcessorService {
           amount: rawTransaction.amount,
           original_description: rawTransaction.original_description,
           cleaned_description: categorization.cleaned_description,
+          description: categorization.cleaned_description, // Use cleaned description as display description
+          confidence: categorization.confidence,
+          method: categorization.method,
           merchant_id: categorization.merchant_id,
           category: categorization.category,
           subcategory: categorization.subcategory,

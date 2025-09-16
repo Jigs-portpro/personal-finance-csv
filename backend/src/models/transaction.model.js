@@ -67,6 +67,23 @@ const transactionSchema = new mongoose.Schema({
     trim: true,
     index: true
   },
+  description: {
+    type: String,
+    trim: true,
+    index: true
+  },
+  confidence: {
+    type: Number,
+    min: 0,
+    max: 100,
+    index: true
+  },
+  method: {
+    type: String,
+    trim: true,
+    enum: ['existing_merchant', 'ai_categorization', 'pattern', 'fallback', 'government_pattern', 'account_aware', 'return_detection'],
+    index: true
+  },
   merchant_id: {
     type: String,
     index: true

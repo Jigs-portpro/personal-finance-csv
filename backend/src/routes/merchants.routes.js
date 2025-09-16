@@ -1,5 +1,6 @@
 import express from 'express';
 import Merchant from '../models/merchant.model.js';
+import Transaction from '../models/transaction.model.js';
 import categorizationService from '../services/improvedCategorization.service.js';
 import { validatePagination, validateMerchantUpdate } from '../utils/validators.js';
 
@@ -297,6 +298,37 @@ router.post('/merge', async (req, res) => {
     res.status(500).json({
       success: false,
       message: `Failed to merge merchants: ${error.message}`
+    });
+  }
+});
+
+// Delete all merchants
+router.delete('/all', async (req, res) => {
+  try {
+    const result = await Merchant.deleteMany({});
+
+    // Reset all transactions to remove merchant references
+    await Transaction.updateMany(
+      { merchant_id: { $exists: true } },
+      {
+        $unset: { merchant_id: "" },
+        category: 'Other',
+        subcategory: 'Miscellaneous'
+      }
+    );
+
+    res.json({
+      success: true,
+      message: `Successfully deleted ${result.deletedCount} merchants and reset associated transactions`,
+      data: {
+        deletedCount: result.deletedCount
+      }
+    });
+  } catch (error) {
+    console.error('Delete all merchants error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to delete merchants: ${error.message}`
     });
   }
 });

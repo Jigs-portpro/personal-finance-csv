@@ -455,6 +455,27 @@ router.get('/anomalies/all', async (req, res) => {
   }
 });
 
+// Delete all transactions
+router.delete('/all', async (req, res) => {
+  try {
+    const result = await Transaction.deleteMany({});
+
+    res.json({
+      success: true,
+      message: `Successfully deleted ${result.deletedCount} transactions`,
+      data: {
+        deletedCount: result.deletedCount
+      }
+    });
+  } catch (error) {
+    console.error('Delete all transactions error:', error);
+    res.status(500).json({
+      success: false,
+      message: `Failed to delete transactions: ${error.message}`
+    });
+  }
+});
+
 router.delete('/:id', async (req, res) => {
   try {
     const transaction = await Transaction.findOneAndDelete({
