@@ -72,7 +72,7 @@ export const uploadAPI = {
     if (accountId) {
       formData.append('accountId', accountId);
     }
-    
+
     const response = await api.post('/api/upload', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
@@ -80,14 +80,49 @@ export const uploadAPI = {
     });
     return response.data;
   },
-  
+
+  uploadCSVSync: async (file: File, bank: string, accountType: string, accountId?: string) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('bank', bank);
+    formData.append('accountType', accountType);
+    if (accountId) {
+      formData.append('accountId', accountId);
+    }
+
+    const response = await api.post('/api/upload/sync', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      timeout: 300000, // 5 minutes for sync uploads
+    });
+    return response.data;
+  },
+
   getSupportedFormats: async () => {
     const response = await api.get('/api/upload/formats');
     return response.data;
   },
-  
+
   getProcessingStats: async () => {
     const response = await api.get('/api/upload/stats');
+    return response.data;
+  },
+};
+
+export const jobsAPI = {
+  getJobStatus: async (jobId: string) => {
+    const response = await api.get(`/api/jobs/${jobId}`);
+    return response.data;
+  },
+
+  getAllJobs: async () => {
+    const response = await api.get('/api/jobs');
+    return response.data;
+  },
+
+  cancelJob: async (jobId: string) => {
+    const response = await api.delete(`/api/jobs/${jobId}`);
     return response.data;
   },
 };

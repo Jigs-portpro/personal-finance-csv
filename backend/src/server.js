@@ -23,6 +23,7 @@ import {
 import uploadRoutes from './routes/upload.routes.js';
 import transactionRoutes from './routes/transactions.routes.js';
 import merchantRoutes from './routes/merchants.routes.js';
+import jobRoutes from './routes/jobs.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
 import subscriptionRoutes from './routes/subscriptions.routes.js';
 import accountRoutes from './routes/account.routes.js';
@@ -99,6 +100,7 @@ app.use('/api/merchants', merchantRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/accounts', accountRoutes);
+app.use('/api/jobs', jobRoutes);
 
 app.use('*', (req, res) => {
   res.status(404).json({

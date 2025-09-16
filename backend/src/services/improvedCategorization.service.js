@@ -20,20 +20,20 @@ class ImprovedCategorizationService {
     try {
       const description = transactionData.description || transactionData.original_description;
       if (!description) {
-        return this.getFallbackCategorization('Unknown Transaction');
+        return await this.getFallbackCategorization('Unknown Transaction');
       }
       
       console.log(`🎯 Categorizing: "${description}" (Amount: ${transactionData.amount})`);
       
       // 1. First check government/benefits patterns (high confidence)
-      const govResult = this.checkGovernmentPatterns(description, transactionData);
+      const govResult = await this.checkGovernmentPatterns(description, transactionData);
       if (govResult) {
-        console.log(`🏛️ Government pattern match: ${govResult.cleanName}`);
+        console.log(`🏛️ Government pattern match: ${govResult.cleaned_description}`);
         return govResult;
       }
       
       // 2. Check for account-aware patterns (transfers, payments, etc.)
-      const accountResult = this.getAccountAwareCategorization(transactionData);
+      const accountResult = await this.getAccountAwareCategorization(transactionData);
       if (accountResult) {
         console.log(`🏦 Account-aware categorization: ${accountResult.category}`);
         return accountResult;
@@ -61,26 +61,26 @@ class ImprovedCategorizationService {
       }
 
       // 5. Fallback to pattern-based categorization
-      const patternResult = this.categorizeWithPatterns(description, transactionData);
+      const patternResult = await this.categorizeWithPatterns(description, transactionData);
       console.log(`📋 Pattern-based fallback: ${patternResult.category}`);
       return patternResult;
 
     } catch (error) {
       console.error('Categorization error:', error);
-      return this.getFallbackCategorization(description || 'Unknown Transaction');
+      return await this.getFallbackCategorization(description || 'Unknown Transaction');
     }
   }
 
-  checkGovernmentPatterns(description, transactionData) {
+  async checkGovernmentPatterns(description, transactionData) {
     const descLower = description.toLowerCase();
     
     for (const [key, pattern] of Object.entries(GOVERNMENT_PATTERNS)) {
       const found = pattern.keywords.some(keyword => descLower.includes(keyword));
       if (found) {
         return {
-          merchant_id: this.getOrCreateMerchantId(pattern.cleanName),
+          merchant_id: await this.getOrCreateMerchantId(pattern.cleanName, pattern.category, pattern.subcategory),
           category: pattern.category,
-          subcategory: pattern.subcategory, 
+          subcategory: pattern.subcategory,
           cleaned_description: pattern.cleanName,
           confidence: 95,
           method: 'government_pattern'
@@ -104,23 +104,39 @@ class ImprovedCategorizationService {
 
 Transaction: "${description}"
 Amount: $${Math.abs(transactionData.amount)}
+Account Type: ${transactionData.account_type || 'unknown'}
 Type: ${isIncome ? 'Income' : 'Expense'}
 
 AVAILABLE CATEGORIES: ${categoryList}
 
-RULES:
+CRITICAL TRANSFER DETECTION RULES (HIGHEST PRIORITY):
+1. P2P payments (Zelle, Venmo, PayPal, CashApp) → Category: "Transfers"
+2. Internal bank transfers (savings ↔ checking) → Category: "Transfers", Subcategory: "Internal Transfer"
+3. Credit card payments from bank accounts → Category: "Transfers", Subcategory: "Credit Card Payment"
+4. ATM/Cash withdrawals → Category: "Transfers", Subcategory: "ATM/Cash Withdrawal"
+5. Investment transfers (401k, IRA, brokerage) → Category: "Transfers", Subcategory: "Investment Transfer"
+6. Wire transfers, ACH → Category: "Transfers", Subcategory: "Other Transfer"
+
+MERCHANT IDENTIFICATION RULES:
+1. Remove transaction codes (*M82XY4, PPD ID: 123456, etc.)
+2. Keep core merchant name (Amazon, Shell, Starbucks)
+3. Add location context only if helpful (Shell Gas, not Shell Chicago IL)
+4. Use generic terms for unclear merchants (Gas Station, Grocery Store)
+
+CATEGORIZATION RULES:
 1. Choose EXACTLY one category from the list above
 2. Choose EXACTLY one subcategory from that category's options
-3. Create a clean, readable name (remove IDs, codes, extra text)
-4. If it's clearly income (salary, benefits, refunds), use Income category
-5. Government payments (IDES, IRS, SSA) are Income
-6. Internal transfers between accounts are Transfers
-7. Credit card payments from bank accounts are Transfers
+3. Government payments (IDES, IRS, SSA) are Income category
+4. Salary, wages, benefits are Income category
+5. If description contains transfer keywords, prioritize Transfers category
 
 EXAMPLES:
+"TRANSFER TO SAVINGS ACCOUNT" → Clean Name: "Internal Transfer", Category: "Transfers", Subcategory: "Internal Transfer"
+"ZELLE PAYMENT TO JOHN DOE" → Clean Name: "P2P Payment Sent", Category: "Transfers", Subcategory: "P2P Payment Sent"
 "IDES PAYMENTS PPD ID: 8965795623" → Clean Name: "Unemployment Benefits", Category: "Income", Subcategory: "Unemployment Benefits"
-"AMAZON.COM*M82XY4 SEATTLE WA" → Clean Name: "Amazon", Category: "Shopping", Subcategory: "Other Shopping"  
+"AMAZON.COM*M82XY4 SEATTLE WA" → Clean Name: "Amazon", Category: "Shopping", Subcategory: "Other Shopping"
 "SHELL OIL 12345 CHICAGO IL" → Clean Name: "Shell Gas", Category: "Transportation", Subcategory: "Gas/Fuel"
+"CREDIT CARD PAYMENT CHASE" → Clean Name: "Credit Card Payment", Category: "Transfers", Subcategory: "Credit Card Payment"
 
 Return ONLY a JSON object with this exact format:
 {
@@ -137,7 +153,7 @@ Return ONLY a JSON object with this exact format:
         // Validate AI response against our fixed categories
         if (isValidCategory(response.category) && isValidSubcategory(response.category, response.subcategory)) {
           return {
-            merchant_id: this.getOrCreateMerchantId(response.cleanName),
+            merchant_id: await this.getOrCreateMerchantId(response.cleanName, response.category, response.subcategory),
             category: response.category,
             subcategory: response.subcategory,
             cleaned_description: response.cleanName,
@@ -155,44 +171,47 @@ Return ONLY a JSON object with this exact format:
     return null;
   }
 
-  categorizeWithPatterns(description, transactionData) {
+  async categorizeWithPatterns(description, transactionData) {
     const descLower = description.toLowerCase();
     const amount = Math.abs(transactionData.amount);
     
     // Income patterns
     if (transactionData.is_income || amount > 1000) {
       if (descLower.includes('payroll') || descLower.includes('salary') || descLower.includes('wages')) {
-        return this.createCategorization('Salary/Wages', 'Income', 'Salary/Wages', 80, 'pattern');
+        return await this.createCategorization('Salary/Wages', 'Income', 'Salary/Wages', 80, 'pattern');
       }
       if (descLower.includes('refund') || descLower.includes('tax')) {
-        return this.createCategorization('Tax Refund', 'Income', 'Tax Refund', 75, 'pattern');
+        return await this.createCategorization('Tax Refund', 'Income', 'Tax Refund', 75, 'pattern');
       }
     }
 
-    // Expense patterns  
+    // Expense patterns
     if (descLower.includes('gas') || descLower.includes('shell') || descLower.includes('exxon')) {
-      return this.createCategorization('Gas Station', 'Transportation', 'Gas/Fuel', 85, 'pattern');
+      return await this.createCategorization('Gas Station', 'Transportation', 'Gas/Fuel', 85, 'pattern');
     }
-    
+
     if (descLower.includes('grocery') || descLower.includes('market') || descLower.includes('food')) {
-      return this.createCategorization('Groceries', 'Food & Dining', 'Groceries', 80, 'pattern');
+      return await this.createCategorization('Groceries', 'Food & Dining', 'Groceries', 80, 'pattern');
     }
-    
+
     if (descLower.includes('amazon') || descLower.includes('target') || descLower.includes('walmart')) {
-      return this.createCategorization('Retail Purchase', 'Shopping', 'Other Shopping', 75, 'pattern');
+      return await this.createCategorization('Retail Purchase', 'Shopping', 'Other Shopping', 75, 'pattern');
     }
 
     // Default fallback
-    return this.createCategorization(this.cleanDescription(description), 'Other', 'Miscellaneous', 50, 'fallback');
+    return await this.createCategorization(this.cleanDescription(description), 'Other', 'Miscellaneous', 50, 'fallback');
   }
 
-  getAccountAwareCategorization(transactionData) {
+  async getAccountAwareCategorization(transactionData) {
     const description = (transactionData.description || transactionData.original_description || '').toLowerCase();
-    
-    // P2P payments
-    if (description.includes('zelle') || description.includes('venmo') || description.includes('paypal')) {
-      const isIncome = transactionData.is_income || transactionData.amount > 0;
-      return this.createCategorization(
+    const accountType = transactionData.account_type;
+    const amount = transactionData.amount;
+    const isIncome = transactionData.is_income || amount > 0;
+
+    // 1. P2P payments (Zelle, Venmo, PayPal, CashApp)
+    if (description.includes('zelle') || description.includes('venmo') || description.includes('paypal') ||
+        description.includes('cashapp') || description.includes('apple pay') || description.includes('google pay')) {
+      return await this.createCategorization(
         isIncome ? 'P2P Payment Received' : 'P2P Payment Sent',
         'Transfers',
         isIncome ? 'P2P Payment Received' : 'P2P Payment Sent',
@@ -200,23 +219,135 @@ Return ONLY a JSON object with this exact format:
         'account_aware'
       );
     }
-    
-    // Credit card payments from bank accounts
-    if (transactionData.account_type === 'checking' && description.includes('payment')) {
-      return this.createCategorization('Credit Card Payment', 'Transfers', 'Credit Card Payment', 85, 'account_aware');
+
+    // 2. Internal bank transfers (checking ↔ savings)
+    if ((description.includes('transfer') && (description.includes('saving') || description.includes('checking'))) ||
+        (description.includes('internal transfer')) ||
+        (accountType === 'checking' && description.includes('to savings')) ||
+        (accountType === 'savings' && description.includes('from checking'))) {
+      return await this.createCategorization(
+        'Internal Transfer',
+        'Transfers',
+        'Internal Transfer',
+        95,
+        'account_aware'
+      );
     }
-    
-    // ATM withdrawals
-    if (description.includes('atm') || description.includes('cash withdrawal')) {
-      return this.createCategorization('ATM Withdrawal', 'Transfers', 'ATM/Cash Withdrawal', 90, 'account_aware');
+
+    // 3. Credit card payments - enhanced pattern matching
+    const creditCardPaymentPatterns = [
+      // Direct credit card payment patterns
+      (description.includes('payment') && (description.includes('credit') || description.includes('card'))),
+
+      // ACH payments to credit card companies
+      (description.includes('ach') && description.includes('pmt')),
+      (description.includes('ach') && description.includes('payment')),
+
+      // Specific credit card company patterns
+      (description.includes('american express') && (description.includes('pmt') || description.includes('payment'))),
+      (description.includes('amex') && (description.includes('pmt') || description.includes('payment'))),
+      (description.includes('chase') && (description.includes('pmt') || description.includes('payment'))),
+      (description.includes('citi') && (description.includes('pmt') || description.includes('payment'))),
+      (description.includes('capital one') && (description.includes('pmt') || description.includes('payment'))),
+      (description.includes('discover') && (description.includes('pmt') || description.includes('payment'))),
+      (description.includes('wells fargo') && (description.includes('pmt') || description.includes('payment'))),
+      (description.includes('bank of america') && (description.includes('pmt') || description.includes('payment'))),
+      (description.includes('usaa') && (description.includes('pmt') || description.includes('payment'))),
+
+      // Online payment patterns
+      (description.includes('online payment') && description.includes('credit')),
+      (description.includes('web payment') && description.includes('card')),
+
+      // Bill pay patterns to credit cards
+      (description.includes('bill pay') && (description.includes('credit') || description.includes('card'))),
+      (description.includes('billpay') && (description.includes('credit') || description.includes('card'))),
+
+      // Auto-pay patterns
+      (description.includes('autopay') && (description.includes('credit') || description.includes('card'))),
+      (description.includes('auto pay') && (description.includes('credit') || description.includes('card'))),
+
+      // General credit card payment indicators
+      (description.includes('credit card pmt')),
+      (description.includes('cc payment')),
+      (description.includes('ccpmt')),
+    ];
+
+    if (creditCardPaymentPatterns.some(pattern => pattern)) {
+      if (accountType === 'checking' || accountType === 'savings') {
+        // Payment FROM bank account TO credit card (this is a transfer, not expense)
+        return await this.createCategorization(
+          'Credit Card Payment',
+          'Transfers',
+          'Credit Card Payment',
+          90,
+          'account_aware'
+        );
+      } else if (accountType === 'credit_card' && isIncome) {
+        // Payment TO credit card (reduces balance - this is income for CC account)
+        return await this.createCategorization(
+          'Payment Received',
+          'Transfers',
+          'Credit Card Payment',
+          90,
+          'account_aware'
+        );
+      }
     }
-    
+
+    // 4. Investment transfers
+    if (description.includes('investment') || description.includes('401k') || description.includes('ira') ||
+        description.includes('brokerage') || description.includes('retirement')) {
+      return await this.createCategorization(
+        'Investment Transfer',
+        'Transfers',
+        'Investment Transfer',
+        85,
+        'account_aware'
+      );
+    }
+
+    // 5. ATM withdrawals and cash
+    if (description.includes('atm') || description.includes('cash withdrawal') ||
+        description.includes('cash advance') || description.includes('teller withdrawal')) {
+      return await this.createCategorization(
+        'ATM Withdrawal',
+        'Transfers',
+        'ATM/Cash Withdrawal',
+        90,
+        'account_aware'
+      );
+    }
+
+    // 6. Wire transfers
+    if (description.includes('wire') || description.includes('ach transfer') ||
+        description.includes('electronic transfer')) {
+      return await this.createCategorization(
+        'Wire Transfer',
+        'Transfers',
+        'Other Transfer',
+        85,
+        'account_aware'
+      );
+    }
+
+    // 7. Loan payments and overdraft
+    if (description.includes('loan payment') || description.includes('overdraft') ||
+        description.includes('line of credit')) {
+      return await this.createCategorization(
+        'Loan Payment',
+        'Transfers',
+        'Loan Payment',
+        85,
+        'account_aware'
+      );
+    }
+
     return null;
   }
 
-  createCategorization(cleanName, category, subcategory, confidence, method) {
+  async createCategorization(cleanName, category, subcategory, confidence, method) {
     return {
-      merchant_id: this.getOrCreateMerchantId(cleanName),
+      merchant_id: await this.getOrCreateMerchantId(cleanName, category, subcategory),
       category,
       subcategory,
       cleaned_description: cleanName,
@@ -276,9 +407,57 @@ Return ONLY a JSON object with this exact format:
     }
   }
 
-  getOrCreateMerchantId(cleanName) {
-    // Create a consistent merchant ID based on clean name
-    return uuidv4();
+  async getOrCreateMerchantId(cleanName, category = null, subcategory = null) {
+    try {
+      // First, try to find existing merchant by clean name
+      const existingMerchant = await Merchant.findOne({
+        clean_name: { $regex: new RegExp(`^${cleanName}$`, 'i') }
+      });
+
+      if (existingMerchant) {
+        console.log(`♻️ Reusing existing merchant: ${existingMerchant.clean_name} (${existingMerchant.merchant_id})`);
+        return existingMerchant.merchant_id;
+      }
+
+      // If no exact match, try fuzzy matching with existing merchants
+      await this.refreshMerchantCache();
+      for (const merchant of this.merchantCache.values()) {
+        const similarity = stringSimilarity.compareTwoStrings(
+          cleanName.toLowerCase(),
+          merchant.clean_name.toLowerCase()
+        );
+
+        if (similarity >= 0.85) { // High threshold for merchant reuse
+          console.log(`🔗 Fuzzy match found: ${merchant.clean_name} (${Math.round(similarity * 100)}% similarity)`);
+          return merchant.merchant_id;
+        }
+      }
+
+      // Create new merchant only if no good match found
+      const newMerchantId = uuidv4();
+      console.log(`✨ Creating new merchant: ${cleanName} (${newMerchantId})`);
+
+      // Save the new merchant if category/subcategory provided
+      if (category && subcategory) {
+        const newMerchant = new Merchant({
+          merchant_id: newMerchantId,
+          clean_name: cleanName,
+          original_names: [cleanName],
+          category,
+          subcategory,
+          confidence_score: 75,
+          classification_method: 'openai',
+          user_verified: false
+        });
+        await newMerchant.save();
+        this.merchantCache.set(newMerchantId, newMerchant.toObject());
+      }
+
+      return newMerchantId;
+    } catch (error) {
+      console.error('Error in getOrCreateMerchantId:', error);
+      return uuidv4(); // Fallback to new ID
+    }
   }
 
   cleanDescription(description) {
@@ -293,8 +472,8 @@ Return ONLY a JSON object with this exact format:
       .trim();
   }
 
-  getFallbackCategorization(description) {
-    return this.createCategorization(this.cleanDescription(description), 'Other', 'Miscellaneous', 25, 'fallback');
+  async getFallbackCategorization(description) {
+    return await this.createCategorization(this.cleanDescription(description), 'Other', 'Miscellaneous', 25, 'fallback');
   }
 
   // Anomaly detection methods (existing)

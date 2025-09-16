@@ -1,0 +1,8 @@
+Details,Posting Date,Description,Amount,Type,Balance,Check or Slip #
+DEBIT,07/30/2025,"Online Transfer to CHK ...3054 transaction#: 25658268457 07/30",-1000.00,ACCT_XFER,35255.83,,
+CREDIT,07/28/2025,"Online Transfer from CHK ...3054 transaction#: 25617721393",200.00,ACCT_XFER,36255.83,,
+CREDIT,07/28/2025,"Online Transfer from CHK ...3054 transaction#: 25619120215",15000.00,ACCT_XFER,36055.83,,
+DEBIT,07/25/2025,"Online Transfer to CHK ...3054 transaction#: 25604804792 07/25",-10000.00,ACCT_XFER,21055.83,,
+CREDIT,07/21/2025,"Online Transfer from CHK ...3054 transaction#: 25539967355",200.00,ACCT_XFER,31055.83,,
+CREDIT,07/18/2025,"INTEREST PAYMENT",0.25,MISC_CREDIT,30855.83,,
+CREDIT,07/07/2025,"Online Transfer from CHK ...3054 transaction#: 25368315646",200.00,ACCT_XFER,30855.58,,

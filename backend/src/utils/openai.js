@@ -343,6 +343,36 @@ Return JSON format:
 }`;
   }
 
+  async categorizeTransaction(prompt) {
+    try {
+      const response = await this.client.chat.completions.create({
+        model: 'gpt-3.5-turbo',
+        messages: [
+          {
+            role: 'system',
+            content: 'You are a financial transaction categorization expert. Return only valid JSON responses with accurate category and subcategory classifications.'
+          },
+          {
+            role: 'user',
+            content: prompt
+          }
+        ],
+        temperature: 0.1,
+        max_tokens: 300
+      });
+
+      const content = response.choices[0]?.message?.content;
+      if (!content) {
+        throw new Error('No response content from OpenAI');
+      }
+
+      return JSON.parse(content);
+    } catch (error) {
+      console.error('OpenAI transaction categorization error:', error);
+      throw new Error(`Failed to categorize transaction: ${error.message}`);
+    }
+  }
+
   async generateCompletion(prompt, options = {}) {
     try {
       const response = await this.client.chat.completions.create({

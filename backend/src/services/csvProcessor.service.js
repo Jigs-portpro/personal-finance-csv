@@ -19,22 +19,29 @@ class CSVProcessorService {
     this.batch_size = 250; // Larger batches for faster processing of big files
   }
 
-  async processCSVFile(filePath, bankType = 'auto', accountType = 'checking', accountId = null) {
+  async processCSVFile(filePath, bankType = 'auto', accountType = 'checking', accountId = null, progressCallback = null) {
     this.resetCounters();
     
     try {
       // Always use AI-powered format detection
       console.log('🤖 Using AI-powered CSV format detection...');
+      if (progressCallback) progressCallback(5);
+
       const detectedFormat = await csvAnalyzer.analyzeCSVStructure(filePath);
       const bankFormat = csvAnalyzer.createDynamicFormat(detectedFormat);
-      
+
       console.log(`🎯 AI detected format: ${bankFormat.bank} (confidence: ${bankFormat.confidence}%)`);
       console.log(`📋 Format details: ${bankFormat.reasoning}`);
+      if (progressCallback) progressCallback(10);
 
-      const rawTransactions = await this.parseCSVFile(filePath, bankFormat, accountType, accountId);
-      const processedTransactions = await this.processTransactionsBatch(rawTransactions, bankFormat);
-      
+      const rawTransactions = await this.parseCSVFile(filePath, bankFormat, accountType, accountId, progressCallback);
+      if (progressCallback) progressCallback(25);
+
+      const processedTransactions = await this.processTransactionsBatch(rawTransactions, bankFormat, progressCallback);
+      if (progressCallback) progressCallback(90);
+
       await this.detectRecurringPayments();
+      if (progressCallback) progressCallback(100);
       
       return {
         success: true,
@@ -69,7 +76,7 @@ class CSVProcessorService {
     }
   }
 
-  async parseCSVFile(filePath, bankFormat, accountType = 'checking', accountId = null) {
+  async parseCSVFile(filePath, bankFormat, accountType = 'checking', accountId = null, progressCallback = null) {
     return new Promise((resolve, reject) => {
       const transactions = [];
       
@@ -156,7 +163,7 @@ class CSVProcessorService {
     }
   }
 
-  async processTransactionsBatch(rawTransactions, bankFormat) {
+  async processTransactionsBatch(rawTransactions, bankFormat, progressCallback = null) {
     const processedTransactions = [];
     const totalBatches = Math.ceil(rawTransactions.length / this.batch_size);
     
@@ -165,18 +172,24 @@ class CSVProcessorService {
     for (let i = 0; i < rawTransactions.length; i += this.batch_size) {
       const currentBatch = Math.ceil((i + 1) / this.batch_size);
       const batch = rawTransactions.slice(i, i + this.batch_size);
-      
+
       console.log(`⚡ Processing batch ${currentBatch}/${totalBatches} (${batch.length} transactions)...`);
       const startTime = Date.now();
-      
+
       const batchResults = await this.processBatch(batch);
       processedTransactions.push(...batchResults);
-      
+
+      // Update progress during batch processing (25% to 90% range)
+      if (progressCallback) {
+        const batchProgress = 25 + Math.round((currentBatch / totalBatches) * 65);
+        progressCallback(batchProgress);
+      }
+
       const batchTime = Date.now() - startTime;
       const avgTimePerTransaction = batchTime / batch.length;
       const remainingTransactions = rawTransactions.length - (i + batch.length);
       const estimatedTimeRemaining = Math.round((remainingTransactions * avgTimePerTransaction) / 1000);
-      
+
       console.log(`✅ Batch ${currentBatch}/${totalBatches} complete (${batchTime}ms) - ETA: ${estimatedTimeRemaining}s remaining`);
     }
     

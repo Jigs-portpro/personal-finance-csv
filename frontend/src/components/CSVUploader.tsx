@@ -3,7 +3,7 @@
 import React, { useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Upload, FileText, AlertCircle, CheckCircle, Loader2, CreditCard, Wallet, PiggyBank, TrendingUp, Plus } from 'lucide-react';
-import { uploadAPI, accountsAPI } from '../utils/api';
+import { uploadAPI, accountsAPI, jobsAPI } from '../utils/api';
 import { formatFileSize } from '../utils/formatters';
 import toast from 'react-hot-toast';
 
@@ -58,6 +58,12 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
   const [uploadResult, setUploadResult] = useState<any>(null);
   const [supportedFormats, setSupportedFormats] = useState<BankFormat[]>([]);
 
+  // Job tracking state
+  const [currentJobId, setCurrentJobId] = useState<string | null>(null);
+  const [jobStatus, setJobStatus] = useState<string>('');
+  const [progress, setProgress] = useState<number>(0);
+  const [useAsyncUpload, setUseAsyncUpload] = useState(true);
+
   React.useEffect(() => {
     const fetchFormats = async () => {
       try {
@@ -81,6 +87,52 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
     };
     fetchAccounts();
   }, [selectedAccountType]);
+
+  // Poll job status when we have an active job
+  React.useEffect(() => {
+    if (!currentJobId) return;
+
+    const pollJobStatus = async () => {
+      try {
+        const response = await jobsAPI.getJobStatus(currentJobId);
+        const job = response.data;
+
+        setJobStatus(job.status);
+        setProgress(job.progress || 0);
+
+        if (job.status === 'completed') {
+          setIsUploading(false);
+          setCurrentJobId(null);
+          setUploadResult(job.result);
+
+          if (job.result?.success) {
+            toast.success(job.result.message || 'Upload completed successfully');
+            onUploadComplete?.(job.result);
+          } else {
+            toast.error(job.result?.message || 'Upload failed');
+          }
+        } else if (job.status === 'failed') {
+          setIsUploading(false);
+          setCurrentJobId(null);
+          const error = job.error || 'Upload failed';
+          toast.error(error);
+          setUploadResult({
+            success: false,
+            message: error,
+            errors: [error]
+          });
+        }
+      } catch (error) {
+        console.error('Failed to poll job status:', error);
+      }
+    };
+
+    // Poll immediately, then every 2 seconds
+    pollJobStatus();
+    const interval = setInterval(pollJobStatus, 2000);
+
+    return () => clearInterval(interval);
+  }, [currentJobId, onUploadComplete]);
 
   const handleCreateAccount = async () => {
     try {
@@ -121,35 +173,56 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
       return;
     }
 
-    if (file.size > 10 * 1024 * 1024) { // 10MB limit
-      toast.error('File size must be less than 10MB');
+    if (file.size > 50 * 1024 * 1024) { // 50MB limit
+      toast.error('File size must be less than 50MB');
       return;
     }
 
     setIsUploading(true);
     setUploadResult(null);
+    setProgress(0);
+    setJobStatus('');
 
     try {
-      const result = await uploadAPI.uploadCSV(file, selectedBank, selectedAccountType, selectedAccount);
-      setUploadResult(result);
-      
-      if (result.success) {
-        toast.success(result.message);
-        onUploadComplete?.(result);
+      // Use async upload for files larger than 1MB or if explicitly selected
+      const shouldUseAsync = useAsyncUpload || file.size > 1024 * 1024;
+
+      if (shouldUseAsync) {
+        // Start background job
+        const result = await uploadAPI.uploadCSV(file, selectedBank, selectedAccountType, selectedAccount);
+
+        if (result.success && result.jobId) {
+          setCurrentJobId(result.jobId);
+          setJobStatus('pending');
+          toast.success('Upload started! Processing in background...');
+          // Job polling will take over from here
+        } else {
+          throw new Error(result.message || 'Failed to start upload job');
+        }
       } else {
-        toast.error(result.message);
+        // Use synchronous upload for small files
+        const result = await uploadAPI.uploadCSVSync(file, selectedBank, selectedAccountType, selectedAccount);
+        setUploadResult(result);
+        setIsUploading(false);
+
+        if (result.success) {
+          toast.success(result.message);
+          onUploadComplete?.(result);
+        } else {
+          toast.error(result.message);
+        }
       }
     } catch (error: any) {
+      setIsUploading(false);
+      setCurrentJobId(null);
       toast.error(error.message || 'Upload failed');
       setUploadResult({
         success: false,
         message: error.message || 'Upload failed',
         errors: [error.message]
       });
-    } finally {
-      setIsUploading(false);
     }
-  }, [selectedBank, selectedAccountType, selectedAccount, onUploadComplete]);
+  }, [selectedBank, selectedAccountType, selectedAccount, onUploadComplete, useAsyncUpload]);
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
@@ -166,6 +239,22 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
     setSelectedBank('');
     setSelectedAccount('');
     setSelectedAccountType('checking');
+    setCurrentJobId(null);
+    setJobStatus('');
+    setProgress(0);
+    setIsUploading(false);
+  };
+
+  const cancelUpload = async () => {
+    if (currentJobId) {
+      try {
+        await jobsAPI.cancelJob(currentJobId);
+        toast.success('Upload cancelled');
+      } catch (error) {
+        console.error('Failed to cancel job:', error);
+      }
+    }
+    resetUpload();
   };
 
   const getAccountIcon = (type: string) => {
@@ -231,6 +320,39 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
               </button>
             );
           })}
+        </div>
+      </div>
+
+      {/* Upload Mode Selection */}
+      <div>
+        <label className="label mb-3">
+          Upload Mode
+        </label>
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={() => setUseAsyncUpload(true)}
+            className={`p-3 border rounded-lg text-left transition-colors ${
+              useAsyncUpload
+                ? 'border-primary-500 bg-primary-50 text-primary-700'
+                : 'border-gray-200 hover:border-gray-300 bg-white'
+            }`}
+          >
+            <div className="font-medium text-sm">Background Processing</div>
+            <div className="text-xs text-gray-600 mt-1">Recommended for large files (>1MB)</div>
+          </button>
+          <button
+            type="button"
+            onClick={() => setUseAsyncUpload(false)}
+            className={`p-3 border rounded-lg text-left transition-colors ${
+              !useAsyncUpload
+                ? 'border-primary-500 bg-primary-50 text-primary-700'
+                : 'border-gray-200 hover:border-gray-300 bg-white'
+            }`}
+          >
+            <div className="font-medium text-sm">Instant Processing</div>
+            <div className="text-xs text-gray-600 mt-1">For small files only</div>
+          </button>
         </div>
       </div>
 
@@ -332,7 +454,36 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
           
           <div>
             {isUploading ? (
-              <p className="text-lg font-medium text-gray-900">Processing CSV file...</p>
+              <div className="space-y-3">
+                <p className="text-lg font-medium text-gray-900">
+                  {currentJobId ? 'Processing in background...' : 'Processing CSV file...'}
+                </p>
+                {currentJobId && (
+                  <div className="space-y-2">
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div
+                        className="bg-primary-600 h-2 rounded-full transition-all duration-300"
+                        style={{ width: `${progress}%` }}
+                      ></div>
+                    </div>
+                    <div className="flex justify-between text-sm text-gray-600">
+                      <span>
+                        {jobStatus === 'pending' && 'Queued for processing...'}
+                        {jobStatus === 'processing' && `Processing... ${progress}%`}
+                        {jobStatus === 'completed' && 'Completed!'}
+                        {jobStatus === 'failed' && 'Failed'}
+                      </span>
+                      <span>{progress}%</span>
+                    </div>
+                    <button
+                      onClick={cancelUpload}
+                      className="text-sm text-red-600 hover:text-red-700 underline"
+                    >
+                      Cancel Upload
+                    </button>
+                  </div>
+                )}
+              </div>
             ) : !selectedBank ? (
               <p className="text-lg font-medium text-gray-500">Select a bank format first</p>
             ) : !selectedAccount ? (
@@ -345,7 +496,10 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
                   Drop your CSV file here, or click to select
                 </p>
                 <p className="text-sm text-gray-600 mt-1">
-                  Supports {selectedBank.toUpperCase()} format • Max 10MB
+                  Supports {selectedBank.toUpperCase()} format • Max 50MB
+                </p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {useAsyncUpload ? 'Will process in background' : 'Will process immediately'}
                 </p>
               </>
             )}
