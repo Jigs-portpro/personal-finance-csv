@@ -132,19 +132,20 @@ export default function UploadPage() {
   };
 
   return (
-    <div className="p-6 max-w-4xl mx-auto space-y-6">
-      <div className="bg-white rounded-lg shadow-sm p-6">
+    <div className="min-h-screen bg-black neon-grid p-6">
+      <div className="max-w-4xl mx-auto">
+        <div className="finance-card">
         <div className="text-center mb-8">
-          <Upload className="mx-auto h-12 w-12 text-blue-600" />
-          <h1 className="text-3xl font-bold text-gray-900 mt-4">Upload CSV File</h1>
-          <p className="text-gray-600 mt-2">
+          <Upload className="mx-auto h-12 w-12 text-cyan-400" />
+          <h1 className="text-3xl font-bold text-white mt-4">Upload CSV File</h1>
+          <p className="text-gray-300 mt-2">
             Upload your bank or credit card transaction CSV file to automatically categorize and analyze your spending.
           </p>
         </div>
 
         {/* Account Type Selection */}
         <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-700 mb-3">
+          <label className="block text-sm font-medium text-gray-200 mb-3">
             Select Account Type
           </label>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -156,8 +157,8 @@ export default function UploadPage() {
                   onClick={() => setAccountType(option.value)}
                   className={`p-3 rounded-lg border-2 text-left transition-colors ${
                     accountType === option.value
-                      ? 'border-blue-500 bg-blue-50 text-blue-700'
-                      : 'border-gray-200 hover:border-gray-300 text-gray-700'
+                      ? 'border-cyan-500 bg-cyan-900/30 text-cyan-300'
+                      : 'border-gray-600 hover:border-gray-500 text-gray-300'
                   }`}
                 >
                   <IconComponent className="w-5 h-5 mb-1" />
@@ -170,14 +171,14 @@ export default function UploadPage() {
 
         {/* Account Selection */}
         <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-700 mb-3">
+          <label className="block text-sm font-medium text-gray-200 mb-3">
             Select Account
           </label>
           {accounts.length > 0 ? (
             <select
               value={selectedAccount}
               onChange={(e) => setSelectedAccount(e.target.value)}
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full p-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 bg-gray-800/50 text-white"
             >
               <option value="">Choose an account...</option>
               {accounts.map((account) => (
@@ -188,13 +189,13 @@ export default function UploadPage() {
               ))}
             </select>
           ) : (
-            <div className="text-center p-4 border-2 border-dashed border-gray-300 rounded-lg">
-              <p className="text-gray-600 mb-3">
+            <div className="text-center p-4 border-2 border-dashed border-gray-600 rounded-lg">
+              <p className="text-gray-300 mb-3">
                 No {ACCOUNT_TYPE_OPTIONS.find(opt => opt.value === accountType)?.label.toLowerCase()} accounts found.
               </p>
               <button
                 onClick={() => router.push('/accounts')}
-                className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700"
+                className="inline-flex items-center px-4 py-2 bg-cyan-600 text-white text-sm font-medium rounded-lg hover:bg-cyan-700"
               >
                 Create Account First
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -207,8 +208,8 @@ export default function UploadPage() {
         <div
           className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
             isDragging
-              ? 'border-blue-400 bg-blue-50'
-              : 'border-gray-300 hover:border-gray-400'
+              ? 'border-cyan-400 bg-cyan-900/20'
+              : 'border-gray-600 hover:border-gray-500'
           }`}
           onDrop={handleDrop}
           onDragOver={handleDragOver}
@@ -218,8 +219,8 @@ export default function UploadPage() {
             <div className="space-y-4">
               <FileText className="mx-auto h-16 w-16 text-green-600" />
               <div>
-                <p className="text-lg font-medium text-gray-900">{file.name}</p>
-                <p className="text-gray-500">
+                <p className="text-lg font-medium text-white">{file.name}</p>
+                <p className="text-gray-400">
                   {(file.size / 1024).toFixed(1)} KB • CSV File
                 </p>
               </div>
@@ -227,7 +228,7 @@ export default function UploadPage() {
                 <button
                   onClick={handleUpload}
                   disabled={isUploading || !selectedAccount}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-cyan-600 hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isUploading ? (
                     <>
@@ -243,7 +244,7 @@ export default function UploadPage() {
                     setFile(null);
                     setResult(null);
                   }}
-                  className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                  className="inline-flex items-center px-4 py-2 border border-gray-600 text-sm font-medium rounded-md text-gray-300 bg-gray-800/50 hover:bg-gray-700/50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
                 >
                   Clear
                 </button>
@@ -251,11 +252,11 @@ export default function UploadPage() {
             </div>
           ) : (
             <div className="space-y-4">
-              <Upload className="mx-auto h-16 w-16 text-gray-400" />
+              <Upload className="mx-auto h-16 w-16 text-gray-500" />
               <div>
-                <p className="text-xl font-medium text-gray-900">
+                <p className="text-xl font-medium text-white">
                   Drop your CSV file here, or{' '}
-                  <label className="text-blue-600 hover:text-blue-500 cursor-pointer">
+                  <label className="text-cyan-400 hover:text-cyan-300 cursor-pointer">
                     browse
                     <input
                       type="file"
@@ -265,7 +266,7 @@ export default function UploadPage() {
                     />
                   </label>
                 </p>
-                <p className="text-gray-500 mt-2">
+                <p className="text-gray-400 mt-2">
                   🤖 AI automatically detects any bank CSV format - no configuration needed!
                 </p>
               </div>
@@ -279,8 +280,8 @@ export default function UploadPage() {
             <div
               className={`rounded-lg p-6 ${
                 result.success
-                  ? 'bg-green-50 border border-green-200'
-                  : 'bg-red-50 border border-red-200'
+                  ? 'bg-green-900/20 border border-green-500/30'
+                  : 'bg-red-900/20 border border-red-500/30'
               }`}
             >
               <div className="flex items-start">
@@ -292,14 +293,14 @@ export default function UploadPage() {
                 <div className="flex-1">
                   <h3
                     className={`text-lg font-medium ${
-                      result.success ? 'text-green-800' : 'text-red-800'
+                      result.success ? 'text-green-300' : 'text-red-300'
                     }`}
                   >
                     {result.success ? 'Upload Successful!' : 'Upload Failed'}
                   </h3>
                   <p
                     className={`mt-1 ${
-                      result.success ? 'text-green-700' : 'text-red-700'
+                      result.success ? 'text-green-400' : 'text-red-400'
                     }`}
                   >
                     {result.message}
@@ -307,36 +308,36 @@ export default function UploadPage() {
                   
                   {result.success && (
                     <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      <div className="bg-white rounded-lg p-4 border border-green-200">
+                      <div className="bg-gray-800/60 rounded-lg p-4 border border-green-500/30">
                         <div className="text-2xl font-bold text-green-600">
                           {result.processed_count || 0}
                         </div>
-                        <div className="text-sm text-gray-600">Transactions Processed</div>
+                        <div className="text-sm text-gray-300">Transactions Processed</div>
                       </div>
-                      <div className="bg-white rounded-lg p-4 border border-green-200">
+                      <div className="bg-gray-800/60 rounded-lg p-4 border border-green-500/30">
                         <div className="text-2xl font-bold text-green-600">
                           {result.duplicate_count || 0}
                         </div>
-                        <div className="text-sm text-gray-600">Duplicates Skipped</div>
+                        <div className="text-sm text-gray-300">Duplicates Skipped</div>
                       </div>
-                      <div className="bg-white rounded-lg p-4 border border-green-200">
+                      <div className="bg-gray-800/60 rounded-lg p-4 border border-green-500/30">
                         <div className="text-2xl font-bold text-green-600">
                           {result.error_count || 0}
                         </div>
-                        <div className="text-sm text-gray-600">Errors</div>
+                        <div className="text-sm text-gray-300">Errors</div>
                       </div>
                     </div>
                   )}
 
                   {result.success && result.processed_count && result.processed_count > 0 && (
-                    <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-                      <h4 className="text-sm font-medium text-blue-800 mb-3">
+                    <div className="mt-6 bg-cyan-900/20 border border-cyan-500/30 rounded-lg p-4">
+                      <h4 className="text-sm font-medium text-cyan-300 mb-3">
                         🎉 Your transactions have been processed! What would you like to do next?
                       </h4>
                       <div className="flex flex-wrap gap-3">
                         <button
                           onClick={() => router.push('/transactions')}
-                          className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                          className="inline-flex items-center px-4 py-2 bg-cyan-600 text-white text-sm font-medium rounded-lg hover:bg-cyan-700 transition-colors"
                         >
                           <Eye className="w-4 h-4 mr-2" />
                           View Transactions
@@ -366,10 +367,10 @@ export default function UploadPage() {
 
                   {result.errors && result.errors.length > 0 && (
                     <div className="mt-4">
-                      <h4 className="text-sm font-medium text-red-800 mb-2">
+                      <h4 className="text-sm font-medium text-red-300 mb-2">
                         Errors encountered:
                       </h4>
-                      <ul className="text-sm text-red-700 space-y-1">
+                      <ul className="text-sm text-red-400 space-y-1">
                         {result.errors.slice(0, 5).map((error, index) => (
                           <li key={index} className="flex items-start">
                             <span className="mr-2">•</span>
@@ -377,7 +378,7 @@ export default function UploadPage() {
                           </li>
                         ))}
                         {result.errors.length > 5 && (
-                          <li className="text-red-600 font-medium">
+                          <li className="text-red-300 font-medium">
                             ... and {result.errors.length - 5} more errors
                           </li>
                         )}
@@ -389,6 +390,7 @@ export default function UploadPage() {
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

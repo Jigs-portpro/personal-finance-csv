@@ -133,18 +133,19 @@
     background-color: hsl(var(--blue-accent) / 0.60);
   }
 
-  /* Finance-specific glassmorphism cards - Enhanced Archon style with lamp-like glow */
+  /* Finance-specific glassmorphism cards - Matching the Knowledge Base design */
   .finance-card {
-    @apply backdrop-blur-md bg-gradient-to-b from-white/80 to-white/60 dark:from-white/10 dark:to-black/30;
-    @apply border border-gray-200/80 dark:border-zinc-700/60;
+    @apply bg-gray-900/50 backdrop-blur-sm;
+    @apply border border-cyan-500/30;
     @apply rounded-xl p-6;
     @apply transition-all duration-300;
     position: relative;
-    box-shadow: 
-      0 1px 3px 0 rgba(0, 0, 0, 0.1),
-      0 1px 2px 0 rgba(0, 0, 0, 0.06),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
-      0 0 0 1px rgba(168, 85, 247, 0.1);
+    background: rgba(17, 24, 39, 0.6);
+    border: 1px solid rgba(34, 197, 199, 0.3);
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   }
 
   .finance-card::before {
@@ -180,26 +181,15 @@
   }
 
   .finance-card:hover {
-    @apply border-purple-400/60 dark:border-purple-400/40;
+    border: 1px solid rgba(34, 197, 199, 0.6);
     transform: translateY(-2px);
-    box-shadow: 
-      0 4px 25px -5px rgba(168, 85, 247, 0.25),
-      0 10px 30px -5px rgba(59, 130, 246, 0.15),
-      0 20px 40px -10px rgba(168, 85, 247, 0.1),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
-      0 0 0 1px rgba(168, 85, 247, 0.3);
+    box-shadow:
+      0 8px 10px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05),
+      0 0 20px -5px rgba(34, 197, 199, 0.2),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 
-  .dark .finance-card:hover {
-    box-shadow: 
-      0 4px 25px -5px rgba(168, 85, 247, 0.4),
-      0 10px 30px -5px rgba(59, 130, 246, 0.3),
-      0 20px 40px -10px rgba(168, 85, 247, 0.2),
-      0 30px 60px -15px rgba(0, 0, 0, 0.8),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
-      0 0 0 1px rgba(168, 85, 247, 0.4),
-      0 0 30px -5px rgba(168, 85, 247, 0.3);
-  }
 
   /* Transaction card specific styling with enhanced borders and lamp-like glow */
   .transaction-card {

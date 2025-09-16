@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import { Toaster } from 'react-hot-toast'
 import { FloatingNavigation } from '@/components/ui/floating-navigation'
+import '@/utils/errorSuppression'
 
 const inter = Inter({ subsets: ['latin'] })
 

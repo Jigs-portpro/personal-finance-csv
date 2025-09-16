@@ -275,10 +275,10 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
               key={format.bank}
               type="button"
               onClick={() => setSelectedBank(format.bank)}
-              className={`p-4 border rounded-lg text-left transition-colors ${
+              className={`p-4 border rounded-lg text-left transition-all duration-300 ${
                 selectedBank === format.bank
-                  ? 'border-primary-500 bg-primary-50 text-primary-700'
-                  : 'border-gray-200 hover:border-gray-300 bg-white'
+                  ? 'border-primary bg-primary/10 text-primary ring-2 ring-primary/20 shadow-md'
+                  : 'finance-card hover:border-primary/30'
               }`}
             >
               <div className="font-medium">{format.name}</div>
@@ -307,10 +307,10 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
                   setSelectedAccountType(option.value);
                   setSelectedAccount('');
                 }}
-                className={`p-3 border rounded-lg text-left transition-colors ${
+                className={`p-3 border rounded-lg text-left transition-all duration-300 ${
                   selectedAccountType === option.value
-                    ? 'border-primary-500 bg-primary-50 text-primary-700'
-                    : 'border-gray-200 hover:border-gray-300 bg-white'
+                    ? 'border-purple-400 bg-purple-50 dark:bg-purple-900/20 text-purple-900 dark:text-purple-100 shadow-md shadow-purple-200/50 dark:shadow-purple-900/30'
+                    : 'finance-card hover:border-purple-200 dark:hover:border-purple-800'
                 }`}
               >
                 <div className="flex items-center space-x-2">
@@ -332,10 +332,10 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
           <button
             type="button"
             onClick={() => setUseAsyncUpload(true)}
-            className={`p-3 border rounded-lg text-left transition-colors ${
+            className={`p-3 border rounded-lg text-left transition-all duration-300 ${
               useAsyncUpload
-                ? 'border-primary-500 bg-primary-50 text-primary-700'
-                : 'border-gray-200 hover:border-gray-300 bg-white'
+                ? 'border-purple-400 bg-purple-50 dark:bg-purple-900/20 text-purple-900 dark:text-purple-100 shadow-md shadow-purple-200/50 dark:shadow-purple-900/30'
+                : 'finance-card hover:border-purple-200 dark:hover:border-purple-800'
             }`}
           >
             <div className="font-medium text-sm">Background Processing</div>
@@ -344,10 +344,10 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
           <button
             type="button"
             onClick={() => setUseAsyncUpload(false)}
-            className={`p-3 border rounded-lg text-left transition-colors ${
+            className={`p-3 border rounded-lg text-left transition-all duration-300 ${
               !useAsyncUpload
-                ? 'border-primary-500 bg-primary-50 text-primary-700'
-                : 'border-gray-200 hover:border-gray-300 bg-white'
+                ? 'border-purple-400 bg-purple-50 dark:bg-purple-900/20 text-purple-900 dark:text-purple-100 shadow-md shadow-purple-200/50 dark:shadow-purple-900/30'
+                : 'finance-card hover:border-purple-200 dark:hover:border-purple-800'
             }`}
           >
             <div className="font-medium text-sm">Instant Processing</div>
@@ -390,10 +390,10 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
                     key={account.account_id}
                     type="button"
                     onClick={() => setSelectedAccount(account.account_id)}
-                    className={`p-3 border rounded-lg text-left transition-colors ${
+                    className={`p-3 border rounded-lg text-left transition-all duration-300 ${
                       selectedAccount === account.account_id
-                        ? 'border-primary-500 bg-primary-50 text-primary-700'
-                        : 'border-gray-200 hover:border-gray-300 bg-white'
+                        ? 'border-primary bg-primary/10 text-primary ring-2 ring-primary/20 shadow-lg'
+                        : 'finance-card hover:border-primary/30'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -435,19 +435,19 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
       {/* Upload Area */}
       <div
         {...getRootProps()}
-        className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+        className={`border-2 border-dashed rounded-lg p-8 text-center transition-all duration-300 ${
           isDragActive
-            ? 'border-primary-500 bg-primary-50'
-            : selectedBank
-            ? 'border-gray-300 hover:border-gray-400'
-            : 'border-gray-200 bg-gray-50'
-        } ${!selectedBank || !selectedAccount || isUploading ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+            ? 'border-primary bg-primary/10 shadow-lg ring-2 ring-primary/20'
+            : selectedBank && selectedAccount
+            ? 'finance-card border-dashed hover:border-primary/40'
+            : 'border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800/50'
+        } ${!selectedBank || !selectedAccount || isUploading ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
       >
         <input {...getInputProps()} />
         
         <div className="flex flex-col items-center space-y-4">
           {isUploading ? (
-            <Loader2 className="w-12 h-12 text-primary-600 animate-spin" />
+            <Loader2 className="w-12 h-12 text-primary animate-spin" />
           ) : (
             <Upload className={`w-12 h-12 ${selectedBank ? 'text-gray-400' : 'text-gray-300'}`} />
           )}
@@ -462,7 +462,7 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
                   <div className="space-y-2">
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div
-                        className="bg-primary-600 h-2 rounded-full transition-all duration-300"
+                        className="bg-primary h-2 rounded-full transition-all duration-300"
                         style={{ width: `${progress}%` }}
                       ></div>
                     </div>
@@ -489,7 +489,7 @@ const CSVUploader: React.FC<CSVUploaderProps> = ({ onUploadComplete, className =
             ) : !selectedAccount ? (
               <p className="text-lg font-medium text-gray-500">Select an account</p>
             ) : isDragActive ? (
-              <p className="text-lg font-medium text-primary-600">Drop the CSV file here...</p>
+              <p className="text-lg font-medium text-primary">Drop the CSV file here...</p>
             ) : (
               <>
                 <p className="text-lg font-medium text-gray-900">
