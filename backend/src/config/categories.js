@@ -70,6 +70,7 @@ export const CATEGORIES = {
       'Auto Insurance Payment',
       'Credit Card Payment',
       'Loan Payment',
+      'Subscriptions',
       'Other Utilities'
     ],
     is_income: false

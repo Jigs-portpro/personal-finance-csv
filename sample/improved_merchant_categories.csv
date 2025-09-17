@@ -70,7 +70,7 @@ Taqueria Los Comales,Food & Dining,Restaurants,95,LOS 3072 CHICAGO PREAURORA    
 Columbia Brands,Shopping,Clothing,95,"COLUMBIA BRANDS USA",columbia
 Popeyes,Food & Dining,Fast Food,95,AplPay POPEYES 13034GLENDALE HEIG       IL|POPEYES 13034 0000  GLENDALE HEIG       IL,popeyes13034glendale|popeyes|13034glendale|heig
 AMC Theatres,Entertainment,Movies/Theater,95,AMC 0474 OAKBROOK CEOAKBROOK            IL,amc
-Apple Store,Technology,Electronics,95,APPLE ONLINE STORE  CUPERTINO           CA,appleonlinestorecupe|apple|online|store|cupertino|appleonline
+Apple Store,Shopping,Electronics,95,APPLE ONLINE STORE  CUPERTINO           CA,appleonlinestorecupe|apple|online|store|cupertino|appleonline
 Patreon,Bills & Utilities,Subscriptions,95,PATREON* MEMBERSHIP SAN FRANCISCO       CA,patreonmembershipsan|patreon|membership|san|francisco|patreonmembership
 G B Athletic Booster,Education,Other Education,95,AplPay G B ATHLETIC Carol Stream        IL|G B ATHLETIC BOOSTERCarol Stream        IL,gbathleticboostercar|athletic|boostercarol|athleticboostercarol
 Walmart Plus,Bills & Utilities,Subscriptions,95,WMT PLUS Sep 2025 028009666546          AR|WMT PLUS Aug 2025 028009666546          AR,wmtplussep|wmt|plus|sep|wmtplus
@@ -184,7 +184,7 @@ Primark,Shopping,Clothing,99,PRIMARK WOODFIELD MASCHAUMBURG          IL,primarkw
 Victoria's Secret Savannah,Shopping,Clothing,99,AplPay VICTORIA'S SESAVANNAH            GA,victoriassesavannah|victoria's|sesavannah|victoria'ssesavannah
 Rich Paan House,Food & Dining,Restaurants,99,RICH PAAN HOUSE 0000HANOVER PARK        IL,richpaanhouse|rich|paan|house|richpaan
 H&M Savannah,Shopping,Clothing,99,AplPay H&M  0424SAVASAVANNAH            GA,hm0424savasavannah|h&m|0424savasavannah|h&m0424savasavannah
-Google Store,Technology,Electronics,99,GglPay STORE        CAROL STREAM        IL,gglpaystorecarolstre|gglpay|store|carol|stream|gglpaystore
+Google Store,Shopping,Electronics,99,GglPay STORE        CAROL STREAM        IL,gglpaystorecarolstre|gglpay|store|carol|stream|gglpaystore
 McDonald's Chicago,Food & Dining,Fast Food,95,MCDONALD'S F17274 00CHICAGO             IL,mcdonaldsf17274|mcdonald's|f17274|mcdonald'sf17274
 The Table at Croke,Food & Dining,Restaurants,99,TST* THE TABLE AT CROAK BROOK           IL,tablecroak|the|table|croak|thetable
 BP Gas Station,Transportation,Gas/Fuel,95,BP#5634209LOCAL MARKWAYNESVILLE         NC,bp5634209localmarkwa|bp#5634209local|markwaynesville|bp#5634209localmarkwaynesville
@@ -260,7 +260,7 @@ Maxlimo.com,Transportation,Other Transportation,99,MAXLIMO.COM         WESTMONT 
 Federales,Food & Dining,Restaurants,99,FEDERALES           CHICAGO             IL,federaleschicago|federales|chicago
 Anita Dee Yacht Charter,Entertainment,Other Entertainment,99,ANITA DEE YACHT CHARCHICAGO             IL,anitadeeyachtcharchi|anita|dee|yacht|charchicago|anitadee
 Wheaton North Falcon,Education,Other Education,99,WHEATON NORTH FALCONWheaton             IL,wheatonnorthfalconwh|wheaton|north|falconwheaton|wheatonnorth
-Best Buy,Technology,Electronics,95,BEST BUY            BLOOMINGDALE        IL,bestbuybloomingdale|best|buy|bloomingdale|bestbuy
+Best Buy,Shopping,Electronics,95,BEST BUY            BLOOMINGDALE        IL,bestbuybloomingdale|best|buy|bloomingdale|bestbuy
 Bright Light Medical,Healthcare,Other Healthcare,99,BRIGHT LIGHT MEDICAL217-2474359         IL,brightlightmedical21|bright|light|medical217-2474359|brightlight
 Perplexity.ai,Technology,Software/Apps,99,WWW.PERPLEXITY.AI   SAN FRANCISCO       CA,wwwperplexityaisanfr|www.perplexity.ai|san|francisco|www.perplexity.aisan
 AccuTax,Financial Services,Tax Preparation,99,ACCUTAX INC         Schaumburg          IL,accutaxincschaumburg|accutax|inc|schaumburg|accutaxinc
