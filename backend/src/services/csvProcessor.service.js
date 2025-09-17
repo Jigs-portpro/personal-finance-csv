@@ -154,12 +154,26 @@ class CSVProcessorService {
 
       case 'absolute_with_type':
         amount = parseFloat(row[bankFormat.amount_column]);
-        const transactionType = row[bankFormat.type_column]?.toLowerCase();
-        if (transactionType === 'debit' || transactionType === 'withdrawal') {
+        const transactionType = row[bankFormat.type_column]?.toLowerCase() || '';
+
+        // Check if it's a debit/expense transaction
+        if (transactionType.includes('debit') ||
+            transactionType.includes('withdrawal') ||
+            transactionType.includes('check') ||
+            transactionType.includes('payment') ||
+            transactionType.includes('fee') ||
+            transactionType.includes('atm')) {
           amount = -Math.abs(amount);
           isIncome = false;
-        } else {
+        } else if (transactionType.includes('credit') ||
+                   transactionType.includes('deposit') ||
+                   transactionType.includes('payroll') ||
+                   transactionType.includes('refund')) {
+          amount = Math.abs(amount);
           isIncome = true;
+        } else {
+          // Default: positive amounts are income, negative are expenses
+          isIncome = amount > 0;
         }
         break;
     }

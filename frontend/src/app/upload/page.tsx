@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Upload, FileText, AlertCircle, CheckCircle, Loader2, ArrowRight, Eye, BarChart3, CreditCard, Wallet, PiggyBank, TrendingUp } from 'lucide-react';
-import { uploadAPI, accountsAPI } from '@/utils/api';
+import { uploadAPI, accountsAPI, jobsAPI } from '@/utils/api';
 import toast from 'react-hot-toast';
 
 interface UploadResult {
@@ -13,6 +13,22 @@ interface UploadResult {
   duplicate_count?: number;
   error_count?: number;
   errors?: string[];
+  jobId?: string;
+  estimatedDuration?: number;
+  checkStatusUrl?: string;
+}
+
+interface JobStatus {
+  id: string;
+  type: string;
+  status: 'pending' | 'processing' | 'completed' | 'failed' | 'cancelled';
+  progress: number;
+  result?: any;
+  error?: string;
+  createdAt: string;
+  startedAt?: string;
+  completedAt?: string;
+  estimatedDuration?: number;
 }
 
 interface Account {
@@ -39,10 +55,63 @@ export default function UploadPage() {
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [result, setResult] = useState<UploadResult | null>(null);
+  const [jobStatus, setJobStatus] = useState<JobStatus | null>(null);
+  const [isPolling, setIsPolling] = useState(false);
 
   useEffect(() => {
     fetchAccounts();
   }, [accountType]);
+
+  // Poll job status when a job is in progress
+  useEffect(() => {
+    let pollInterval: NodeJS.Timeout;
+
+    if (isPolling && jobStatus?.id) {
+      pollInterval = setInterval(async () => {
+        try {
+          const response = await jobsAPI.getJobStatus(jobStatus.id);
+          const updatedJobStatus = response.data;
+          setJobStatus(updatedJobStatus);
+
+          // Stop polling when job is complete
+          if (['completed', 'failed', 'cancelled'].includes(updatedJobStatus.status)) {
+            setIsPolling(false);
+            setIsUploading(false);
+
+            if (updatedJobStatus.status === 'completed' && updatedJobStatus.result) {
+              const finalResult = {
+                success: true,
+                message: updatedJobStatus.result.message || 'Upload completed successfully',
+                processed_count: updatedJobStatus.result.stats?.processed_count || 0,
+                duplicate_count: updatedJobStatus.result.stats?.duplicate_count || 0,
+                error_count: updatedJobStatus.result.stats?.error_count || 0,
+                errors: updatedJobStatus.result.stats?.errors || []
+              };
+              setResult(finalResult);
+              toast.success(finalResult.message);
+            } else if (updatedJobStatus.status === 'failed') {
+              const errorResult = {
+                success: false,
+                message: updatedJobStatus.error || 'Upload failed',
+                errors: [updatedJobStatus.error || 'Unknown error']
+              };
+              setResult(errorResult);
+              toast.error(errorResult.message);
+            }
+          }
+        } catch (error: any) {
+          console.error('Error polling job status:', error);
+          setIsPolling(false);
+          setIsUploading(false);
+          toast.error('Failed to check upload progress');
+        }
+      }, 2000); // Poll every 2 seconds
+    }
+
+    return () => {
+      if (pollInterval) clearInterval(pollInterval);
+    };
+  }, [isPolling, jobStatus?.id]);
 
   const fetchAccounts = async () => {
     try {
@@ -101,15 +170,31 @@ export default function UploadPage() {
 
     setIsUploading(true);
     setResult(null);
+    setJobStatus(null);
 
     try {
+      // Start background job
       const uploadResult = await uploadAPI.uploadCSV(file, 'auto', accountType, selectedAccount);
-      setResult(uploadResult);
-      
-      if (uploadResult.success) {
-        toast.success(uploadResult.message);
+
+      if (uploadResult.success && uploadResult.jobId) {
+        // Job created successfully, start polling
+        const initialJobStatus: JobStatus = {
+          id: uploadResult.jobId,
+          type: 'csv_upload',
+          status: 'pending',
+          progress: 0,
+          createdAt: new Date().toISOString(),
+          estimatedDuration: uploadResult.estimatedDuration
+        };
+
+        setJobStatus(initialJobStatus);
+        setIsPolling(true);
+        toast.success('Upload started! Processing in background...');
       } else {
-        toast.error(uploadResult.message);
+        // Fallback to error handling
+        setResult(uploadResult);
+        toast.error(uploadResult.message || 'Failed to start upload');
+        setIsUploading(false);
       }
     } catch (error: any) {
       console.error('Upload error:', error);
@@ -120,7 +205,6 @@ export default function UploadPage() {
       };
       setResult(errorResult);
       toast.error(errorResult.message);
-    } finally {
       setIsUploading(false);
     }
   };
@@ -237,7 +321,9 @@ export default function UploadPage() {
                   {isUploading ? (
                     <>
                       <Loader2 className="animate-spin -ml-1 mr-2 h-4 w-4" />
-                      Processing...
+                      {jobStatus?.status === 'pending' ? 'Starting...' :
+                       jobStatus?.status === 'processing' ? `Processing... ${jobStatus.progress}%` :
+                       'Processing...'}
                     </>
                   ) : (
                     'Upload & Process'
@@ -247,6 +333,9 @@ export default function UploadPage() {
                   onClick={() => {
                     setFile(null);
                     setResult(null);
+                    setJobStatus(null);
+                    setIsPolling(false);
+                    setIsUploading(false);
                   }}
                   className="glow-button-ghost inline-flex items-center"
                 >
@@ -277,6 +366,74 @@ export default function UploadPage() {
             </div>
           )}
         </div>
+
+        {/* Progress Tracking */}
+        {isUploading && jobStatus && (
+          <div className="mt-8">
+            <div className="finance-card">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-medium text-white">Processing Upload</h3>
+                <div className="text-sm text-gray-300">
+                  {jobStatus.status === 'pending' && '⏳ Queued for processing'}
+                  {jobStatus.status === 'processing' && '⚡ Processing transactions'}
+                  {jobStatus.status === 'completed' && '✅ Processing complete'}
+                  {jobStatus.status === 'failed' && '❌ Processing failed'}
+                </div>
+              </div>
+
+              {/* Progress Bar */}
+              <div className="mb-4">
+                <div className="flex justify-between text-sm text-gray-300 mb-2">
+                  <span>Progress</span>
+                  <span>{jobStatus.progress}%</span>
+                </div>
+                <div className="w-full bg-gray-700 rounded-full h-2">
+                  <div
+                    className="bg-cyan-500 h-2 rounded-full transition-all duration-300 ease-out"
+                    style={{ width: `${jobStatus.progress}%` }}
+                  ></div>
+                </div>
+              </div>
+
+              {/* Status Information */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div className="text-center p-3 bg-gray-800/50 rounded-lg">
+                  <div className="text-white font-medium">Status</div>
+                  <div className="text-gray-300 capitalize">{jobStatus.status}</div>
+                </div>
+                <div className="text-center p-3 bg-gray-800/50 rounded-lg">
+                  <div className="text-white font-medium">Started</div>
+                  <div className="text-gray-300">
+                    {jobStatus.startedAt
+                      ? new Date(jobStatus.startedAt).toLocaleTimeString()
+                      : 'Not started'}
+                  </div>
+                </div>
+                <div className="text-center p-3 bg-gray-800/50 rounded-lg">
+                  <div className="text-white font-medium">Estimated Time</div>
+                  <div className="text-gray-300">
+                    {jobStatus.estimatedDuration
+                      ? `${Math.round(jobStatus.estimatedDuration / 1000)}s`
+                      : 'Calculating...'}
+                  </div>
+                </div>
+              </div>
+
+              {/* Processing Message */}
+              <div className="mt-4 p-4 bg-cyan-900/20 border border-cyan-500/30 rounded-lg">
+                <p className="text-cyan-300 text-sm">
+                  🤖 Your CSV file is being processed in the background. You can continue using the app while we:
+                </p>
+                <ul className="list-disc list-inside text-cyan-400 text-sm mt-2 space-y-1">
+                  <li>Parse and validate transaction data</li>
+                  <li>Detect duplicates and skip them</li>
+                  <li>Apply AI-powered categorization</li>
+                  <li>Link transactions to merchants</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Results */}
         {result && (
@@ -359,6 +516,9 @@ export default function UploadPage() {
                           onClick={() => {
                             setFile(null);
                             setResult(null);
+                            setJobStatus(null);
+                            setIsPolling(false);
+                            setIsUploading(false);
                           }}
                           className="glow-button-ghost inline-flex items-center"
                         >

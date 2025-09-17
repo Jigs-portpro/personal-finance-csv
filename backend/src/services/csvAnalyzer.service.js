@@ -65,12 +65,17 @@ Please identify:
 2. Which column contains the DESCRIPTION (transaction descriptions, merchant names)
 3. Which column contains the AMOUNT (monetary values, could be positive/negative or separate debit/credit)
 4. The AMOUNT FORMAT:
-   - "positive_negative": Single amount column with +/- values
+   - "positive_negative": Single amount column with +/- values (where sign indicates debit/credit)
    - "debit_credit": Separate Debit and Credit columns
-   - "absolute_with_type": Absolute amounts with separate transaction type column
+   - "absolute_with_type": Absolute amounts with separate transaction type column (like Details column with DEBIT/CREDIT values)
 5. Which column indicates ACCOUNT TYPE or transaction type (optional)
 6. The most likely DATE FORMAT based on the sample data
 7. What type of financial institution this appears to be from
+
+IMPORTANT: For Chase checking/savings accounts:
+- If there's a "Details" column with DEBIT/CREDIT values, use "Details" as the type_column
+- If there's a "Type" column with ACH_DEBIT/ACH_CREDIT values, use "Type" as the type_column
+- Use "absolute_with_type" format when amounts are positive and transaction type is in a separate column
 
 Respond with a JSON object in this exact format:
 {

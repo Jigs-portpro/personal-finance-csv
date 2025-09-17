@@ -129,10 +129,12 @@ export default function TransactionsPage() {
 
   // Fetch actual subcategories when category changes
   useEffect(() => {
+    console.log('🔄 Category changed to:', selectedCategory);
     if (selectedCategory) {
       fetchActualSubcategories(selectedCategory);
     } else {
       setActualSubcategories([]);
+      console.log('🔄 Cleared subcategories');
     }
   }, [selectedCategory]);
 
@@ -221,12 +223,17 @@ export default function TransactionsPage() {
 
   const fetchActualSubcategories = async (category: string) => {
     try {
+      console.log('🔍 Fetching subcategories for category:', category);
       const response = await merchantsAPI.getActualSubcategories(category);
+      console.log('📋 Subcategories response:', response);
       if (response.success) {
         setActualSubcategories(response.data.subcategories);
+        console.log('✅ Set subcategories:', response.data.subcategories);
+      } else {
+        console.error('❌ Subcategories API returned error:', response);
       }
     } catch (err) {
-      console.error('Failed to fetch actual subcategories:', err);
+      console.error('❌ Failed to fetch actual subcategories:', err);
     }
   };
 
@@ -422,6 +429,7 @@ export default function TransactionsPage() {
             <select
               value={selectedSubcategory}
               onChange={(e) => {
+                console.log('🏷️ Subcategory changed to:', e.target.value);
                 setSelectedSubcategory(e.target.value);
                 setCurrentPage(1);
               }}
@@ -434,6 +442,12 @@ export default function TransactionsPage() {
                 </option>
               ))}
             </select>
+          )}
+          {/* Debug info */}
+          {selectedCategory && (
+            <div className="text-xs text-gray-400">
+              Debug: {actualSubcategories.length} subcategories found
+            </div>
           )}
           
           {/* Account Filter */}
