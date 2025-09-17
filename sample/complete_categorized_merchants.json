@@ -1,0 +1,2546 @@
+[
+  {
+    "clean_name": "Jewel Osco",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "JEWEL OSCO 2346 2346CAROL STREAM        IL|JEWEL OSCO 2444 2444ELMHURST            IL|JEWEL OSCO 0264 0264GLENDALE HEIG       IL|JEWEL OSCO 0283 0283WHEATON             IL|AplPay JEWEL OSCO 23CAROL STREAM        IL|AplPay JEWEL OSCO 33CHICAGO             IL|AplPay JEWEL OSCO 34CHICAGO             IL",
+    "match_patterns": "jewelosco23carolstre|jewel|osco|23carol|stream|jewelosco"
+  },
+  {
+    "clean_name": "Uber Trip",
+    "category": "Transportation",
+    "subcategory": "Rideshare/Taxi",
+    "confidence_score": "95",
+    "original_names": "UBER TRIP           HTTPS://HELP.UBER.COCA|UBER|UBER TRIP           HTTPS://HELP.UBER.COGB|AplPay Uber Trip    help.uber.com       CA|UBER TRIP           HTTPS://HELP.UBER.CO|UBER TRIP           HTTPS://HELP.UBER.COLK",
+    "match_patterns": "ubertriphttpshelpube|uber|trip|https://help.uber.coca|ubertrip"
+  },
+  {
+    "clean_name": "Amazon Markeplace ",
+    "category": "Shopping",
+    "subcategory": "General Retail",
+    "confidence_score": "95",
+    "original_names": "AMAZON MARKEPLACE NA PA",
+    "match_patterns": "amazonmarkeplacena|amazon|markeplace|amazonmarkeplace"
+  },
+  {
+    "clean_name": "American Airlines",
+    "category": "Transportation",
+    "subcategory": "Airlines/Travel",
+    "confidence_score": "95",
+    "original_names": "AMERICAN AIRLINES 45DALLAS              TX",
+    "match_patterns": "americanairlines45da|american|airlines|45dallas|americanairlines"
+  },
+  {
+    "clean_name": "Apple.com/bill Internet Charge",
+    "category": "Technology",
+    "subcategory": "Software/Apps",
+    "confidence_score": "95",
+    "original_names": "APPLE.COM/BILL      INTERNET CHARGE     CA",
+    "match_patterns": "applecombillinternet|apple.com/bill|internet|charge|apple.com/billinternet"
+  },
+  {
+    "clean_name": "Wal-mart Supercenter",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "WAL-MART SUPERCENTERBLOOMINGDALE        IL",
+    "match_patterns": "walmartsupercenterbl|wal-mart|supercenterbloomingdale|wal-martsupercenterbloomingdale"
+  },
+  {
+    "clean_name": "Aldi",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "AplPay ALDI 40025 40BLOOMINGDALE        IL|ALDI 40025 4002     BLOOMINGDALE        IL|ALDI 40078 4007     AURORA              IL|AplPay ALDI 40078 00AURORA              IL",
+    "match_patterns": "aldi"
+  },
+  {
+    "clean_name": "Green Valley Golf Rahanover",
+    "category": "Entertainment",
+    "subcategory": "Sports & Recreation",
+    "confidence_score": "95",
+    "original_names": "GREEN VALLEY GOLF RAHANOVER PARK        IL",
+    "match_patterns": "greenvalleygolfrahan|green|valley|golf|rahanover|greenvalley"
+  },
+  {
+    "clean_name": "Uber Trip",
+    "category": "Transportation",
+    "subcategory": "Rideshare/Taxi",
+    "confidence_score": "95",
+    "original_names": "Uber UBER * PENDING SAO PAULO|Uber UBER *TRIP HELPSAO PAULO",
+    "match_patterns": "uberubertriphelpsao|uber|trip|helpsao|uberuber"
+  },
+  {
+    "clean_name": "Aa Employee Travel Ft",
+    "category": "Transportation",
+    "subcategory": "Airlines/Travel",
+    "confidence_score": "95",
+    "original_names": "AA Employee Travel  FT WORTH            TX",
+    "match_patterns": "aaemployeetravelft|employee|travel|employeetravel"
+  },
+  {
+    "clean_name": "Taco Bell Glendale Heights",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "AplPay TACO BELL    HANOVER PARK        IL|TACO BELL           HANOVER PARK        IL|TACO BELL           GLENDALE HEIGHTS    IL|AplPay TACO BELL 738COLUMBUS            NC|TACO BELL 038866 038COLUMBUS            NC",
+    "match_patterns": "tacobellglendaleheig|taco|bell|glendale|heights|tacobell"
+  },
+  {
+    "clean_name": "Royal Match G.co/helppay#",
+    "category": "Entertainment",
+    "subcategory": "Gaming",
+    "confidence_score": "95",
+    "original_names": "GOOGLE *ROYAL MATCH  G.CO/HELPPAY#      CA",
+    "match_patterns": "royalmatchgcohelppay|royal|match|g.co/helppay#|royalmatch"
+  },
+  {
+    "clean_name": "Target Glendale Heights",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "TARGET              GLENDALE HEIGHTS    IL|AplPay TARGET       GLENDALE HEIGHTS    IL",
+    "match_patterns": "targetglendaleheight|target|glendale|heights|targetglendale"
+  },
+  {
+    "clean_name": "Coopers Hawk Bloomindowners Grove",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "COOPERS HAWK BLOOMINBLOOMINGDALE        IL|COOPERS HAWK WINE CLDOWNERS GROVE       IL|COOPERS HAWK BLOOMINDOWNERS GROVE       IL",
+    "match_patterns": "coopershawkbloomindo|coopers|hawk|bloomindowners|grove|coopershawk"
+  },
+  {
+    "clean_name": "Metra Mobile",
+    "category": "Transportation",
+    "subcategory": "Public Transit",
+    "confidence_score": "95",
+    "original_names": "METRA MOBILE 0000000CHICAGO             IL",
+    "match_patterns": "metramobile|metra|mobile"
+  },
+  {
+    "clean_name": "Ambica Food Bloomingdale",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "AMBICA FOOD         BLOOMINGDALE        IL",
+    "match_patterns": "ambicafoodbloomingda|ambica|food|bloomingdale|ambicafood"
+  },
+  {
+    "clean_name": "Uberbv Amsterdam",
+    "category": "Transportation",
+    "subcategory": "Rideshare/Taxi",
+    "confidence_score": "95",
+    "original_names": "UBERBV              AMSTERDAM           NL",
+    "match_patterns": "uberbvamsterdam|uberbv|amsterdam"
+  },
+  {
+    "clean_name": "Chick-fil-a #bloomingdale",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "CHICK-FIL-A #02734 0WHEATON             IL|CHICK-FIL-A #02997 0BLOOMINGDALE        IL|AplPay CHICK-FIL-A #BLOOMINGDALE        IL",
+    "match_patterns": "chickfilabloomingdal|chick-fil-a|#bloomingdale|chick-fil-a#bloomingdale"
+  },
+  {
+    "clean_name": "Platinum Walmart+ Credit",
+    "category": "Income",
+    "subcategory": "Credit Card Rewards",
+    "confidence_score": "95",
+    "original_names": "Platinum Walmart+ Credit",
+    "match_patterns": "platinumwalmartcredi|platinum|walmart+|credit|platinumwalmart+"
+  },
+  {
+    "clean_name": "Platinum Digital Entertainment Credit",
+    "category": "Income",
+    "subcategory": "Credit Card Rewards",
+    "confidence_score": "95",
+    "original_names": "Platinum Digital Entertainment Credit",
+    "match_patterns": "platinumdigitalenter|platinum|digital|entertainment|credit|platinumdigital"
+  },
+  {
+    "clean_name": "Amazon.com Amzn.com/bill",
+    "category": "Shopping",
+    "subcategory": "General Retail",
+    "confidence_score": "95",
+    "original_names": "AMAZON.COM          AMZN.COM/BILL       WA",
+    "match_patterns": "amazoncomamzncombill|amazon.com|amzn.com/bill|amazon.comamzn.com/bill"
+  },
+  {
+    "clean_name": "Lowe's Carol Stream",
+    "category": "Shopping",
+    "subcategory": "Home Improvement",
+    "confidence_score": "95",
+    "original_names": "LOWE'S              CAROL STREAM        IL",
+    "match_patterns": "lowescarolstream|lowe's|carol|stream|lowe'scarol"
+  },
+  {
+    "clean_name": "Walgreen Hanover Park",
+    "category": "Healthcare",
+    "subcategory": "Pharmacy/Medical",
+    "confidence_score": "95",
+    "original_names": "WALGREEN            HANOVER PARK        IL|AplPay WALGREEN     HANOVER PARK        IL",
+    "match_patterns": "walgreenhanoverpark|walgreen|hanover|park|walgreenhanover"
+  },
+  {
+    "clean_name": "Subway Dbe Ord Chicago",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "SUBWAY DBE ORD      CHICAGO             IL",
+    "match_patterns": "subwaydbeordchicago|subway|dbe|ord|chicago|subwaydbe"
+  },
+  {
+    "clean_name": "United Airlines Houston",
+    "category": "Transportation",
+    "subcategory": "Airlines/Travel",
+    "confidence_score": "95",
+    "original_names": "UNITED AIRLINES     HOUSTON             TX",
+    "match_patterns": "unitedairlineshousto|united|airlines|houston|unitedairlines"
+  },
+  {
+    "clean_name": "St Andrews Golf",
+    "category": "Entertainment",
+    "subcategory": "Sports & Recreation",
+    "confidence_score": "95",
+    "original_names": "GLF*STANDREWSGOLF 00WEST CHICAGO        IL|GLF*STANDREWSGOLF   WEST CHICAGO        IL",
+    "match_patterns": "standrewsgolf|andrews|golf|andrewsgolf"
+  },
+  {
+    "clean_name": "Hulu Santa Monica",
+    "category": "Bills & Utilities",
+    "subcategory": "Cable/Streaming",
+    "confidence_score": "95",
+    "original_names": "HULU                SANTA MONICA        CA",
+    "match_patterns": "hulusantamonica|hulu|santa|monica|hulusanta"
+  },
+  {
+    "clean_name": "Dunkin #35914west Chicago",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "AplPay DUNKIN #35914WEST CHICAGO        IL|DUNKIN #359146 3591 WEST CHICAGO        IL|DUNKIN #356884 3568 AURORA              IL",
+    "match_patterns": "dunkin35914westchica|dunkin|#35914west|chicago|dunkin#35914west"
+  },
+  {
+    "clean_name": "Id Protection Nottingham",
+    "category": "Financial Services",
+    "subcategory": "Other Financial",
+    "confidence_score": "95",
+    "original_names": "ID PROTECTION       NOTTINGHAM          MD",
+    "match_patterns": "idprotectionnottingh|protection|nottingham|protectionnottingham"
+  },
+  {
+    "clean_name": "Shell Service Statiobloomingdale",
+    "category": "Transportation",
+    "subcategory": "Gas",
+    "confidence_score": "95",
+    "original_names": "SHELL SERVICE STATIOSEVIERVILLE         TN|SHELL SERVICE STATIOBLOOMINGDALE        IL|SHELL SERVICE STATIOHANOVER PARK        IL|AplPay SHELL SERVICEAURORA              IL",
+    "match_patterns": "shellservicestatiobl|shell|service|statiobloomingdale|shellservice"
+  },
+  {
+    "clean_name": "Walmart.com W+ Amex Bentonville",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "WALMART.COM W+ AMEX BENTONVILLE         AR",
+    "match_patterns": "walmartcomwamexbento|walmart.com|amex|bentonville|walmart.comamex"
+  },
+  {
+    "clean_name": "Apts Dalal Atlanta",
+    "category": "Housing & Living",
+    "subcategory": "Rent/Mortgage",
+    "confidence_score": "95",
+    "original_names": "APTS DALAL          ATLANTA             GA",
+    "match_patterns": "aptsdalalatlanta|apts|dalal|atlanta|aptsdalal"
+  },
+  {
+    "clean_name": "Homedepot.com 800-430-3376",
+    "category": "Shopping",
+    "subcategory": "Home Improvement",
+    "confidence_score": "95",
+    "original_names": "HOMEDEPOT.COM       800-430-3376        GA",
+    "match_patterns": "homedepotcom80043033|homedepot.com|800-430-3376|homedepot.com800-430-3376"
+  },
+  {
+    "clean_name": "Pita Inn",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "PITA INN 0501       NAPERVILLE          IL|PITA INN 0640       NAPERVILLE          IL",
+    "match_patterns": "pitainn|pita|inn"
+  },
+  {
+    "clean_name": "Chipotle 4191bloomingdale",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "AplPay CHIPOTLE 4191BLOOMINGDALE        IL|CHIPOTLE 4191 0000  BLOOMINGDALE        IL|CHIPOTLE 3176 0000  SCHAUMBURG          IL",
+    "match_patterns": "chipotle4191blooming|chipotle|4191bloomingdale|chipotle4191bloomingdale"
+  },
+  {
+    "clean_name": "\"Cursor",
+    "category": " Ai Powered Inew\"",
+    "subcategory": "Technology",
+    "confidence_score": "Software/Apps",
+    "original_names": "95",
+    "match_patterns": "\"CURSOR"
+  },
+  {
+    "clean_name": "Domino's 2723carol Stream",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "DOMINO'S 2723 000002CAROL STREAM        IL|AplPay DOMINO'S 2723CAROL STREAM        IL",
+    "match_patterns": "dominos2723carolstre|domino's|2723carol|stream|domino's2723carol"
+  },
+  {
+    "clean_name": "Greenix 00-080309448orem",
+    "category": "Home Services",
+    "subcategory": "Pest Control",
+    "confidence_score": "95",
+    "original_names": "GREENIX 00-080309448OREM                UT",
+    "match_patterns": "greenix00080309448or|greenix|00-080309448orem|greenix00-080309448orem"
+  },
+  {
+    "clean_name": "Dd/br #302635 Q35 30carol",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "DD/BR #302635 Q35 30CAROL STREAM        IL|AplPay DD/BR #302635CAROL STREAM        IL",
+    "match_patterns": "ddbr302635q3530carol|dd/br|#302635|q35|30carol|dd/br#302635"
+  },
+  {
+    "clean_name": "Avianca Myid Travel San",
+    "category": "Transportation",
+    "subcategory": "Airlines/Travel",
+    "confidence_score": "95",
+    "original_names": "AVIANCA MYID TRAVEL SAN JOSE            SA",
+    "match_patterns": "aviancamyidtravelsan|avianca|myid|travel|san|aviancamyid"
+  },
+  {
+    "clean_name": "Nirav Indian Groceryhanover Park",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "NIRAV INDIAN GROCERYHANOVER PARK        IL",
+    "match_patterns": "niravindiangroceryha|nirav|indian|groceryhanover|park|niravindian"
+  },
+  {
+    "clean_name": "Tonys Fresh Mrkt Gleglendale",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "AplPay TONYS FRESH MGLENDALE HEIG       IL|TONYS FRESH MRKT HANHANOVER PARK        IL|TONYS FRESH MRKT GLEGLENDALE HEIG       IL",
+    "match_patterns": "tonysfreshmrktglegle|tonys|fresh|mrkt|gleglendale|tonysfresh"
+  },
+  {
+    "clean_name": "Great Amer Basavannah",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "GREAT AMER BAGEL T 3CHICAGO             IL|AplPay Great Amer BaSavannah            GA|AplPay GREAT AMER BACHICAGO             IL",
+    "match_patterns": "greatamerbasavannah|great|amer|basavannah|greatamer"
+  },
+  {
+    "clean_name": "Time Out West Sportshanover",
+    "category": "Entertainment",
+    "subcategory": "Sports & Recreation",
+    "confidence_score": "95",
+    "original_names": "TIME OUT WEST SPORTSHANOVER PARK        IL",
+    "match_patterns": "timeoutwestsportshan|time|out|west|sportshanover|timeout"
+  },
+  {
+    "clean_name": "India Palace Restaurwheaton",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "AplPay INDIA PALACE WHEATON             IL|INDIA PALACE RESTAURWHEATON             IL",
+    "match_patterns": "indiapalacerestaurwh|india|palace|restaurwheaton|indiapalace"
+  },
+  {
+    "clean_name": "Wingstop 300 Rolling Meado",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "AplPay WINGSTOP 300 ROLLING MEADO       IL|WINGSTOP 300 300    ROLLING MEADO       IL",
+    "match_patterns": "wingstop300rollingme|wingstop|300|rolling|meado|wingstop300"
+  },
+  {
+    "clean_name": "O'reilly",
+    "category": "Shopping",
+    "subcategory": "Auto Parts",
+    "confidence_score": "95",
+    "original_names": "O'REILLY 5514 5514  CAROL STREAM        IL",
+    "match_patterns": "oreilly|o'reilly"
+  },
+  {
+    "clean_name": "Deutsche Lufthansa Akoeln",
+    "category": "Transportation",
+    "subcategory": "Airlines/Travel",
+    "confidence_score": "95",
+    "original_names": "DEUTSCHE LUFTHANSA AKoeln               DE",
+    "match_patterns": "deutschelufthansaako|deutsche|lufthansa|akoeln|deutschelufthansa"
+  },
+  {
+    "clean_name": "Amazon Marketplace Namzn.com/bill",
+    "category": "Shopping",
+    "subcategory": "General Retail",
+    "confidence_score": "95",
+    "original_names": "AMAZON MARKETPLACE NAMZN.COM/BILL       WA",
+    "match_patterns": "amazonmarketplacenam|amazon|marketplace|namzn.com/bill|amazonmarketplace"
+  },
+  {
+    "clean_name": "Bartlett Park Distribartlett",
+    "category": "Entertainment",
+    "subcategory": "Parks & Recreation",
+    "confidence_score": "95",
+    "original_names": "BARTLETT PARK DISTRIBARTLETT            IL",
+    "match_patterns": "bartlettparkdistriba|bartlett|park|distribartlett|bartlettpark"
+  },
+  {
+    "clean_name": "Meijer Bloomingdale",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "MEIJER              BLOOMINGDALE        IL|AplPay MEIJER       BLOOMINGDALE        IL",
+    "match_patterns": "meijerbloomingdale|meijer|bloomingdale"
+  },
+  {
+    "clean_name": "British Airways Britharmondsworth",
+    "category": "Transportation",
+    "subcategory": "Airlines/Travel",
+    "confidence_score": "95",
+    "original_names": "BRITISH AIRWAYS BritHARMONDSWORTH       GB",
+    "match_patterns": "britishairwaysbritha|british|airways|britharmondsworth|britishairways"
+  },
+  {
+    "clean_name": "Mobile Payment - Thank",
+    "category": "Transportation",
+    "subcategory": "Gas",
+    "confidence_score": "95",
+    "original_names": "MOBILE PAYMENT - THANK YOU",
+    "match_patterns": "mobilepaymentthank|mobile|payment|thank|mobilepayment"
+  },
+  {
+    "clean_name": "Walgreen Chicago",
+    "category": "Healthcare",
+    "subcategory": "Pharmacy/Medical",
+    "confidence_score": "95",
+    "original_names": "AplPay WALGREEN     CHICAGO             IL",
+    "match_patterns": "walgreenchicago|walgreen|chicago"
+  },
+  {
+    "clean_name": "Lowes.com 1-800-445-6937",
+    "category": "Shopping",
+    "subcategory": "Home Improvement",
+    "confidence_score": "95",
+    "original_names": "LOWES.COM           1-800-445-6937      NC",
+    "match_patterns": "lowescom18004456937|lowes.com|1-800-445-6937|lowes.com1-800-445-6937"
+  },
+  {
+    "clean_name": "Bt Glenbard Nor Indiwhite",
+    "category": "Entertainment",
+    "subcategory": "Movies/Theater",
+    "confidence_score": "95",
+    "original_names": "T G I FRIDAYS       MIAMI               FL|BT*GLENBARD NOR*INDIWHITE PLAINS        NY",
+    "match_patterns": "btglenbardnorindiwhi|glenbard|nor|indiwhite|glenbardnor"
+  },
+  {
+    "clean_name": "Autopay Payment - Thank You",
+    "category": "Transfers",
+    "subcategory": "Internal Transfers",
+    "confidence_score": "95",
+    "original_names": "AUTOPAY PAYMENT - THANK YOU",
+    "match_patterns": "autopaypaymentthanky|autopay|payment|thank|you|autopaypayment"
+  },
+  {
+    "clean_name": "Gglpay Taco Bell Hanover",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "GglPay TACO BELL    HANOVER PARK        IL",
+    "match_patterns": "gglpaytacobellhanove|gglpay|taco|bell|hanover|gglpaytaco"
+  },
+  {
+    "clean_name": "Old Navy Us 5bloomingdale",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "95",
+    "original_names": "OLD NAVY US 7198    AURORA              IL|AplPay OLD NAVY US 5BLOOMINGDALE        IL",
+    "match_patterns": "oldnavyus5bloomingda|old|navy|5bloomingdale|oldnavy"
+  },
+  {
+    "clean_name": "M S International Orange",
+    "category": "Shopping",
+    "subcategory": "Home Improvement",
+    "confidence_score": "95",
+    "original_names": "ESIM.SM             SAN MARINO          IT|M S INTERNATIONAL   ORANGE              CA",
+    "match_patterns": "msinternationalorang|international|orange|internationalorange"
+  },
+  {
+    "clean_name": "Hlu Huluplus Hulu.com/bill",
+    "category": "Bills & Utilities",
+    "subcategory": "Cable/Streaming",
+    "confidence_score": "95",
+    "original_names": "HLU*HULUPLUS        HULU.COM/BILL       CA",
+    "match_patterns": "hluhuluplushulucombi|hlu|huluplus|hulu.com/bill|hluhuluplus"
+  },
+  {
+    "clean_name": "Amita Health Samc 08hoffman",
+    "category": "Healthcare",
+    "subcategory": "Medical Services",
+    "confidence_score": "95",
+    "original_names": "AMITA HEALTH SAMC 08HOFFMAN ESTAT       IL",
+    "match_patterns": "amitahealthsamc08hof|amita|health|samc|08hoffman|amitahealth"
+  },
+  {
+    "clean_name": "\"Oglethorpe",
+    "category": " Gsavannah\"",
+    "subcategory": "Education",
+    "confidence_score": "College/University",
+    "original_names": "95",
+    "match_patterns": "\"AplPay OGLETHORPE"
+  },
+  {
+    "clean_name": "Burger King Sav Savannah",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "Burger King SAV     SAVANNAH            GA|BURGER KING #8633 00CHARLOTTE           NC",
+    "match_patterns": "burgerkingsavsavanna|burger|king|sav|savannah|burgerking"
+  },
+  {
+    "clean_name": "Tmobile Web Upgrade 800-937-8997",
+    "category": "Bills & Utilities",
+    "subcategory": "Phone/Internet",
+    "confidence_score": "95",
+    "original_names": "TMOBILE WEB UPGRADE 800-937-8997        WA",
+    "match_patterns": "tmobilewebupgrade800|tmobile|web|upgrade|800-937-8997|tmobileweb"
+  },
+  {
+    "clean_name": "Nikepos_us Beaverton",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "95",
+    "original_names": "AplPay NIKEPOS_US   BEAVERTON|NIKEPOS_US          BEAVERTON",
+    "match_patterns": "nikeposusbeaverton|nikepos_us|beaverton|nikepos_usbeaverton"
+  },
+  {
+    "clean_name": "Jet Brite #5 Carol",
+    "category": "Transportation",
+    "subcategory": "Car Care/Maintenance",
+    "confidence_score": "95",
+    "original_names": "JET BRITE CAR WASH  PLANO               TX|JET BRITE #5        CAROL STREAM        IL",
+    "match_patterns": "jetbrite5carol|jet|brite|carol|jetbrite"
+  },
+  {
+    "clean_name": "Taqueria Los Comaleswest Chicago",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "LOS 3072 CHICAGO PREAURORA              IL|TAQUERIA LOS COMALESWEST CHICAGO        IL",
+    "match_patterns": "taquerialoscomaleswe|taqueria|los|comaleswest|chicago|taquerialos"
+  },
+  {
+    "clean_name": "\"Columbia Brands Usa",
+    "category": "portland\"",
+    "subcategory": "Shopping",
+    "confidence_score": "Clothing/Apparel",
+    "original_names": "95",
+    "match_patterns": "\"COLUMBIA BRANDS USA"
+  },
+  {
+    "clean_name": "Popeyes 13034glendale Heig",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "AplPay POPEYES 13034GLENDALE HEIG       IL|POPEYES 13034 0000  GLENDALE HEIG       IL",
+    "match_patterns": "popeyes13034glendale|popeyes|13034glendale|heig"
+  },
+  {
+    "clean_name": "Amc",
+    "category": "Entertainment",
+    "subcategory": "Movies/Theater",
+    "confidence_score": "95",
+    "original_names": "AMC 0474 OAKBROOK CEOAKBROOK            IL",
+    "match_patterns": "amc"
+  },
+  {
+    "clean_name": "Apple Online Store Cupertino",
+    "category": "Technology",
+    "subcategory": "Electronics",
+    "confidence_score": "95",
+    "original_names": "APPLE ONLINE STORE  CUPERTINO           CA",
+    "match_patterns": "appleonlinestorecupe|apple|online|store|cupertino|appleonline"
+  },
+  {
+    "clean_name": "Patreon Membership San Francisco",
+    "category": "Bills & Utilities",
+    "subcategory": "Subscriptions",
+    "confidence_score": "95",
+    "original_names": "PATREON* MEMBERSHIP SAN FRANCISCO       CA",
+    "match_patterns": "patreonmembershipsan|patreon|membership|san|francisco|patreonmembership"
+  },
+  {
+    "clean_name": "G B Athletic Boostercarol",
+    "category": "Education",
+    "subcategory": "School/Activities",
+    "confidence_score": "95",
+    "original_names": "AplPay G B ATHLETIC Carol Stream        IL|G B ATHLETIC BOOSTERCarol Stream        IL",
+    "match_patterns": "gbathleticboostercar|athletic|boostercarol|athleticboostercarol"
+  },
+  {
+    "clean_name": "Wmt Plus Sep",
+    "category": "Bills & Utilities",
+    "subcategory": "Subscriptions",
+    "confidence_score": "95",
+    "original_names": "WMT PLUS Sep 2025 028009666546          AR|WMT PLUS Aug 2025 028009666546          AR",
+    "match_patterns": "wmtplussep|wmt|plus|sep|wmtplus"
+  },
+  {
+    "clean_name": "Healthcare 888-762-2583",
+    "category": "Healthcare",
+    "subcategory": "Medical Services",
+    "confidence_score": "95",
+    "original_names": "HEALTHCARE          888-762-2583        TN",
+    "match_patterns": "healthcare8887622583|healthcare|888-762-2583|healthcare888-762-2583"
+  },
+  {
+    "clean_name": "T J Maxx Bloomingdale",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "95",
+    "original_names": "T J MAXX            BLOOMINGDALE        IL",
+    "match_patterns": "tjmaxxbloomingdale|maxx|bloomingdale|maxxbloomingdale"
+  },
+  {
+    "clean_name": "Trader Joe S #680",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "TRADER JOE S #680 00GLEN ELLYN          IL",
+    "match_patterns": "traderjoes680|trader|joe|#680|traderjoe"
+  },
+  {
+    "clean_name": "Daily Hot Deals 4368aurora",
+    "category": "Shopping",
+    "subcategory": "General Retail",
+    "confidence_score": "95",
+    "original_names": "Daily Hot Deals 4368AURORA              IL",
+    "match_patterns": "dailyhotdeals4368aur|daily|hot|deals|4368aurora|dailyhot"
+  },
+  {
+    "clean_name": "Nest Pediatrics 8990bloomingdale",
+    "category": "Healthcare",
+    "subcategory": "Medical Services",
+    "confidence_score": "95",
+    "original_names": "NEST PEDIATRICS 8990BLOOMINGDALE        IL",
+    "match_patterns": "nestpediatrics8990bl|nest|pediatrics|8990bloomingdale|nestpediatrics"
+  },
+  {
+    "clean_name": "Claude.ai Subscriptisan Francisco",
+    "category": "Technology",
+    "subcategory": "Software/Apps",
+    "confidence_score": "95",
+    "original_names": "CLAUDE.AI SUBSCRIPTISAN FRANCISCO       CA",
+    "match_patterns": "claudeaisubscriptisa|claude.ai|subscriptisan|francisco|claude.aisubscriptisan"
+  },
+  {
+    "clean_name": "The Home Depot Bartlett",
+    "category": "Shopping",
+    "subcategory": "Home Improvement",
+    "confidence_score": "95",
+    "original_names": "AplPay THE HOME DEPOBARTLETT            IL|THE HOME DEPOT      BARTLETT            IL",
+    "match_patterns": "homedepotbartlett|the|home|depot|bartlett|thehome"
+  },
+  {
+    "clean_name": "Dunkin #336536 Q35 3chicago",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "DUNKIN #336536 Q35 3CHICAGO             IL",
+    "match_patterns": "dunkin336536q353chic|dunkin|#336536|q35|3chicago|dunkin#336536"
+  },
+  {
+    "clean_name": "Airbnb Hm3kfa5mr5 San Francisco",
+    "category": "Travel & Hospitality",
+    "subcategory": "Lodging",
+    "confidence_score": "95",
+    "original_names": "AIRBNB * HM3KFA5MR5 SAN FRANCISCO       CA",
+    "match_patterns": "airbnbhm3kfa5mr5sanf|airbnb|hm3kfa5mr5|san|francisco|airbnbhm3kfa5mr5"
+  },
+  {
+    "clean_name": "\"The St. Anthony",
+    "category": " A\"",
+    "subcategory": "Travel & Hospitality",
+    "confidence_score": "Lodging",
+    "original_names": "95",
+    "match_patterns": "\"The St. Anthony"
+  },
+  {
+    "clean_name": "Pinkerton's Barbecuesan Antonio",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "PINKERTON'S BARBECUESAN ANTONIO         TX",
+    "match_patterns": "pinkertonsbarbecuesa|pinkerton's|barbecuesan|antonio|pinkerton'sbarbecuesan"
+  },
+  {
+    "clean_name": "Starbucks Stowest Chicago",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "AplPay STARBUCKS STOWEST CHICAGO        IL",
+    "match_patterns": "starbucksstowestchic|starbucks|stowest|chicago|starbucksstowest"
+  },
+  {
+    "clean_name": "Park Chicago Mobile Chicago",
+    "category": "Transportation",
+    "subcategory": "Parking",
+    "confidence_score": "99",
+    "original_names": "PARK CHICAGO MOBILE CHICAGO             IL",
+    "match_patterns": "parkchicagomobilechi|park|chicago|mobile|parkchicago"
+  },
+  {
+    "clean_name": "Bath & Body Wsavannah",
+    "category": "Retail & E-commerce",
+    "subcategory": "Personal Care & Beauty",
+    "confidence_score": "99",
+    "original_names": "AplPay BATH & BODY WSAVANNAH            GA|H & M               SCHAUMBURG          IL",
+    "match_patterns": "bathbodywsavannah|bath|body|wsavannah|bathbody"
+  },
+  {
+    "clean_name": "Pacsun",
+    "category": "Retail & E-commerce",
+    "subcategory": "Clothing & Apparel",
+    "confidence_score": "99",
+    "original_names": "AplPay PACSUN #0508 SAVANNAH            GA|PACSUN #1083 0000   AURORA              IL",
+    "match_patterns": "pacsun"
+  },
+  {
+    "clean_name": "Dollar General Carol Stream",
+    "category": "Retail & E-commerce",
+    "subcategory": "Discount Stores",
+    "confidence_score": "99",
+    "original_names": "DOLLAR GENERAL      CAROL STREAM        IL",
+    "match_patterns": "dollargeneralcarolst|dollar|general|carol|stream|dollargeneral"
+  },
+  {
+    "clean_name": "T.j. Maxx Pooler",
+    "category": "Retail & E-commerce",
+    "subcategory": "Clothing & Apparel",
+    "confidence_score": "99",
+    "original_names": "AplPay T.J. MAXX    POOLER              GA|T.J. MAXX #1493 0000SAINT CHARLES       IL",
+    "match_patterns": "tjmaxxpooler|t.j.|maxx|pooler|t.j.maxx"
+  },
+  {
+    "clean_name": "Exxonmobil",
+    "category": "Transportation",
+    "subcategory": "Gas",
+    "confidence_score": "95",
+    "original_names": "EXXONMOBIL 4754     GASTONIA            NC|EXXONMOBIL 9938     CAROL STREAM        IL",
+    "match_patterns": "exxonmobil"
+  },
+  {
+    "clean_name": "Turo Inc. Trip Jul",
+    "category": "Transportation",
+    "subcategory": "Car Rental",
+    "confidence_score": "99",
+    "original_names": "TURO INC.* TRIP JUL SAN FRANCISCO       CA",
+    "match_patterns": "turoinctripjul|turo|inc.|trip|jul|turoinc."
+  },
+  {
+    "clean_name": "Gatlinburg Skylift Egatlinburg",
+    "category": "Recreation & Sports",
+    "subcategory": "Tourist Attractions",
+    "confidence_score": "99",
+    "original_names": "GATLINBURG SKYLIFT EGATLINBURG          TN",
+    "match_patterns": "gatlinburgskyliftega|gatlinburg|skylift|egatlinburg|gatlinburgskylift"
+  },
+  {
+    "clean_name": "\"Shein Us Services",
+    "category": " Lkent\"",
+    "subcategory": "Retail & E-commerce",
+    "confidence_score": "Clothing & Apparel",
+    "original_names": "99",
+    "match_patterns": "\"SHEIN US SERVICES"
+  },
+  {
+    "clean_name": "Green Valley Hanover Park",
+    "category": "Recreation & Sports",
+    "subcategory": "Golf & Country Clubs",
+    "confidence_score": "99",
+    "original_names": "AplPay GREEN VALLEY HANOVER PARK        IL",
+    "match_patterns": "greenvalleyhanoverpa|green|valley|hanover|park|greenvalley"
+  },
+  {
+    "clean_name": "Wendy's Chicago",
+    "category": "Food Service",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "AplPay WENDY'S      CHICAGO             IL",
+    "match_patterns": "wendyschicago|wendy's|chicago|wendy'schicago"
+  },
+  {
+    "clean_name": "Enterprise Rent A Careykjavik",
+    "category": "Transportation",
+    "subcategory": "Car Rental",
+    "confidence_score": "99",
+    "original_names": "ENTERPRISE RENT A CAREYKJAVIK           IS|Enterprise Rent a CaReykjavik",
+    "match_patterns": "enterpriserentacarey|enterprise|rent|careykjavik|enterpriserent"
+  },
+  {
+    "clean_name": "Marianos #540bloomingdale",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "AplPay MARIANOS #540BLOOMINGDALE        IL",
+    "match_patterns": "marianos540bloomingd|marianos|#540bloomingdale|marianos#540bloomingdale"
+  },
+  {
+    "clean_name": "Dollar Tree 00000280bloomingdale",
+    "category": "Retail & E-commerce",
+    "subcategory": "Discount Stores",
+    "confidence_score": "99",
+    "original_names": "DOLLAR TREE 00000280BLOOMINGDALE        IL",
+    "match_patterns": "dollartree00000280bl|dollar|tree|00000280bloomingdale|dollartree"
+  },
+  {
+    "clean_name": "Shs Dupagemedgrp",
+    "category": "Healthcare",
+    "subcategory": "Medical Services",
+    "confidence_score": "99",
+    "original_names": "SHS*DUPAGEMEDGRP 000DOWNERS GROVE       IL",
+    "match_patterns": "shsdupagemedgrp|shs|dupagemedgrp"
+  },
+  {
+    "clean_name": "Tfl Travel Chtfl.gov.uk/cp",
+    "category": "Transportation",
+    "subcategory": "Public Transit",
+    "confidence_score": "99",
+    "original_names": "AplPay TFL TRAVEL CHTFL.GOV.UK/CP       GB",
+    "match_patterns": "tfltravelchtflgovukc|tfl|travel|chtfl.gov.uk/cp|tfltravel"
+  },
+  {
+    "clean_name": "Spothero 844-chicago",
+    "category": "Transportation",
+    "subcategory": "Parking",
+    "confidence_score": "99",
+    "original_names": "AplPay SPOTHERO 844-CHICAGO             IL",
+    "match_patterns": "spothero844chicago|spothero|844-chicago|spothero844-chicago"
+  },
+  {
+    "clean_name": "Bluelagoon Bluelagoogrindavik",
+    "category": "Recreation & Sports",
+    "subcategory": "Spa & Wellness",
+    "confidence_score": "99",
+    "original_names": "BlueLagoon bluelagooGrindavik           IS",
+    "match_patterns": "bluelagoonbluelagoog|bluelagoon|bluelagoogrindavik|bluelagoonbluelagoogrindavik"
+  },
+  {
+    "clean_name": "Airbnb Hmq8yhy9t8 San Francisco",
+    "category": "Travel & Hospitality",
+    "subcategory": "Lodging",
+    "confidence_score": "99",
+    "original_names": "AIRBNB * HMQ8YHY9T8 SAN FRANCISCO       CA",
+    "match_patterns": "airbnbhmq8yhy9t8sanf|airbnb|hmq8yhy9t8|san|francisco|airbnbhmq8yhy9t8"
+  },
+  {
+    "clean_name": "Mcgraw Hill School E(800)648-3045",
+    "category": "Education",
+    "subcategory": "Educational Materials",
+    "confidence_score": "99",
+    "original_names": "W H SMITH TRAVEL  HEHOWNSLOW            GB|MCGRAW HILL SCHOOL E(800)648-3045       NY",
+    "match_patterns": "mcgrawhillschoole800|mcgraw|hill|school|e(800)648-3045|mcgrawhill"
+  },
+  {
+    "clean_name": "\"Chicago Po",
+    "category": " Il-hco. Aurora\"",
+    "subcategory": "Government & Public Services",
+    "confidence_score": "Municipal Services",
+    "original_names": "99",
+    "match_patterns": "\"CHICAGO PO"
+  },
+  {
+    "clean_name": "Neehees Hanover 1850hanover Park",
+    "category": "Food Service",
+    "subcategory": "Casual Dining",
+    "confidence_score": "99",
+    "original_names": "NEEHEES HANOVER 1850HANOVER PARK        IL",
+    "match_patterns": "neeheeshanover1850ha|neehees|hanover|1850hanover|park|neeheeshanover"
+  },
+  {
+    "clean_name": "Macys Bloomingdale Cbloomingdale",
+    "category": "Retail & E-commerce",
+    "subcategory": "Department Stores",
+    "confidence_score": "99",
+    "original_names": "MACYS BLOOMINGDALE CBLOOMINGDALE        IL",
+    "match_patterns": "macysbloomingdalecbl|macys|bloomingdale|cbloomingdale|macysbloomingdale"
+  },
+  {
+    "clean_name": "Renewal Membership Fee",
+    "category": "Financial Services",
+    "subcategory": "Other Financial",
+    "confidence_score": "99",
+    "original_names": "RENEWAL MEMBERSHIP FEE",
+    "match_patterns": "renewalmembershipfee|renewal|membership|fee|renewalmembership"
+  },
+  {
+    "clean_name": "Star Dental Pc Hanover",
+    "category": "Healthcare",
+    "subcategory": "Dental Services",
+    "confidence_score": "99",
+    "original_names": "STAR DENTAL PC      Hanover Park        IL",
+    "match_patterns": "stardentalpchanover|star|dental|hanover|stardental"
+  },
+  {
+    "clean_name": "Quartino Ristorante Chicago",
+    "category": "Food Service",
+    "subcategory": "Casual Dining",
+    "confidence_score": "99",
+    "original_names": "Quartino Ristorante CHICAGO             IL",
+    "match_patterns": "quartinoristorantech|quartino|ristorante|chicago|quartinoristorante"
+  },
+  {
+    "clean_name": "Raising Canesbloomingdale",
+    "category": "Food Service",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "RAISING CANES 0509  BLOOMINGDALE        IL|AplPay RAISING CANESBLOOMINGDALE        IL",
+    "match_patterns": "raisingcanesblooming|raising|canesbloomingdale|raisingcanesbloomingdale"
+  },
+  {
+    "clean_name": "Ross Stores",
+    "category": "Retail & E-commerce",
+    "subcategory": "Clothing & Apparel",
+    "confidence_score": "99",
+    "original_names": "ROSS STORES #1466   BLOOMINGDALE        IL",
+    "match_patterns": "rossstores|ross|stores"
+  },
+  {
+    "clean_name": "\"Replit",
+    "category": " Inc. Foster City\"",
+    "subcategory": "Technology",
+    "confidence_score": "Software & Services",
+    "original_names": "99",
+    "match_patterns": "\"REPLIT"
+  },
+  {
+    "clean_name": "Ulta Bloomingdale",
+    "category": "Retail & E-commerce",
+    "subcategory": "Personal Care & Beauty",
+    "confidence_score": "99",
+    "original_names": "ULTA                BLOOMINGDALE        IL",
+    "match_patterns": "ultabloomingdale|ulta|bloomingdale"
+  },
+  {
+    "clean_name": "Ilsos Int Veh Renewaspringfield",
+    "category": "Government & Public Services",
+    "subcategory": "Vehicle Registration",
+    "confidence_score": "99",
+    "original_names": "ILSOS INT VEH RENEWASPRINGFIELD         IL",
+    "match_patterns": "ilsosintvehrenewaspr|ilsos|int|veh|renewaspringfield|ilsosint"
+  },
+  {
+    "clean_name": "Burrito Beach 7 0848chicago",
+    "category": "Food Service",
+    "subcategory": "Fast Casual",
+    "confidence_score": "99",
+    "original_names": "BURRITO BEACH 7 0848CHICAGO             IL",
+    "match_patterns": "burritobeach70848chi|burrito|beach|0848chicago|burritobeach"
+  },
+  {
+    "clean_name": "Ventra Vending Chicago",
+    "category": "Transportation",
+    "subcategory": "Public Transit",
+    "confidence_score": "99",
+    "original_names": "VENTRA VENDING      CHICAGO             IL",
+    "match_patterns": "ventravendingchicago|ventra|vending|chicago|ventravending"
+  },
+  {
+    "clean_name": "Uber Eats Help.uber.com",
+    "category": "Food Service",
+    "subcategory": "Food Delivery",
+    "confidence_score": "99",
+    "original_names": "UBER EATS           help.uber.com       CA|AplPay UBER EATS    help.uber.com       CA",
+    "match_patterns": "ubereatshelpubercom|uber|eats|help.uber.com|ubereats"
+  },
+  {
+    "clean_name": "Ventra Accounchicago",
+    "category": "Transportation",
+    "subcategory": "Public Transit",
+    "confidence_score": "99",
+    "original_names": "AplPay VENTRA ACCOUNCHICAGO             IL",
+    "match_patterns": "ventraaccounchicago|ventra|accounchicago"
+  },
+  {
+    "clean_name": "Jewel-osco.com #2346877-505-4040",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "JEWEL-OSCO.COM #2346877-505-4040        IL",
+    "match_patterns": "jeweloscocom23468775|jewel-osco.com|#2346877-505-4040|jewel-osco.com#2346877-505-4040"
+  },
+  {
+    "clean_name": "Bt Golf Moose Frisco",
+    "category": "Recreation & Sports",
+    "subcategory": "Golf & Country Clubs",
+    "confidence_score": "99",
+    "original_names": "BT*GOLF MOOSE       FRISCO              TX",
+    "match_patterns": "btgolfmoosefrisco|golf|moose|frisco|golfmoose"
+  },
+  {
+    "clean_name": "Ctlp Felco Vending Icarolstream",
+    "category": "Retail & E-commerce",
+    "subcategory": "Vending Machines",
+    "confidence_score": "99",
+    "original_names": "CTLP*Felco Vending ICAROLSTREAM         IL",
+    "match_patterns": "ctlpfelcovendingicar|ctlp|felco|vending|icarolstream|ctlpfelco"
+  },
+  {
+    "clean_name": "Honest Kitchen Naperville",
+    "category": "Food Service",
+    "subcategory": "Casual Dining",
+    "confidence_score": "99",
+    "original_names": "TST* HONEST KITCHEN NAPERVILLE          IL",
+    "match_patterns": "honestkitchennapervi|honest|kitchen|naperville|honestkitchen"
+  },
+  {
+    "clean_name": "Salon 21 40390380010wheaton",
+    "category": "Retail & E-commerce",
+    "subcategory": "Personal Care & Beauty",
+    "confidence_score": "99",
+    "original_names": "SALON 21 40390380010WHEATON             IL",
+    "match_patterns": "salon2140390380010wh|salon|40390380010wheaton|salon40390380010wheaton"
+  },
+  {
+    "clean_name": "Franky's Red Hots 92addison",
+    "category": "Food Service",
+    "subcategory": "Casual Dining",
+    "confidence_score": "99",
+    "original_names": "FRANKY'S RED HOTS 92ADDISON             IL",
+    "match_patterns": "frankysredhots92addi|franky's|red|hots|92addison|franky'sred"
+  },
+  {
+    "clean_name": "Glf Glendalelakesgolglendale Heig",
+    "category": "Recreation & Sports",
+    "subcategory": "Golf & Country Clubs",
+    "confidence_score": "99",
+    "original_names": "GLF*GLENDALELAKESGOLGLENDALE HEIG       IL",
+    "match_patterns": "glfglendalelakesgolg|glf|glendalelakesgolglendale|heig|glfglendalelakesgolglendale"
+  },
+  {
+    "clean_name": "Ctlp Inreach N Bethesda",
+    "category": "Retail & E-commerce",
+    "subcategory": "Vending Machines",
+    "confidence_score": "99",
+    "original_names": "AplPay CTLP*INREACH N BETHESDA          MD",
+    "match_patterns": "ctlpinreachnbethesda|ctlp|inreach|bethesda|ctlpinreach"
+  },
+  {
+    "clean_name": "Glf Golfnowreservati844-800-4653",
+    "category": "Recreation & Sports",
+    "subcategory": "Golf & Country Clubs",
+    "confidence_score": "99",
+    "original_names": "GLF*GOLFNOWRESERVATI844-800-4653        FL",
+    "match_patterns": "glfgolfnowreservati8|glf|golfnowreservati844-800-4653|glfgolfnowreservati844-800-4653"
+  },
+  {
+    "clean_name": "Gglpay Cafe Pergaminrionegro (antioquia)",
+    "category": "Food Service",
+    "subcategory": "Casual Dining",
+    "confidence_score": "99",
+    "original_names": "GglPay CAFE PERGAMINRIONEGRO (ANTIOQUIA)",
+    "match_patterns": "gglpaycafepergaminri|gglpay|cafe|pergaminrionegro|(antioquia)|gglpaycafe"
+  },
+  {
+    "clean_name": "Mia Islanderbar&grilmiami",
+    "category": "Food Service",
+    "subcategory": "Casual Dining",
+    "confidence_score": "99",
+    "original_names": "MIA ISLANDERBAR&GRILMIAMI               FL",
+    "match_patterns": "miaislanderbargrilmi|mia|islanderbar&grilmiami|miaislanderbar&grilmiami"
+  },
+  {
+    "clean_name": "Ebisu",
+    "category": "Food Service",
+    "subcategory": "Casual Dining",
+    "confidence_score": "99",
+    "original_names": "EBISU 0000          AURORA              IL",
+    "match_patterns": "ebisu"
+  },
+  {
+    "clean_name": "Fossil Aurora",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "99",
+    "original_names": "FOSSIL              AURORA              IL",
+    "match_patterns": "fossilaurora|fossil|aurora"
+  },
+  {
+    "clean_name": "Cocomelt 001504lombard",
+    "category": "Food & Dining",
+    "subcategory": "Bakery/Sweets",
+    "confidence_score": "99",
+    "original_names": "TST* COCOMELT 001504LOMBARD             IL",
+    "match_patterns": "cocomelt001504lombar|cocomelt|001504lombard|cocomelt001504lombard"
+  },
+  {
+    "clean_name": "Daiso - Bloombloomingdale",
+    "category": "Shopping",
+    "subcategory": "Discount Stores",
+    "confidence_score": "99",
+    "original_names": "AplPay DAISO - BLOOMBLOOMINGDALE        IL",
+    "match_patterns": "daisobloombloomingda|daiso|bloombloomingdale|daisobloombloomingdale"
+  },
+  {
+    "clean_name": "Panera Bread 630-351-9053",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "AplPay PANERA BREAD 630-351-9053        IL",
+    "match_patterns": "panerabread630351905|panera|bread|630-351-9053|panerabread"
+  },
+  {
+    "clean_name": "Viva Spa Poblado Medellin",
+    "category": "Personal Care",
+    "subcategory": "Spa/Beauty Services",
+    "confidence_score": "99",
+    "original_names": "VIVA SPA POBLADO    MEDELLIN",
+    "match_patterns": "vivaspapobladomedell|viva|spa|poblado|medellin|vivaspa"
+  },
+  {
+    "clean_name": "Target.com 800-591-3869",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "95",
+    "original_names": "TARGET.COM          800-591-3869        MN",
+    "match_patterns": "targetcom8005913869|target.com|800-591-3869|target.com800-591-3869"
+  },
+  {
+    "clean_name": "Bold Co S A",
+    "category": "Financial Services",
+    "subcategory": "Payment Processing",
+    "confidence_score": "99",
+    "original_names": "BOLD CO S A S       MEDELLIN",
+    "match_patterns": "boldcosa|bold"
+  },
+  {
+    "clean_name": "Bar Siena Ord Chicago",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "99",
+    "original_names": "BAR SIENA ORD       CHICAGO             IL",
+    "match_patterns": "barsienaordchicago|bar|siena|ord|chicago|barsiena"
+  },
+  {
+    "clean_name": "Sp Roamic Sant Cugat",
+    "category": "Food Service",
+    "subcategory": "Casual Dining",
+    "confidence_score": "90",
+    "original_names": "SP ROAMIC           SANT CUGAT DEL VALLEBA",
+    "match_patterns": "sproamicsantcugat|roamic|sant|cugat|roamicsant"
+  },
+  {
+    "clean_name": "Jimmy Johns -",
+    "category": "Food Service",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "JIMMY JOHNS - 0568 0CAROL STREAM        IL",
+    "match_patterns": "jimmyjohns|jimmy|johns"
+  },
+  {
+    "clean_name": "Lorena Garcia Co A",
+    "category": "Food Service",
+    "subcategory": "Casual Dining",
+    "confidence_score": "99",
+    "original_names": "Lorena Garcia Co A DDallas              TX",
+    "match_patterns": "lorenagarciacoa|lorena|garcia|lorenagarcia"
+  },
+  {
+    "clean_name": "Bagelolofrisco",
+    "category": "Food Service",
+    "subcategory": "Fast Casual",
+    "confidence_score": "99",
+    "original_names": "AplPay TST* BAGELOLOFRISCO              TX",
+    "match_patterns": "bagelolofrisco"
+  },
+  {
+    "clean_name": "Victoria's Sefrisco",
+    "category": "Retail & E-commerce",
+    "subcategory": "Clothing & Apparel",
+    "confidence_score": "99",
+    "original_names": "AplPay VICTORIA'S SEFRISCO              TX",
+    "match_patterns": "victoriassefrisco|victoria's|sefrisco|victoria'ssefrisco"
+  },
+  {
+    "clean_name": "Centre Prestonridge Frisco",
+    "category": "Retail & E-commerce",
+    "subcategory": "Shopping Centers",
+    "confidence_score": "99",
+    "original_names": "CENTRE PRESTONRIDGE FRISCO              TX",
+    "match_patterns": "centreprestonridgefr|centre|prestonridge|frisco|centreprestonridge"
+  },
+  {
+    "clean_name": "Fulton Street Cafe Tchicago",
+    "category": "Food Service",
+    "subcategory": "Casual Dining",
+    "confidence_score": "99",
+    "original_names": "FULTON STREET CAFE TCHICAGO             IL",
+    "match_patterns": "fultonstreetcafetchi|fulton|street|cafe|tchicago|fultonstreet"
+  },
+  {
+    "clean_name": "Caputo's Frescarol Stream",
+    "category": "Retail & E-commerce",
+    "subcategory": "Groceries",
+    "confidence_score": "99",
+    "original_names": "AplPay CAPUTO'S FRESCAROL STREAM        IL",
+    "match_patterns": "caputosfrescarolstre|caputo's|frescarol|stream|caputo'sfrescarol"
+  },
+  {
+    "clean_name": "Jersey Mikes Bloomingdale",
+    "category": "Food Service",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "AplPay JERSEY MIKES BLOOMINGDALE        IL",
+    "match_patterns": "jerseymikesbloomingd|jersey|mikes|bloomingdale|jerseymikes"
+  },
+  {
+    "clean_name": "Noodles and Cbroomfield",
+    "category": "Food & Dining",
+    "subcategory": "Fast Casual",
+    "confidence_score": "99",
+    "original_names": "AplPay NOODLES AND CBROOMFIELD          CO",
+    "match_patterns": "noodlescbroomfield|noodles|and|cbroomfield|noodlesand"
+  },
+  {
+    "clean_name": "Sweet Stop Geneva",
+    "category": "Food & Dining",
+    "subcategory": "Bakery/Sweets",
+    "confidence_score": "99",
+    "original_names": "AplPay SWEET STOP   Geneva              IL",
+    "match_patterns": "sweetstopgeneva|sweet|stop|geneva|sweetstop"
+  },
+  {
+    "clean_name": "Starbucks T3 Conc L",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "STARBUCKS T3 CONC L CHICAGO             IL",
+    "match_patterns": "starbuckst3concl|starbucks|conc|starbucksconc"
+  },
+  {
+    "clean_name": "Uber One Help.uber.com",
+    "category": "Bills & Utilities",
+    "subcategory": "Subscriptions",
+    "confidence_score": "99",
+    "original_names": "UBER ONE            help.uber.com       CA",
+    "match_patterns": "uberonehelpubercom|uber|one|help.uber.com|uberone"
+  },
+  {
+    "clean_name": "Classic Cinemsaint Charles",
+    "category": "Entertainment",
+    "subcategory": "Movies/Theater",
+    "confidence_score": "99",
+    "original_names": "AplPay CLASSIC CINEMSAINT CHARLES       IL",
+    "match_patterns": "classiccinemsaintcha|classic|cinemsaint|charles|classiccinemsaint"
+  },
+  {
+    "clean_name": "Aeropostale Schaumburg",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "99",
+    "original_names": "AplPay AEROPOSTALE  SCHAUMBURG          IL",
+    "match_patterns": "aeropostaleschaumbur|aeropostale|schaumburg|aeropostaleschaumburg"
+  },
+  {
+    "clean_name": "Sephora Woodfschaumburg",
+    "category": "Personal Care",
+    "subcategory": "Beauty/Cosmetics",
+    "confidence_score": "99",
+    "original_names": "AplPay SEPHORA WOODFSCHAUMBURG          IL",
+    "match_patterns": "sephorawoodfschaumbu|sephora|woodfschaumburg|sephorawoodfschaumburg"
+  },
+  {
+    "clean_name": "Charleys Philsan Antonio",
+    "category": "Food & Dining",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "AplPay CHARLEYS PHILSAN ANTONIO         TX",
+    "match_patterns": "charleysphilsananton|charleys|philsan|antonio|charleysphilsan"
+  },
+  {
+    "clean_name": "Rosario's Mexican Sasan Antonio",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "99",
+    "original_names": "Rosario's Mexican SASan Antonio         TX",
+    "match_patterns": "rosariosmexicansasan|rosario's|mexican|sasan|antonio|rosario'smexican"
+  },
+  {
+    "clean_name": "Voodoo Doughnutsan Antonio",
+    "category": "Food & Dining",
+    "subcategory": "Bakery/Sweets",
+    "confidence_score": "99",
+    "original_names": "TST* VOODOO DOUGHNUTSAN ANTONIO         TX",
+    "match_patterns": "voodoodoughnutsanant|voodoo|doughnutsan|antonio|voodoodoughnutsan"
+  },
+  {
+    "clean_name": "Delicious",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "99",
+    "original_names": "DELICIOUS 0000      SAN ANTONIO         TX",
+    "match_patterns": "delicious"
+  },
+  {
+    "clean_name": "Dirty Nelly's San Antonio",
+    "category": "Entertainment",
+    "subcategory": "Bars/Nightlife",
+    "confidence_score": "99",
+    "original_names": "DIRTY NELLY'S       SAN ANTONIO         TX",
+    "match_patterns": "dirtynellyssanantoni|dirty|nelly's|san|antonio|dirtynelly's"
+  },
+  {
+    "clean_name": "Go Rio San Antonio",
+    "category": "Entertainment",
+    "subcategory": "Tourism/Recreation",
+    "confidence_score": "99",
+    "original_names": "GO RIO SAN ANTONIO TSAN ANTONIO         TX",
+    "match_patterns": "goriosanantonio|rio|san|antonio|riosan"
+  },
+  {
+    "clean_name": "Mr Ice Cream San",
+    "category": "Food & Dining",
+    "subcategory": "Ice Cream/Dessert",
+    "confidence_score": "99",
+    "original_names": "MR ICE CREAM        San Antonio         TX",
+    "match_patterns": "mricecreamsan|ice|cream|san|icecream"
+  },
+  {
+    "clean_name": "Rita's on the Rsan",
+    "category": "Food & Dining",
+    "subcategory": "Ice Cream/Dessert",
+    "confidence_score": "99",
+    "original_names": "TST* RITA'S ON THE RSAN ANTONIO         TX",
+    "match_patterns": "ritasrsan|rita's|the|rsan|rita'sthe"
+  },
+  {
+    "clean_name": "Amex Fine Hotels Andamextravel.com",
+    "category": "Travel & Hospitality",
+    "subcategory": "Lodging",
+    "confidence_score": "99",
+    "original_names": "AMEX Fine Hotels andAmexTravel.com      IL",
+    "match_patterns": "amexfinehotelsandame|amex|fine|hotels|andamextravel.com|amexfine"
+  },
+  {
+    "clean_name": "Platinum Hotel Credit",
+    "category": "Income",
+    "subcategory": "Credit Card Rewards",
+    "confidence_score": "99",
+    "original_names": "Platinum Hotel Credit",
+    "match_patterns": "platinumhotelcredit|platinum|hotel|credit|platinumhotel"
+  },
+  {
+    "clean_name": "Med Athletico Ltd 60oak",
+    "category": "Healthcare",
+    "subcategory": "Physical Therapy",
+    "confidence_score": "99",
+    "original_names": "MED*ATHLETICO LTD 60OAK BROOK           IL",
+    "match_patterns": "medathleticoltd60oak|med|athletico|ltd|60oak|medathletico"
+  },
+  {
+    "clean_name": "Ctychgo Collections Chicago",
+    "category": "Financial Services",
+    "subcategory": "Collections/Recovery",
+    "confidence_score": "99",
+    "original_names": "CTYCHGO COLLECTIONS CHICAGO             IL",
+    "match_patterns": "ctychgocollectionsch|ctychgo|collections|chicago|ctychgocollections"
+  },
+  {
+    "clean_name": "Depop Brooklyn",
+    "category": "Shopping",
+    "subcategory": "Online Marketplace",
+    "confidence_score": "99",
+    "original_names": "AplPay DEPOP        BROOKLYN            NY",
+    "match_patterns": "depopbrooklyn|depop|brooklyn"
+  },
+  {
+    "clean_name": "H&m 0665savasavannah",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "99",
+    "original_names": "AplPay H&M  0665SAVASAVANNAH            GA",
+    "match_patterns": "hm0665savasavannah|h&m|0665savasavannah|h&m0665savasavannah"
+  },
+  {
+    "clean_name": "Mcdonald's Chicago",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "MCDONALD'S          CHICAGO             IL",
+    "match_patterns": "mcdonaldschicago|mcdonald's|chicago|mcdonald'schicago"
+  },
+  {
+    "clean_name": "Pizza Hut Bar C22",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "PIZZA HUT BAR C22 DFDALLAS              TX",
+    "match_patterns": "pizzahutbarc22|pizza|hut|bar|c22|pizzahut"
+  },
+  {
+    "clean_name": "Nyc Halalombard",
+    "category": "Food & Dining",
+    "subcategory": "Fast Casual",
+    "confidence_score": "99",
+    "original_names": "AplPay TST* NYC HALALOMBARD             IL",
+    "match_patterns": "nychalalombard|nyc|halalombard"
+  },
+  {
+    "clean_name": "Chico's Pooler",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "99",
+    "original_names": "CHICO'S             POOLER              GA",
+    "match_patterns": "chicospooler|chico's|pooler|chico'spooler"
+  },
+  {
+    "clean_name": "Savannahs Candy Kitcsavannah",
+    "category": "Food & Dining",
+    "subcategory": "Bakery/Sweets",
+    "confidence_score": "99",
+    "original_names": "SAVANNAHS CANDY KITCSAVANNAH            GA",
+    "match_patterns": "savannahscandykitcsa|savannahs|candy|kitcsavannah|savannahscandy"
+  },
+  {
+    "clean_name": "Starbucks Savannah",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "STARBUCKS           SAVANNAH            GA",
+    "match_patterns": "starbuckssavannah|starbucks|savannah"
+  },
+  {
+    "clean_name": "Py Mezeh Dca",
+    "category": "Food & Dining",
+    "subcategory": "Fast Casual",
+    "confidence_score": "99",
+    "original_names": "PY *MEZEH  DCA 00000ARLINTON            VA",
+    "match_patterns": "pymezehdca|mezeh|dca|mezehdca"
+  },
+  {
+    "clean_name": "Bath and Bodypooler",
+    "category": "Personal Care",
+    "subcategory": "Beauty/Cosmetics",
+    "confidence_score": "99",
+    "original_names": "AplPay BATH AND BODYPOOLER              GA",
+    "match_patterns": "bathbodypooler|bath|and|bodypooler|bathand"
+  },
+  {
+    "clean_name": "Daves Hot Chisavannah",
+    "category": "Food & Dining",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "AplPay DAVES HOT CHISAVANNAH            GA",
+    "match_patterns": "daveshotchisavannah|daves|hot|chisavannah|daveshot"
+  },
+  {
+    "clean_name": "Primark Woodfield Maschaumburg",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "99",
+    "original_names": "PRIMARK WOODFIELD MASCHAUMBURG          IL",
+    "match_patterns": "primarkwoodfieldmasc|primark|woodfield|maschaumburg|primarkwoodfield"
+  },
+  {
+    "clean_name": "Victoria's Sesavannah",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "99",
+    "original_names": "AplPay VICTORIA'S SESAVANNAH            GA",
+    "match_patterns": "victoriassesavannah|victoria's|sesavannah|victoria'ssesavannah"
+  },
+  {
+    "clean_name": "Rich Paan House",
+    "category": "Food & Dining",
+    "subcategory": "Ethnic Food",
+    "confidence_score": "99",
+    "original_names": "RICH PAAN HOUSE 0000HANOVER PARK        IL",
+    "match_patterns": "richpaanhouse|rich|paan|house|richpaan"
+  },
+  {
+    "clean_name": "H&m 0424savasavannah",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "99",
+    "original_names": "AplPay H&M  0424SAVASAVANNAH            GA",
+    "match_patterns": "hm0424savasavannah|h&m|0424savasavannah|h&m0424savasavannah"
+  },
+  {
+    "clean_name": "Gglpay Store Carol Stream",
+    "category": "Technology",
+    "subcategory": "Payment Processing",
+    "confidence_score": "99",
+    "original_names": "GglPay STORE        CAROL STREAM        IL",
+    "match_patterns": "gglpaystorecarolstre|gglpay|store|carol|stream|gglpaystore"
+  },
+  {
+    "clean_name": "Mcdonald's F17274",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "MCDONALD'S F17274 00CHICAGO             IL",
+    "match_patterns": "mcdonaldsf17274|mcdonald's|f17274|mcdonald'sf17274"
+  },
+  {
+    "clean_name": "The Table at Croak",
+    "category": "Food & Dining",
+    "subcategory": "Fine Dining",
+    "confidence_score": "99",
+    "original_names": "TST* THE TABLE AT CROAK BROOK           IL",
+    "match_patterns": "tablecroak|the|table|croak|thetable"
+  },
+  {
+    "clean_name": "Bp#5634209local Markwaynesville",
+    "category": "Transportation",
+    "subcategory": "Gas",
+    "confidence_score": "95",
+    "original_names": "BP#5634209LOCAL MARKWAYNESVILLE         NC",
+    "match_patterns": "bp5634209localmarkwa|bp#5634209local|markwaynesville|bp#5634209localmarkwaynesville"
+  },
+  {
+    "clean_name": "Brookwood Bbq M Clt",
+    "category": "Food & Dining",
+    "subcategory": "Barbecue",
+    "confidence_score": "99",
+    "original_names": "Brookwood Bbq M CLT Charlotte           NC",
+    "match_patterns": "brookwoodbbqmclt|brookwood|bbq|clt|brookwoodbbq"
+  },
+  {
+    "clean_name": "Main Jers Mike Sub",
+    "category": "Food & Dining",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "Main Jers Mike Sub CCHARLOTTE           NC",
+    "match_patterns": "mainjersmikesub|main|jers|mike|sub|mainjers"
+  },
+  {
+    "clean_name": "Ben & Jerry's Gatlingatlinburg",
+    "category": "Food & Dining",
+    "subcategory": "Ice Cream/Dessert",
+    "confidence_score": "99",
+    "original_names": "BEN & JERRY'S GATLINGatlinburg          TN",
+    "match_patterns": "benjerrysgatlingatli|ben|jerry's|gatlingatlinburg|benjerry's"
+  },
+  {
+    "clean_name": "Gglpay Waffle De Lysgatlinburg",
+    "category": "Food & Dining",
+    "subcategory": "Breakfast/Brunch",
+    "confidence_score": "99",
+    "original_names": "GglPay WAFFLE DE LYSGatlinburg          TN",
+    "match_patterns": "gglpaywaffledelysgat|gglpay|waffle|lysgatlinburg|gglpaywaffle"
+  },
+  {
+    "clean_name": "Wmt Plus Jul 2025",
+    "category": "Bills & Utilities",
+    "subcategory": "Subscriptions",
+    "confidence_score": "99",
+    "original_names": "WMT PLUS JUL 2025   WALMART.COM         AR",
+    "match_patterns": "wmtplusjul2025|wmt|plus|jul|2025|wmtplus"
+  },
+  {
+    "clean_name": "Family Dollar 000011sevierville",
+    "category": "Shopping",
+    "subcategory": "Discount Stores",
+    "confidence_score": "99",
+    "original_names": "FAMILY DOLLAR 000011SEVIERVILLE         TN",
+    "match_patterns": "familydollar000011se|family|dollar|000011sevierville|familydollar"
+  },
+  {
+    "clean_name": "Gorilla T 5 Dsevierville",
+    "category": "Shopping",
+    "subcategory": "Gift/Souvenir Shops",
+    "confidence_score": "99",
+    "original_names": "AplPay GORILLA T 5 DSEVIERVILLE         TN",
+    "match_patterns": "gorillat5dseviervill|gorilla|dsevierville|gorilladsevierville"
+  },
+  {
+    "clean_name": "Food City Pigeon Forge",
+    "category": "Shopping",
+    "subcategory": "Groceries",
+    "confidence_score": "99",
+    "original_names": "FOOD CITY           PIGEON FORGE        TN",
+    "match_patterns": "foodcitypigeonforge|food|city|pigeon|forge|foodcity"
+  },
+  {
+    "clean_name": "King S Family Distilsevierville",
+    "category": "Entertainment",
+    "subcategory": "Tourism/Recreation",
+    "confidence_score": "99",
+    "original_names": "KING S FAMILY DISTILSEVIERVILLE         TN",
+    "match_patterns": "kingsfamilydistilsev|king|family|distilsevierville|kingfamily"
+  },
+  {
+    "clean_name": "Parker Fireworks Seymour",
+    "category": "Shopping",
+    "subcategory": "Seasonal/Holiday",
+    "confidence_score": "99",
+    "original_names": "PARKER FIREWORKS    SEYMOUR             TN",
+    "match_patterns": "parkerfireworksseymo|parker|fireworks|seymour|parkerfireworks"
+  },
+  {
+    "clean_name": "Goose Island Brewingchicago",
+    "category": "Food & Dining",
+    "subcategory": "Brewery/Bar",
+    "confidence_score": "99",
+    "original_names": "GOOSE ISLAND BREWINGCHICAGO             IL",
+    "match_patterns": "gooseislandbrewingch|goose|island|brewingchicago|gooseisland"
+  },
+  {
+    "clean_name": "Publican Ord Chicago",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "99",
+    "original_names": "Publican ORD        Chicago             IL",
+    "match_patterns": "publicanordchicago|publican|ord|chicago|publicanord"
+  },
+  {
+    "clean_name": "Panda Express",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "PANDA EXPRESS #2712 GLENDALE HEIG       IL",
+    "match_patterns": "pandaexpress|panda|express"
+  },
+  {
+    "clean_name": "Platinum Saks Credit",
+    "category": "Income",
+    "subcategory": "Credit Card Rewards",
+    "confidence_score": "99",
+    "original_names": "PLATINUM SAKS CREDIT",
+    "match_patterns": "platinumsakscredit|platinum|saks|credit|platinumsaks"
+  },
+  {
+    "clean_name": "Saksfifthavenue",
+    "category": "Shopping",
+    "subcategory": "Luxury Retail",
+    "confidence_score": "99",
+    "original_names": "SAKSFIFTHAVENUE.COM https://www.saksfiftMD",
+    "match_patterns": "saksfifthavenuecomht|saksfifthavenue.com|https://www.saksfiftmd|saksfifthavenue.comhttps://www.saksfiftmd"
+  },
+  {
+    "clean_name": "Thai Siri Restaurant",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "THAI SIRI RESTAURANT224-717-6294        IL",
+    "match_patterns": "thaisirirestaurant22|thai|siri|restaurant224-717-6294|thaisiri"
+  },
+  {
+    "clean_name": "Dollar Generacarol Stream",
+    "category": "Shopping",
+    "subcategory": "Discount Stores",
+    "confidence_score": "99",
+    "original_names": "AplPay DOLLAR GENERACAROL STREAM        IL",
+    "match_patterns": "dollargeneracarolstr|dollar|generacarol|stream|dollargeneracarol"
+  },
+  {
+    "clean_name": "Gglpay Streamwood Oastreamwood",
+    "category": "Technology",
+    "subcategory": "Payment Processing",
+    "confidence_score": "99",
+    "original_names": "GglPay STREAMWOOD OASTREAMWOOD          IL",
+    "match_patterns": "gglpaystreamwoodoast|gglpay|streamwood|oastreamwood|gglpaystreamwood"
+  },
+  {
+    "clean_name": "Fruitful Yield",
+    "category": "Shopping",
+    "subcategory": "Health Food/Natural",
+    "confidence_score": "99",
+    "original_names": "FRUITFUL YIELD #1114BLOOMINGDALE        IL",
+    "match_patterns": "fruitfulyield1114blo|fruitful|yield|#1114bloomingdale|fruitfulyield"
+  },
+  {
+    "clean_name": "Modmedus_mp Suburbanbartlett",
+    "category": "Healthcare",
+    "subcategory": "Medical Services",
+    "confidence_score": "99",
+    "original_names": "MODMEDUS_MP*SUBURBANBARTLETT            IL",
+    "match_patterns": "modmedusmpsuburbanba|modmedus_mp|suburbanbartlett|modmedus_mpsuburbanbartlett"
+  },
+  {
+    "clean_name": "Nyx=canteen Chicago Bloomingdale",
+    "category": "Food & Dining",
+    "subcategory": "Vending/Cafeteria",
+    "confidence_score": "99",
+    "original_names": "NYX=CANTEEN CHICAGO BLOOMINGDALE        IL",
+    "match_patterns": "nyxcanteenchicagoblo|nyx=canteen|chicago|bloomingdale|nyx=canteenchicago"
+  },
+  {
+    "clean_name": "Desi Bazaar Glendale Heig",
+    "category": "Shopping",
+    "subcategory": "Ethnic Grocery",
+    "confidence_score": "99",
+    "original_names": "DESI BAZAAR         GLENDALE HEIG       IL",
+    "match_patterns": "desibazaarglendalehe|desi|bazaar|glendale|heig|desibazaar"
+  },
+  {
+    "clean_name": "Ba High 520334510349crawley Rh10",
+    "category": "Travel",
+    "subcategory": "Travel Services",
+    "confidence_score": "99",
+    "original_names": "BA HIGH 520334510349CRAWLEY RH10        GB",
+    "match_patterns": "bahigh520334510349cr|high|520334510349crawley|rh10|high520334510349crawley"
+  },
+  {
+    "clean_name": "Cko Heimaleiga 68620reykjavvk",
+    "category": "Travel",
+    "subcategory": "Lodging",
+    "confidence_score": "99",
+    "original_names": "CKO*HEIMALEIGA 68620REYKJAVVK           IS",
+    "match_patterns": "ckoheimaleiga68620re|cko|heimaleiga|68620reykjavvk|ckoheimaleiga"
+  },
+  {
+    "clean_name": "Buckingham Arms London",
+    "category": "Food & Dining",
+    "subcategory": "Pubs/Bars",
+    "confidence_score": "99",
+    "original_names": "BUCKINGHAM ARMS     LONDON              GB",
+    "match_patterns": "buckinghamarmslondon|buckingham|arms|london|buckinghamarms"
+  },
+  {
+    "clean_name": "Gglpay Tfl Travel Chtfl.gov.uk/cp",
+    "category": "Transportation",
+    "subcategory": "Public Transit",
+    "confidence_score": "99",
+    "original_names": "GglPay TFL TRAVEL CHTFL.GOV.UK/CP       GB",
+    "match_patterns": "gglpaytfltravelchtfl|gglpay|tfl|travel|chtfl.gov.uk/cp|gglpaytfl"
+  },
+  {
+    "clean_name": "London Tax Londontawhitstable",
+    "category": "Transportation",
+    "subcategory": "Taxi/Rideshare",
+    "confidence_score": "99",
+    "original_names": "LONDON TAX* LONDONTAWHITSTABLE          GB",
+    "match_patterns": "londontaxlondontawhi|london|tax|londontawhitstable|londontax"
+  },
+  {
+    "clean_name": "Tst-southbank Charcolondon",
+    "category": "Financial Services",
+    "subcategory": "Banking/Finance",
+    "confidence_score": "99",
+    "original_names": "TST-SOUTHBANK CHARCOLONDON              GB",
+    "match_patterns": "tstsouthbankcharcolo|tst-southbank|charcolondon|tst-southbankcharcolondon"
+  },
+  {
+    "clean_name": "Chickies & Petes Ai",
+    "category": "Food & Dining",
+    "subcategory": "Sports Bar",
+    "confidence_score": "99",
+    "original_names": "CHICKIES & PETES AI TINICUM TOWNSHIP    PA",
+    "match_patterns": "chickiespetesai|chickies|petes|chickiespetes"
+  },
+  {
+    "clean_name": "Ishkabibbles Inc",
+    "category": "Food & Dining",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "ISHKABIBBLES INC 000PHILADELPHIA        PA",
+    "match_patterns": "ishkabibblesinc|ishkabibbles|inc"
+  },
+  {
+    "clean_name": "Philadelphia Duty free",
+    "category": "Shopping",
+    "subcategory": "Duty Free",
+    "confidence_score": "99",
+    "original_names": "PHILADELPHIA DF (AW9MIAMI               FL",
+    "match_patterns": "philadelphiadfaw9mia|philadelphia|(aw9miami|philadelphia(aw9miami"
+  },
+  {
+    "clean_name": "Red Owl & Stratus",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "99",
+    "original_names": "RED OWL & STRATUS   PHILADELPHIA        PA",
+    "match_patterns": "redowlstratus|red|owl|stratus|redowl"
+  },
+  {
+    "clean_name": "Amex Clear Plus Credit",
+    "category": "Income",
+    "subcategory": "Credit Card Rewards",
+    "confidence_score": "99",
+    "original_names": "AMEX CLEAR PLUS CREDIT",
+    "match_patterns": "amexclearpluscredit|amex|clear|plus|credit|amexclear"
+  },
+  {
+    "clean_name": "Carol Stream Park Dicarol",
+    "category": "Entertainment",
+    "subcategory": "Recreation Centers",
+    "confidence_score": "99",
+    "original_names": "CAROL STREAM PARK DICAROL STREAM        IL",
+    "match_patterns": "carolstreamparkdicar|carol|stream|park|dicarol|carolstream"
+  },
+  {
+    "clean_name": "Clear Clearme.com Clearme.com",
+    "category": "Technology",
+    "subcategory": "Security Services",
+    "confidence_score": "99",
+    "original_names": "CLEAR  *CLEARME.COM CLEARME.COM         NY",
+    "match_patterns": "clearclearmecomclear|clear|clearme.com|clearclearme.com"
+  },
+  {
+    "clean_name": "Sixflags",
+    "category": "Entertainment",
+    "subcategory": "Amusement Parks",
+    "confidence_score": "99",
+    "original_names": "SIXFLAGS GAMGURNEEIL847-249-2133        IL",
+    "match_patterns": "sixflagsgamgurneeil8|sixflags|gamgurneeil847-249-2133|sixflagsgamgurneeil847-249-2133"
+  },
+  {
+    "clean_name": "Doghaus Chicago",
+    "category": "Food & Dining",
+    "subcategory": "Fast Casual",
+    "confidence_score": "99",
+    "original_names": "DOGHAUS             CHICAGO             IL",
+    "match_patterns": "doghauschicago|doghaus|chicago"
+  },
+  {
+    "clean_name": "P.f.chang's",
+    "category": "Food & Dining",
+    "subcategory": "Asian Cuisine",
+    "confidence_score": "99",
+    "original_names": "P.F.CHANG'S 7002 OLOCHICAGO             IL",
+    "match_patterns": "pfchangs|p.f.chang's"
+  },
+  {
+    "clean_name": "Parkingmeter5 877242chicago",
+    "category": "Transportation",
+    "subcategory": "Parking",
+    "confidence_score": "99",
+    "original_names": "PARKINGMETER5 877242CHICAGO             IL",
+    "match_patterns": "parkingmeter5877242c|parkingmeter5|877242chicago|parkingmeter5877242chicago"
+  },
+  {
+    "clean_name": "Tree House Tunnchicago",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "99",
+    "original_names": "TST* TREE HOUSE TUNNCHICAGO             IL",
+    "match_patterns": "treehousetunnchicago|tree|house|tunnchicago|treehouse"
+  },
+  {
+    "clean_name": "Dd/br #308537 Q35 30bartlett",
+    "category": "Food & Dining",
+    "subcategory": "Coffee Shop",
+    "confidence_score": "99",
+    "original_names": "DD/BR #308537 Q35 30BARTLETT            IL",
+    "match_patterns": "ddbr308537q3530bartl|dd/br|#308537|q35|30bartlett|dd/br#308537"
+  },
+  {
+    "clean_name": "Streamwood Oaks Golfstreamwood",
+    "category": "Entertainment",
+    "subcategory": "Golf Courses",
+    "confidence_score": "99",
+    "original_names": "STREAMWOOD OAKS GOLFSTREAMWOOD          IL",
+    "match_patterns": "streamwoodoaksgolfst|streamwood|oaks|golfstreamwood|streamwoodoaks"
+  },
+  {
+    "clean_name": "Blackwoochicago",
+    "category": "Food & Dining",
+    "subcategory": "BBQ/Smokehouse",
+    "confidence_score": "99",
+    "original_names": "AplPay TST* BLACKWOOCHICAGO             IL",
+    "match_patterns": "blackwoochicago"
+  },
+  {
+    "clean_name": "Starbucks London",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "STARBUCKS           LONDON              GB",
+    "match_patterns": "starbuckslondon|starbucks|london"
+  },
+  {
+    "clean_name": "India Foodie Lounge Bartlett",
+    "category": "Food & Dining",
+    "subcategory": "Indian Cuisine",
+    "confidence_score": "99",
+    "original_names": "INDIA FOODIE LOUNGE BARTLETT            IL",
+    "match_patterns": "indiafoodieloungebar|india|foodie|lounge|bartlett|indiafoodie"
+  },
+  {
+    "clean_name": "Kohl's Wheaton",
+    "category": "Shopping",
+    "subcategory": "Department Stores",
+    "confidence_score": "99",
+    "original_names": "KOHL'S              WHEATON             IL",
+    "match_patterns": "kohlswheaton|kohl's|wheaton|kohl'swheaton"
+  },
+  {
+    "clean_name": "Lacoste #472 Chicagoaurora",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "99",
+    "original_names": "LACOSTE #472 CHICAGOAURORA              IL",
+    "match_patterns": "lacoste472chicagoaur|lacoste|#472|chicagoaurora|lacoste#472"
+  },
+  {
+    "clean_name": "The North Face Denver",
+    "category": "Shopping",
+    "subcategory": "Outdoor/Sporting Goods",
+    "confidence_score": "99",
+    "original_names": "THE NORTH FACE      DENVER              CO",
+    "match_patterns": "northfacedenver|the|north|face|denver|thenorth"
+  },
+  {
+    "clean_name": "Joann Stores",
+    "category": "Shopping",
+    "subcategory": "Arts & Crafts",
+    "confidence_score": "99",
+    "original_names": "JOANN STORES #2048 2BLOOMINGDALE        IL",
+    "match_patterns": "joannstores|joann|stores"
+  },
+  {
+    "clean_name": "New Balance Athleticboston",
+    "category": "Shopping",
+    "subcategory": "Athletic/Footwear",
+    "confidence_score": "99",
+    "original_names": "NEW BALANCE ATHLETICBOSTON              MA",
+    "match_patterns": "newbalanceathleticbo|new|balance|athleticboston|newbalance"
+  },
+  {
+    "clean_name": "\"Oakbrook",
+    "category": " Il-hco.\"",
+    "subcategory": "Shopping",
+    "confidence_score": "Clothing/Apparel",
+    "original_names": "99",
+    "match_patterns": "\"OAKBROOK"
+  },
+  {
+    "clean_name": "Caseys",
+    "category": "Transportation",
+    "subcategory": "Gas",
+    "confidence_score": "99",
+    "original_names": "CASEYS #6518 0000065CAROL STREAM        IL",
+    "match_patterns": "caseys"
+  },
+  {
+    "clean_name": "Churro Factory",
+    "category": "Food & Dining",
+    "subcategory": "Desserts/Sweets",
+    "confidence_score": "99",
+    "original_names": "CHURRO FACTORY 0000 AURORA              IL",
+    "match_patterns": "churrofactory|churro|factory"
+  },
+  {
+    "clean_name": "Illinois Eyecare Assbloomingdale",
+    "category": "Healthcare",
+    "subcategory": "Vision/Optometry",
+    "confidence_score": "99",
+    "original_names": "ILLINOIS EYECARE ASSBLOOMINGDALE        IL",
+    "match_patterns": "illinoiseyecareassbl|illinois|eyecare|assbloomingdale|illinoiseyecare"
+  },
+  {
+    "clean_name": "Starbucks 800-782-7282",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "STARBUCKS           800-782-7282        WA",
+    "match_patterns": "starbucks8007827282|starbucks|800-782-7282|starbucks800-782-7282"
+  },
+  {
+    "clean_name": "Kong Dog(aurora) Chicago",
+    "category": "Food & Dining",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "KONG DOG(AURORA)    CHICAGO             IL",
+    "match_patterns": "kongdogaurorachicago|kong|dog(aurora)|chicago|kongdog(aurora)"
+  },
+  {
+    "clean_name": "The Beach Hutmichigan City",
+    "category": "Food & Dining",
+    "subcategory": "Cafe/Coffee Shop",
+    "confidence_score": "99",
+    "original_names": "AplPay THE BEACH HUTMichigan City       IN",
+    "match_patterns": "beachhutmichigancity|the|beach|hutmichigan|city|thebeach"
+  },
+  {
+    "clean_name": "Athena Restaurachicago",
+    "category": "Food & Dining",
+    "subcategory": "Greek Cuisine",
+    "confidence_score": "99",
+    "original_names": "TST* ATHENA RESTAURACHICAGO             IL",
+    "match_patterns": "athenarestaurachicag|athena|restaurachicago|athenarestaurachicago"
+  },
+  {
+    "clean_name": "Uic Parking Serviceschicago",
+    "category": "Transportation",
+    "subcategory": "Parking",
+    "confidence_score": "99",
+    "original_names": "UIC PARKING SERVICESCHICAGO             IL",
+    "match_patterns": "uicparkingservicesch|uic|parking|serviceschicago|uicparking"
+  },
+  {
+    "clean_name": "Uic Pavilion & Forumchicago",
+    "category": "Entertainment",
+    "subcategory": "Event Venues",
+    "confidence_score": "99",
+    "original_names": "UIC PAVILION & FORUMCHICAGO             IL",
+    "match_patterns": "uicpavilionforumchic|uic|pavilion|forumchicago|uicpavilion"
+  },
+  {
+    "clean_name": "Mcdonald's F2chicago",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "AplPay MCDONALD'S F2CHICAGO             IL",
+    "match_patterns": "mcdonaldsf2chicago|mcdonald's|f2chicago|mcdonald'sf2chicago"
+  },
+  {
+    "clean_name": "One Taco Dos Tebartlett",
+    "category": "Food & Dining",
+    "subcategory": "Mexican Cuisine",
+    "confidence_score": "99",
+    "original_names": "TST* ONE TACO DOS TEBARTLETT            IL",
+    "match_patterns": "onetacodostebartlett|one|taco|dos|tebartlett|onetaco"
+  },
+  {
+    "clean_name": "Dhc Melrose Pmelrose Park",
+    "category": "Healthcare",
+    "subcategory": "Medical Services",
+    "confidence_score": "99",
+    "original_names": "AplPay DHC MELROSE PMELROSE PARK        IL",
+    "match_patterns": "dhcmelrosepmelrosepa|dhc|melrose|pmelrose|park|dhcmelrose"
+  },
+  {
+    "clean_name": "Merlin Complete Autocarol Stream",
+    "category": "Transportation",
+    "subcategory": "Car Care/Maintenance",
+    "confidence_score": "99",
+    "original_names": "MERLIN COMPLETE AUTOCAROL STREAM        IL",
+    "match_patterns": "merlincompleteautoca|merlin|complete|autocarol|stream|merlincomplete"
+  },
+  {
+    "clean_name": "Elmhurst Ppd Mychartelmhurst",
+    "category": "Healthcare",
+    "subcategory": "Pediatric Services",
+    "confidence_score": "99",
+    "original_names": "ELMHURST PPD MYCHARTELMHURST            IL",
+    "match_patterns": "elmhurstppdmychartel|elmhurst|ppd|mychartelmhurst|elmhurstppd"
+  },
+  {
+    "clean_name": "Windsurf Mountain View",
+    "category": "Technology",
+    "subcategory": "Software/Development",
+    "confidence_score": "99",
+    "original_names": "WINDSURF            MOUNTAIN VIEW       CA",
+    "match_patterns": "windsurfmountainview|windsurf|mountain|view|windsurfmountain"
+  },
+  {
+    "clean_name": "Chipotle Mex Newport Beach",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "95",
+    "original_names": "AplPay CHIPOTLE MEX NEWPORT BEACH       CA",
+    "match_patterns": "chipotlemexnewportbe|chipotle|mex|newport|beach|chipotlemex"
+  },
+  {
+    "clean_name": "Store Hanover Park",
+    "category": "Shopping",
+    "subcategory": "General Retail",
+    "confidence_score": "99",
+    "original_names": "STORE               HANOVER PARK        IL",
+    "match_patterns": "storehanoverpark|store|hanover|park|storehanover"
+  },
+  {
+    "clean_name": "Maxlimo.com Westmont",
+    "category": "Transportation",
+    "subcategory": "Limousine Service",
+    "confidence_score": "99",
+    "original_names": "MAXLIMO.COM         WESTMONT            IL",
+    "match_patterns": "maxlimocomwestmont|maxlimo.com|westmont|maxlimo.comwestmont"
+  },
+  {
+    "clean_name": "Federales Chicago",
+    "category": "Food & Dining",
+    "subcategory": "Mexican Cuisine",
+    "confidence_score": "99",
+    "original_names": "FEDERALES           CHICAGO             IL",
+    "match_patterns": "federaleschicago|federales|chicago"
+  },
+  {
+    "clean_name": "Anita Dee Yacht Charchicago",
+    "category": "Entertainment",
+    "subcategory": "Boat Charters",
+    "confidence_score": "99",
+    "original_names": "ANITA DEE YACHT CHARCHICAGO             IL",
+    "match_patterns": "anitadeeyachtcharchi|anita|dee|yacht|charchicago|anitadee"
+  },
+  {
+    "clean_name": "Wheaton North Falconwheaton",
+    "category": "Education",
+    "subcategory": "School Activities",
+    "confidence_score": "99",
+    "original_names": "WHEATON NORTH FALCONWheaton             IL",
+    "match_patterns": "wheatonnorthfalconwh|wheaton|north|falconwheaton|wheatonnorth"
+  },
+  {
+    "clean_name": "Best Buy Bloomingdale",
+    "category": "Technology",
+    "subcategory": "Electronics",
+    "confidence_score": "95",
+    "original_names": "BEST BUY            BLOOMINGDALE        IL",
+    "match_patterns": "bestbuybloomingdale|best|buy|bloomingdale|bestbuy"
+  },
+  {
+    "clean_name": "Bright Light Medical217-2474359",
+    "category": "Healthcare",
+    "subcategory": "Medical Imaging",
+    "confidence_score": "99",
+    "original_names": "BRIGHT LIGHT MEDICAL217-2474359         IL",
+    "match_patterns": "brightlightmedical21|bright|light|medical217-2474359|brightlight"
+  },
+  {
+    "clean_name": "Www.perplexity.ai San Francisco",
+    "category": "Technology",
+    "subcategory": "AI/Software",
+    "confidence_score": "99",
+    "original_names": "WWW.PERPLEXITY.AI   SAN FRANCISCO       CA",
+    "match_patterns": "wwwperplexityaisanfr|www.perplexity.ai|san|francisco|www.perplexity.aisan"
+  },
+  {
+    "clean_name": "Accutax Inc Schaumburg",
+    "category": "Financial Services",
+    "subcategory": "Tax Services",
+    "confidence_score": "99",
+    "original_names": "ACCUTAX INC         Schaumburg          IL",
+    "match_patterns": "accutaxincschaumburg|accutax|inc|schaumburg|accutaxinc"
+  },
+  {
+    "clean_name": "America's Best # 547bloomingdale",
+    "category": "Healthcare",
+    "subcategory": "Vision/Optometry",
+    "confidence_score": "99",
+    "original_names": "AMERICA'S BEST # 547BLOOMINGDALE        IL",
+    "match_patterns": "americasbest547bloom|america's|best|547bloomingdale|america'sbest"
+  },
+  {
+    "clean_name": "2nd Street Lichicago",
+    "category": "Shopping",
+    "subcategory": "Secondhand/Consignment",
+    "confidence_score": "99",
+    "original_names": "AplPay 2ND STREET LICHICAGO             IL",
+    "match_patterns": "2ndstreetlichicago|2nd|street|lichicago|2ndstreet"
+  },
+  {
+    "clean_name": "Google One G.co/helppay#",
+    "category": "Technology",
+    "subcategory": "Cloud Storage",
+    "confidence_score": "99",
+    "original_names": "GOOGLE *GOOGLE ONE   G.CO/HELPPAY#      CA",
+    "match_patterns": "googleonegcohelppay|google|one|g.co/helppay#|googleone"
+  },
+  {
+    "clean_name": "Trugreen Lockbox 800-878-4733",
+    "category": "Home Services",
+    "subcategory": "Lawn Care",
+    "confidence_score": "99",
+    "original_names": "TRUGREEN LOCKBOX    800-878-4733        TN",
+    "match_patterns": "trugreenlockbox80087|trugreen|lockbox|800-878-4733|trugreenlockbox"
+  },
+  {
+    "clean_name": "7103413 - Distillerymississauga",
+    "category": "Food & Dining",
+    "subcategory": "Brewery/Distillery",
+    "confidence_score": "99",
+    "original_names": "7103413 - DISTILLERYMISSISSAUGA",
+    "match_patterns": "7103413distillerymis|7103413|distillerymississauga|7103413distillerymississauga"
+  },
+  {
+    "clean_name": "\"Adidas America",
+    "category": " Inc Aurora\"",
+    "subcategory": "Shopping",
+    "confidence_score": "Athletic/Footwear",
+    "original_names": "99",
+    "match_patterns": "\"ADIDAS AMERICA"
+  },
+  {
+    "clean_name": "Aeropostale Aurora",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "99",
+    "original_names": "AEROPOSTALE         AURORA              IL",
+    "match_patterns": "aeropostaleaurora|aeropostale|aurora"
+  },
+  {
+    "clean_name": "Jack Astor's Scarborscarborough",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "99",
+    "original_names": "JACK ASTOR'S SCARBORSCARBOROUGH",
+    "match_patterns": "jackastorsscarborsca|jack|astor's|scarborscarborough|jackastor's"
+  },
+  {
+    "clean_name": "Scaddabush Scarborouscarborough",
+    "category": "Food & Dining",
+    "subcategory": "Italian Cuisine",
+    "confidence_score": "99",
+    "original_names": "SCADDABUSH SCARBOROUSCARBOROUGH",
+    "match_patterns": "scaddabushscarborous|scaddabush|scarborouscarborough|scaddabushscarborouscarborough"
+  },
+  {
+    "clean_name": "China Palace 2053564brampton",
+    "category": "Food & Dining",
+    "subcategory": "Chinese Cuisine",
+    "confidence_score": "99",
+    "original_names": "CHINA PALACE 2053564BRAMPTON",
+    "match_patterns": "chinapalace2053564br|china|palace|2053564brampton|chinapalace"
+  },
+  {
+    "clean_name": "Duty Free by Nuance",
+    "category": "Shopping",
+    "subcategory": "Duty Free",
+    "confidence_score": "99",
+    "original_names": "DUTY FREE BY NUANCE WOOD DALE           IL",
+    "match_patterns": "dutyfreenuance|duty|free|nuance|dutyfree"
+  },
+  {
+    "clean_name": "Quest Diagnostics 800-888-8333",
+    "category": "Healthcare",
+    "subcategory": "Medical Testing",
+    "confidence_score": "99",
+    "original_names": "QUEST DIAGNOSTICS   800-888-8333        IL",
+    "match_patterns": "questdiagnostics8008|quest|diagnostics|800-888-8333|questdiagnostics"
+  },
+  {
+    "clean_name": "Online Payment - Thank",
+    "category": "Financial Services",
+    "subcategory": "Payment Processing",
+    "confidence_score": "99",
+    "original_names": "ONLINE PAYMENT - THANK YOU",
+    "match_patterns": "onlinepaymentthank|online|payment|thank|onlinepayment"
+  },
+  {
+    "clean_name": "A2b Indian Veg Restawarrenville",
+    "category": "Food & Dining",
+    "subcategory": "Indian Cuisine",
+    "confidence_score": "99",
+    "original_names": "A2B INDIAN VEG RESTAWARRENVILLE         IL",
+    "match_patterns": "a2bindianvegrestawar|a2b|indian|veg|restawarrenville|a2bindian"
+  },
+  {
+    "clean_name": "Popeyes Chickbloomingdale",
+    "category": "Food & Dining",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "AplPay POPEYES CHICKBLOOMINGDALE        IL",
+    "match_patterns": "popeyeschickblooming|popeyes|chickbloomingdale|popeyeschickbloomingdale"
+  },
+  {
+    "clean_name": "Kohl's Aurora",
+    "category": "Shopping",
+    "subcategory": "Department Store",
+    "confidence_score": "99",
+    "original_names": "KOHL'S              AURORA              IL",
+    "match_patterns": "kohlsaurora|kohl's|aurora|kohl'saurora"
+  },
+  {
+    "clean_name": "Kohl's Bloomingdale",
+    "category": "Shopping",
+    "subcategory": "Department Store",
+    "confidence_score": "99",
+    "original_names": "KOHL'S              BLOOMINGDALE        IL",
+    "match_patterns": "kohlsbloomingdale|kohl's|bloomingdale|kohl'sbloomingdale"
+  },
+  {
+    "clean_name": "Dufry Shops Colombo Seeduwa",
+    "category": "Travel",
+    "subcategory": "Duty Free Shop",
+    "confidence_score": "99",
+    "original_names": "DUFRY SHOPS COLOMBO SEEDUWA             LK",
+    "match_patterns": "dufryshopscolombosee|dufry|shops|colombo|seeduwa|dufryshops"
+  },
+  {
+    "clean_name": "Auntie Anne's Pretzeschaumburg",
+    "category": "Food & Dining",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "AUNTIE ANNE'S PRETZESCHAUMBURG          IL",
+    "match_patterns": "auntieannespretzesch|auntie|anne's|pretzeschaumburg|auntieanne's"
+  },
+  {
+    "clean_name": "Falafill 5 Woodfieldschaumburg",
+    "category": "Food & Dining",
+    "subcategory": "Mediterranean",
+    "confidence_score": "99",
+    "original_names": "FALAFILL 5 WOODFIELDSCHAUMBURG          IL",
+    "match_patterns": "falafill5woodfieldsc|falafill|woodfieldschaumburg|falafillwoodfieldschaumburg"
+  },
+  {
+    "clean_name": "Hollister",
+    "category": "Shopping",
+    "subcategory": "Clothing/Apparel",
+    "confidence_score": "99",
+    "original_names": "HOLLISTER #0127 0000SCHAUMBURG          IL",
+    "match_patterns": "hollister"
+  },
+  {
+    "clean_name": "Macys Woodfield",
+    "category": "Shopping",
+    "subcategory": "Department Store",
+    "confidence_score": "99",
+    "original_names": "MACYS  WOODFIELD 000SCHAUMBURG          IL",
+    "match_patterns": "macyswoodfield|macys|woodfield"
+  },
+  {
+    "clean_name": "Mtrpl Dep Inr Mumbai",
+    "category": "Transportation",
+    "subcategory": "Train/Metro Station",
+    "confidence_score": "99",
+    "original_names": "MTRPL DEP INR       MUMBAI              MA",
+    "match_patterns": "mtrpldepinrmumbai|mtrpl|dep|inr|mumbai|mtrpldep"
+  },
+  {
+    "clean_name": "Learn Speak G.co/helppay#",
+    "category": "Technology",
+    "subcategory": "Software/Apps",
+    "confidence_score": "99",
+    "original_names": "GOOGLE *LEARN SPEAK  G.CO/HELPPAY#      CA",
+    "match_patterns": "learnspeakgcohelppay|learn|speak|g.co/helppay#|learnspeak"
+  },
+  {
+    "clean_name": "Ord Hub 51 Ord",
+    "category": "Food & Dining",
+    "subcategory": "Airport Restaurant",
+    "confidence_score": "99",
+    "original_names": "ORD HUB 51 ORD HUB 5CHICAGO             IL",
+    "match_patterns": "ordhub51ord|ord|hub|ordhub"
+  },
+  {
+    "clean_name": "Uncle Stus Smoke &",
+    "category": "Shopping",
+    "subcategory": "Tobacco/Vape Shop",
+    "confidence_score": "99",
+    "original_names": "UNCLE STUS SMOKE & VCAROL STREAM        IL",
+    "match_patterns": "unclestussmoke|uncle|stus|smoke|unclestus"
+  },
+  {
+    "clean_name": "American Taxi Dispatcarol Stream",
+    "category": "Transportation",
+    "subcategory": "Taxi/Cab Service",
+    "confidence_score": "99",
+    "original_names": "AMERICAN TAXI DISPATCarol Stream        IL",
+    "match_patterns": "americantaxidispatca|american|taxi|dispatcarol|stream|americantaxi"
+  },
+  {
+    "clean_name": "Praca A Sao Paulo",
+    "category": "Food & Dining",
+    "subcategory": "Food Court",
+    "confidence_score": "99",
+    "original_names": "PRACA A             SAO PAULO           SP",
+    "match_patterns": "pracaasaopaulo|praca|sao|paulo|pracasao"
+  },
+  {
+    "clean_name": "Sao Paulo Airport Guarulhos",
+    "category": "Travel",
+    "subcategory": "Duty Free Shop",
+    "confidence_score": "99",
+    "original_names": "SAO PAULO AIRPORT   GUARULHOS",
+    "match_patterns": "saopauloairportguaru|sao|paulo|airport|guarulhos|saopaulo"
+  },
+  {
+    "clean_name": "Omada Bar E Restaurasao",
+    "category": "Food & Dining",
+    "subcategory": "Bar/Pub",
+    "confidence_score": "99",
+    "original_names": "OMADA BAR E RESTAURASAO PAULO",
+    "match_patterns": "omadabarerestaurasao|omada|bar|restaurasao|omadabar"
+  },
+  {
+    "clean_name": "Zahra Spa E Estet",
+    "category": "Personal Care",
+    "subcategory": "Spa/Beauty",
+    "confidence_score": "99",
+    "original_names": "ZAHRA SPA E ESTET   SAO PAULO",
+    "match_patterns": "zahraspaeestet|zahra|spa|estet|zahraspa"
+  },
+  {
+    "clean_name": "Chico Hamburger Sao Paulo",
+    "category": "Food & Dining",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "CHICO HAMBURGER     SAO PAULO           SP",
+    "match_patterns": "chicohamburgersaopau|chico|hamburger|sao|paulo|chicohamburger"
+  },
+  {
+    "clean_name": "Kuldeep Singh Aulakhsao Paulo",
+    "category": "Technology",
+    "subcategory": "Electronics Repair",
+    "confidence_score": "99",
+    "original_names": "KULDEEP SINGH AULAKHSAO PAULO           SP",
+    "match_patterns": "kuldeepsinghaulakhsa|kuldeep|singh|aulakhsao|paulo|kuldeepsingh"
+  },
+  {
+    "clean_name": "Mp Caldoaquario Osasco",
+    "category": "Shopping",
+    "subcategory": "Pet Store",
+    "confidence_score": "99",
+    "original_names": "MP *CALDOAQUARIO    OSASCO",
+    "match_patterns": "mpcaldoaquarioosasco|caldoaquario|osasco|caldoaquarioosasco"
+  },
+  {
+    "clean_name": "Bar Lanch Nobrega E",
+    "category": "Food & Dining",
+    "subcategory": "Bar/Pub",
+    "confidence_score": "99",
+    "original_names": "BAR LANCH NOBREGA E SAO PAULO           SP",
+    "match_patterns": "barlanchnobregae|bar|lanch|nobrega|barlanch"
+  },
+  {
+    "clean_name": "Bhbaredanceteria Sao Paulo",
+    "category": "Entertainment",
+    "subcategory": "Nightclub",
+    "confidence_score": "99",
+    "original_names": "Bhbaredanceteria    SAO PAULO",
+    "match_patterns": "bhbaredanceteriasaop|bhbaredanceteria|sao|paulo|bhbaredanceteriasao"
+  },
+  {
+    "clean_name": "Linkedinpre 9784653lnkd.in/bill",
+    "category": "Technology",
+    "subcategory": "Software/Apps",
+    "confidence_score": "99",
+    "original_names": "LINKEDINPRE *9784653LNKD.IN/BILL        CA",
+    "match_patterns": "linkedinpre9784653ln|linkedinpre|9784653lnkd.in/bill|linkedinpre9784653lnkd.in/bill"
+  },
+  {
+    "clean_name": "Blem Ibirapuera Sao Paulo",
+    "category": "Food & Dining",
+    "subcategory": "Bakery/Cafe",
+    "confidence_score": "99",
+    "original_names": "BLEM IBIRAPUERA     SAO PAULO           SP",
+    "match_patterns": "blemibirapuerasaopau|blem|ibirapuera|sao|paulo|blemibirapuera"
+  },
+  {
+    "clean_name": "Maxima Administracaosao Paulo",
+    "category": "Financial Services",
+    "subcategory": "Property Management",
+    "confidence_score": "99",
+    "original_names": "MAXIMA ADMINISTRACAOSAO PAULO",
+    "match_patterns": "maximaadministracaos|maxima|administracaosao|paulo|maximaadministracaosao"
+  },
+  {
+    "clean_name": "Oxxo Ibira Mall Sao",
+    "category": "Shopping",
+    "subcategory": "Convenience Store",
+    "confidence_score": "99",
+    "original_names": "OXXO IBIRA MALL     SAO PAULO",
+    "match_patterns": "oxxoibiramallsao|oxxo|ibira|mall|sao|oxxoibira"
+  },
+  {
+    "clean_name": "703 - Duty Free",
+    "category": "Travel",
+    "subcategory": "Duty Free Shop",
+    "confidence_score": "99",
+    "original_names": "703 - DUTY FREE AMERMIAMI               FL",
+    "match_patterns": "703dutyfree|703|duty|free|703duty"
+  },
+  {
+    "clean_name": "Manchu Wok Hk Ord",
+    "category": "Food & Dining",
+    "subcategory": "Fast Food",
+    "confidence_score": "99",
+    "original_names": "MANCHU WOK HK ORD   CHICAGO             IL",
+    "match_patterns": "manchuwokhkord|manchu|wok|ord|manchuwok"
+  },
+  {
+    "clean_name": "Rush Street T3m-h1 Bchicago",
+    "category": "Food & Dining",
+    "subcategory": "Airport Restaurant",
+    "confidence_score": "99",
+    "original_names": "RUSH STREET T3M-H1 BCHICAGO             IL",
+    "match_patterns": "rushstreett3mh1bchic|rush|street|t3m-h1|bchicago|rushstreet"
+  },
+  {
+    "clean_name": "Sherwin Williams Carol Stream",
+    "category": "Shopping",
+    "subcategory": "Paint/Hardware",
+    "confidence_score": "99",
+    "original_names": "SHERWIN WILLIAMS    CAROL STREAM        IL",
+    "match_patterns": "sherwinwilliamscarol|sherwin|williams|carol|stream|sherwinwilliams"
+  },
+  {
+    "clean_name": "Audible Audible.com",
+    "category": "Technology",
+    "subcategory": "Software/Apps",
+    "confidence_score": "99",
+    "original_names": "Audible             audible.com         NJ",
+    "match_patterns": "audibleaudiblecom|audible|audible.com|audibleaudible.com"
+  },
+  {
+    "clean_name": "The Olive Garden Bloomingdale",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "98",
+    "original_names": "THE OLIVE GARDEN    BLOOMINGDALE        IL",
+    "match_patterns": "olivegardenbloomingd|the|olive|garden|bloomingdale|theolive"
+  },
+  {
+    "clean_name": "Floor & Decor Lombard",
+    "category": "Shopping",
+    "subcategory": "Home Improvement",
+    "confidence_score": "99",
+    "original_names": "FLOOR & DECOR       LOMBARD             IL",
+    "match_patterns": "floordecorlombard|floor|decor|lombard|floordecor"
+  },
+  {
+    "clean_name": "Menards Glendale Heiglendale Heig",
+    "category": "Shopping",
+    "subcategory": "Home Improvement",
+    "confidence_score": "99",
+    "original_names": "MENARDS GLENDALE HEIGLENDALE HEIG       IL",
+    "match_patterns": "menardsglendaleheigl|menards|glendale|heiglendale|heig|menardsglendale"
+  },
+  {
+    "clean_name": "Credit For Benefit Err",
+    "category": "Financial Services",
+    "subcategory": "Credit Card Adjustment",
+    "confidence_score": "99",
+    "original_names": "Credit for Benefit err",
+    "match_patterns": "creditforbenefiterr|credit|for|benefit|err|creditfor"
+  },
+  {
+    "clean_name": "Vcn Cookcodorcitatiochicago",
+    "category": "Technology",
+    "subcategory": "Software/Apps",
+    "confidence_score": "99",
+    "original_names": "VCN*COOKCODORCITATIOCHICAGO             IL",
+    "match_patterns": "vcncookcodorcitatioc|vcn|cookcodorcitatiochicago|vcncookcodorcitatiochicago"
+  },
+  {
+    "clean_name": "Binny's Beverage Depbloomingdale",
+    "category": "Shopping",
+    "subcategory": "Liquor Store",
+    "confidence_score": "99",
+    "original_names": "BINNY'S BEVERAGE DEPBLOOMINGDALE        IL",
+    "match_patterns": "binnysbeveragedepblo|binny's|beverage|depbloomingdale|binny'sbeverage"
+  },
+  {
+    "clean_name": "Ipanic Escaperoom St. Charles",
+    "category": "Entertainment",
+    "subcategory": "Escape Room",
+    "confidence_score": "99",
+    "original_names": "IPANIC ESCAPEROOM   St. Charles         IL",
+    "match_patterns": "ipanicescaperoomstch|ipanic|escaperoom|st.|charles|ipanicescaperoom"
+  },
+  {
+    "clean_name": "Olive Garden 0021457saint Charles",
+    "category": "Food & Dining",
+    "subcategory": "Restaurants",
+    "confidence_score": "98",
+    "original_names": "OLIVE GARDEN 0021457SAINT CHARLES       IL",
+    "match_patterns": "olivegarden0021457sa|olive|garden|0021457saint|charles|olivegarden"
+  }
+]

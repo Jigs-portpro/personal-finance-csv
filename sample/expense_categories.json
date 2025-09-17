@@ -1,0 +1,498 @@
+[
+  {
+    "Category": "Food & Dining",
+    "Subcategory": "Groceries"
+  },
+  {
+    "Category": "Food & Dining",
+    "Subcategory": "Restaurants"
+  },
+  {
+    "Category": "Food & Dining",
+    "Subcategory": "Fast Food"
+  },
+  {
+    "Category": "Food & Dining",
+    "Subcategory": "Coffee/Cafe"
+  },
+  {
+    "Category": "Food & Dining",
+    "Subcategory": "Bars/Alcohol"
+  },
+  {
+    "Category": "Food & Dining",
+    "Subcategory": "Food Delivery"
+  },
+  {
+    "Category": "Food & Dining",
+    "Subcategory": "Meal Kits"
+  },
+  {
+    "Category": "Food & Dining",
+    "Subcategory": "Catering"
+  },
+  {
+    "Category": "Food & Dining",
+    "Subcategory": "Other Food"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Gas/Fuel"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Car Payment"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Car Insurance"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Car Maintenance/Repair"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Registration/DMV"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Parking"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Tolls"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Public Transit"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Rideshare/Taxi"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Car Rental"
+  },
+  {
+    "Category": "Transportation",
+    "Subcategory": "Other Transportation"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Electricity"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Gas/Heating"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Water/Sewer"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Internet"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Phone/Mobile"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Cable/Streaming"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Trash/Recycling"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "HOA Fees"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Property Tax"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Home Insurance"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Life Insurance"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Auto Insurance Payment"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Credit Card Payment"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Loan Payment"
+  },
+  {
+    "Category": "Bills & Utilities",
+    "Subcategory": "Other Utilities"
+  },
+  {
+    "Category": "Housing",
+    "Subcategory": "Rent/Mortgage"
+  },
+  {
+    "Category": "Housing",
+    "Subcategory": "Home Maintenance"
+  },
+  {
+    "Category": "Housing",
+    "Subcategory": "Home Improvement"
+  },
+  {
+    "Category": "Housing",
+    "Subcategory": "Furniture"
+  },
+  {
+    "Category": "Housing",
+    "Subcategory": "Home Supplies"
+  },
+  {
+    "Category": "Housing",
+    "Subcategory": "Garden/Lawn"
+  },
+  {
+    "Category": "Housing",
+    "Subcategory": "Security System"
+  },
+  {
+    "Category": "Housing",
+    "Subcategory": "Other Housing"
+  },
+  {
+    "Category": "Shopping",
+    "Subcategory": "Clothing"
+  },
+  {
+    "Category": "Shopping",
+    "Subcategory": "Electronics"
+  },
+  {
+    "Category": "Shopping",
+    "Subcategory": "Home Goods"
+  },
+  {
+    "Category": "Shopping",
+    "Subcategory": "Personal Items"
+  },
+  {
+    "Category": "Shopping",
+    "Subcategory": "Gifts"
+  },
+  {
+    "Category": "Shopping",
+    "Subcategory": "Books/Media"
+  },
+  {
+    "Category": "Shopping",
+    "Subcategory": "Sporting Goods"
+  },
+  {
+    "Category": "Shopping",
+    "Subcategory": "Toys/Games"
+  },
+  {
+    "Category": "Shopping",
+    "Subcategory": "Office Supplies"
+  },
+  {
+    "Category": "Shopping",
+    "Subcategory": "Other Shopping"
+  },
+  {
+    "Category": "Healthcare",
+    "Subcategory": "Doctor Visits"
+  },
+  {
+    "Category": "Healthcare",
+    "Subcategory": "Dentist"
+  },
+  {
+    "Category": "Healthcare",
+    "Subcategory": "Prescription Drugs"
+  },
+  {
+    "Category": "Healthcare",
+    "Subcategory": "Health Insurance"
+  },
+  {
+    "Category": "Healthcare",
+    "Subcategory": "Medical Equipment"
+  },
+  {
+    "Category": "Healthcare",
+    "Subcategory": "Vision Care"
+  },
+  {
+    "Category": "Healthcare",
+    "Subcategory": "Mental Health"
+  },
+  {
+    "Category": "Healthcare",
+    "Subcategory": "Alternative Medicine"
+  },
+  {
+    "Category": "Healthcare",
+    "Subcategory": "Other Healthcare"
+  },
+  {
+    "Category": "Entertainment",
+    "Subcategory": "Movies/Theater"
+  },
+  {
+    "Category": "Entertainment",
+    "Subcategory": "Concerts/Events"
+  },
+  {
+    "Category": "Entertainment",
+    "Subcategory": "Sports Events"
+  },
+  {
+    "Category": "Entertainment",
+    "Subcategory": "Gaming"
+  },
+  {
+    "Category": "Entertainment",
+    "Subcategory": "Hobbies"
+  },
+  {
+    "Category": "Entertainment",
+    "Subcategory": "Books/Media"
+  },
+  {
+    "Category": "Entertainment",
+    "Subcategory": "Subscriptions"
+  },
+  {
+    "Category": "Entertainment",
+    "Subcategory": "Other Entertainment"
+  },
+  {
+    "Category": "Travel",
+    "Subcategory": "Flights"
+  },
+  {
+    "Category": "Travel",
+    "Subcategory": "Hotels"
+  },
+  {
+    "Category": "Travel",
+    "Subcategory": "Car Rental"
+  },
+  {
+    "Category": "Travel",
+    "Subcategory": "Vacation Expenses"
+  },
+  {
+    "Category": "Travel",
+    "Subcategory": "Business Travel"
+  },
+  {
+    "Category": "Travel",
+    "Subcategory": "Other Travel"
+  },
+  {
+    "Category": "Personal Care",
+    "Subcategory": "Haircare"
+  },
+  {
+    "Category": "Personal Care",
+    "Subcategory": "Skincare/Beauty"
+  },
+  {
+    "Category": "Personal Care",
+    "Subcategory": "Gym/Fitness"
+  },
+  {
+    "Category": "Personal Care",
+    "Subcategory": "Spa/Massage"
+  },
+  {
+    "Category": "Personal Care",
+    "Subcategory": "Other Personal Care"
+  },
+  {
+    "Category": "Education",
+    "Subcategory": "Tuition"
+  },
+  {
+    "Category": "Education",
+    "Subcategory": "Books/Supplies"
+  },
+  {
+    "Category": "Education",
+    "Subcategory": "Online Courses"
+  },
+  {
+    "Category": "Education",
+    "Subcategory": "Training/Certification"
+  },
+  {
+    "Category": "Education",
+    "Subcategory": "Other Education"
+  },
+  {
+    "Category": "Technology",
+    "Subcategory": "Software/Apps"
+  },
+  {
+    "Category": "Technology",
+    "Subcategory": "Hardware"
+  },
+  {
+    "Category": "Technology",
+    "Subcategory": "Cloud Services"
+  },
+  {
+    "Category": "Technology",
+    "Subcategory": "Domain/Hosting"
+  },
+  {
+    "Category": "Technology",
+    "Subcategory": "Other Technology"
+  },
+  {
+    "Category": "Financial Services",
+    "Subcategory": "Bank Fees"
+  },
+  {
+    "Category": "Financial Services",
+    "Subcategory": "Investment Fees"
+  },
+  {
+    "Category": "Financial Services",
+    "Subcategory": "Tax Preparation"
+  },
+  {
+    "Category": "Financial Services",
+    "Subcategory": "Financial Advisor"
+  },
+  {
+    "Category": "Financial Services",
+    "Subcategory": "Legal Services"
+  },
+  {
+    "Category": "Financial Services",
+    "Subcategory": "Other Financial"
+  },
+  {
+    "Category": "Business Expenses",
+    "Subcategory": "Office Supplies"
+  },
+  {
+    "Category": "Business Expenses",
+    "Subcategory": "Equipment"
+  },
+  {
+    "Category": "Business Expenses",
+    "Subcategory": "Marketing"
+  },
+  {
+    "Category": "Business Expenses",
+    "Subcategory": "Business Meals"
+  },
+  {
+    "Category": "Business Expenses",
+    "Subcategory": "Professional Services"
+  },
+  {
+    "Category": "Business Expenses",
+    "Subcategory": "Business Insurance"
+  },
+  {
+    "Category": "Business Expenses",
+    "Subcategory": "Other Business"
+  },
+  {
+    "Category": "Transfers",
+    "Subcategory": "Internal Transfer"
+  },
+  {
+    "Category": "Transfers",
+    "Subcategory": "P2P Payment Sent"
+  },
+  {
+    "Category": "Transfers",
+    "Subcategory": "P2P Payment Received"
+  },
+  {
+    "Category": "Transfers",
+    "Subcategory": "ATM/Cash Withdrawal"
+  },
+  {
+    "Category": "Transfers",
+    "Subcategory": "Investment Transfer"
+  },
+  {
+    "Category": "Transfers",
+    "Subcategory": "Savings Transfer"
+  },
+  {
+    "Category": "Transfers",
+    "Subcategory": "Credit Card Payment"
+  },
+  {
+    "Category": "Transfers",
+    "Subcategory": "Loan Payment"
+  },
+  {
+    "Category": "Transfers",
+    "Subcategory": "Other Transfer"
+  },
+  {
+    "Category": "Taxes",
+    "Subcategory": "Federal Income Tax"
+  },
+  {
+    "Category": "Taxes",
+    "Subcategory": "State Income Tax"
+  },
+  {
+    "Category": "Taxes",
+    "Subcategory": "Property Tax"
+  },
+  {
+    "Category": "Taxes",
+    "Subcategory": "Sales Tax"
+  },
+  {
+    "Category": "Taxes",
+    "Subcategory": "Other Tax"
+  },
+  {
+    "Category": "Charitable",
+    "Subcategory": "Religious Donations"
+  },
+  {
+    "Category": "Charitable",
+    "Subcategory": "Charity Donations"
+  },
+  {
+    "Category": "Charitable",
+    "Subcategory": "Political Contributions"
+  },
+  {
+    "Category": "Charitable",
+    "Subcategory": "Other Giving"
+  },
+  {
+    "Category": "Other",
+    "Subcategory": "Miscellaneous"
+  },
+  {
+    "Category": "Other",
+    "Subcategory": "Uncategorized"
+  }
+]

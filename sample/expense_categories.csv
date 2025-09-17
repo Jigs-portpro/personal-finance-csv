@@ -1,0 +1,125 @@
+Category,Subcategory
+Food & Dining,Groceries
+Food & Dining,Restaurants
+Food & Dining,Fast Food
+Food & Dining,Coffee/Cafe
+Food & Dining,Bars/Alcohol
+Food & Dining,Food Delivery
+Food & Dining,Meal Kits
+Food & Dining,Catering
+Food & Dining,Other Food
+Transportation,Gas/Fuel
+Transportation,Car Payment
+Transportation,Car Insurance
+Transportation,Car Maintenance/Repair
+Transportation,Registration/DMV
+Transportation,Parking
+Transportation,Tolls
+Transportation,Public Transit
+Transportation,Rideshare/Taxi
+Transportation,Car Rental
+Transportation,Other Transportation
+Bills & Utilities,Electricity
+Bills & Utilities,Gas/Heating
+Bills & Utilities,Water/Sewer
+Bills & Utilities,Internet
+Bills & Utilities,Phone/Mobile
+Bills & Utilities,Cable/Streaming
+Bills & Utilities,Trash/Recycling
+Bills & Utilities,HOA Fees
+Bills & Utilities,Property Tax
+Bills & Utilities,Home Insurance
+Bills & Utilities,Life Insurance
+Bills & Utilities,Auto Insurance Payment
+Bills & Utilities,Credit Card Payment
+Bills & Utilities,Loan Payment
+Bills & Utilities,Other Utilities
+Housing,Rent/Mortgage
+Housing,Home Maintenance
+Housing,Home Improvement
+Housing,Furniture
+Housing,Home Supplies
+Housing,Garden/Lawn
+Housing,Security System
+Housing,Other Housing
+Shopping,Clothing
+Shopping,Electronics
+Shopping,Home Goods
+Shopping,Personal Items
+Shopping,Gifts
+Shopping,Books/Media
+Shopping,Sporting Goods
+Shopping,Toys/Games
+Shopping,Office Supplies
+Shopping,Other Shopping
+Healthcare,Doctor Visits
+Healthcare,Dentist
+Healthcare,Prescription Drugs
+Healthcare,Health Insurance
+Healthcare,Medical Equipment
+Healthcare,Vision Care
+Healthcare,Mental Health
+Healthcare,Alternative Medicine
+Healthcare,Other Healthcare
+Entertainment,Movies/Theater
+Entertainment,Concerts/Events
+Entertainment,Sports Events
+Entertainment,Gaming
+Entertainment,Hobbies
+Entertainment,Books/Media
+Entertainment,Subscriptions
+Entertainment,Other Entertainment
+Travel,Flights
+Travel,Hotels
+Travel,Car Rental
+Travel,Vacation Expenses
+Travel,Business Travel
+Travel,Other Travel
+Personal Care,Haircare
+Personal Care,Skincare/Beauty
+Personal Care,Gym/Fitness
+Personal Care,Spa/Massage
+Personal Care,Other Personal Care
+Education,Tuition
+Education,Books/Supplies
+Education,Online Courses
+Education,Training/Certification
+Education,Other Education
+Technology,Software/Apps
+Technology,Hardware
+Technology,Cloud Services
+Technology,Domain/Hosting
+Technology,Other Technology
+Financial Services,Bank Fees
+Financial Services,Investment Fees
+Financial Services,Tax Preparation
+Financial Services,Financial Advisor
+Financial Services,Legal Services
+Financial Services,Other Financial
+Business Expenses,Office Supplies
+Business Expenses,Equipment
+Business Expenses,Marketing
+Business Expenses,Business Meals
+Business Expenses,Professional Services
+Business Expenses,Business Insurance
+Business Expenses,Other Business
+Transfers,Internal Transfer
+Transfers,P2P Payment Sent
+Transfers,P2P Payment Received
+Transfers,ATM/Cash Withdrawal
+Transfers,Investment Transfer
+Transfers,Savings Transfer
+Transfers,Credit Card Payment
+Transfers,Loan Payment
+Transfers,Other Transfer
+Taxes,Federal Income Tax
+Taxes,State Income Tax
+Taxes,Property Tax
+Taxes,Sales Tax
+Taxes,Other Tax
+Charitable,Religious Donations
+Charitable,Charity Donations
+Charitable,Political Contributions
+Charitable,Other Giving
+Other,Miscellaneous
+Other,Uncategorized
