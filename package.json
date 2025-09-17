@@ -19,7 +19,17 @@
   "devDependencies": {
     "concurrently": "^8.2.2"
   },
-  "keywords": ["finance", "csv", "categorization", "monorepo"],
+  "keywords": [
+    "finance",
+    "csv",
+    "categorization",
+    "monorepo"
+  ],
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "csv-parser": "^3.2.0",
+    "csv-stringify": "^6.6.0",
+    "uuid": "^13.0.0"
+  }
 }

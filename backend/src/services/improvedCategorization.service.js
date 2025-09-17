@@ -3,6 +3,8 @@ import { v4 as uuidv4 } from 'uuid';
 import Merchant from '../models/merchant.model.js';
 import Transaction from '../models/transaction.model.js';
 import openaiService from '../utils/openai.js';
+import merchantVerificationService from './merchantVerification.service.js';
+import merchantReviewQueueService from './merchantReviewQueue.service.js';
 import { CATEGORIES, GOVERNMENT_PATTERNS, isValidCategory, isValidSubcategory, getDefaultSubcategory, isIncomeCategory } from '../config/categories.js';
 
 class ImprovedCategorizationService {
@@ -463,24 +465,74 @@ Return ONLY a JSON object with this exact format:
   async findExistingMerchant(description) {
     try {
       await this.refreshMerchantCache();
-      
+
       const cleanDesc = this.cleanDescription(description);
       let bestMatch = null;
       let bestScore = 0;
+      let matchField = '';
 
       for (const merchant of this.merchantCache.values()) {
-        const similarity = stringSimilarity.compareTwoStrings(
+        // 1. Check clean_name (primary field)
+        const cleanNameSimilarity = stringSimilarity.compareTwoStrings(
           cleanDesc.toLowerCase(),
           merchant.clean_name.toLowerCase()
         );
 
-        if (similarity > bestScore && similarity >= this.fuzzyMatchThreshold) {
-          bestScore = similarity;
+        if (cleanNameSimilarity > bestScore && cleanNameSimilarity >= this.fuzzyMatchThreshold) {
+          bestScore = cleanNameSimilarity;
+          matchField = 'clean_name';
           bestMatch = {
             ...merchant,
-            confidence: Math.round(similarity * 100)
+            confidence: Math.round(cleanNameSimilarity * 100),
+            match_field: matchField
           };
         }
+
+        // 2. Check original_names array (raw variations)
+        if (merchant.original_names && merchant.original_names.length > 0) {
+          for (const originalName of merchant.original_names) {
+            const originalSimilarity = stringSimilarity.compareTwoStrings(
+              cleanDesc.toLowerCase(),
+              originalName.toLowerCase()
+            );
+
+            if (originalSimilarity > bestScore && originalSimilarity >= this.fuzzyMatchThreshold) {
+              bestScore = originalSimilarity;
+              matchField = 'original_names';
+              bestMatch = {
+                ...merchant,
+                confidence: Math.round(originalSimilarity * 100),
+                match_field: matchField,
+                matched_original: originalName
+              };
+            }
+          }
+        }
+
+        // 3. Check match_patterns array (known patterns)
+        if (merchant.match_patterns && merchant.match_patterns.length > 0) {
+          for (const pattern of merchant.match_patterns) {
+            const patternSimilarity = stringSimilarity.compareTwoStrings(
+              cleanDesc.toLowerCase(),
+              pattern.toLowerCase()
+            );
+
+            if (patternSimilarity > bestScore && patternSimilarity >= this.fuzzyMatchThreshold) {
+              bestScore = patternSimilarity;
+              matchField = 'match_patterns';
+              bestMatch = {
+                ...merchant,
+                confidence: Math.round(patternSimilarity * 100),
+                match_field: matchField,
+                matched_pattern: pattern
+              };
+            }
+          }
+        }
+      }
+
+      if (bestMatch) {
+        console.log(`🎯 Enhanced fuzzy match: ${bestMatch.clean_name} (${bestScore * 100}% via ${matchField})`);
       }
 
       return bestMatch;
@@ -537,55 +589,228 @@ Return ONLY a JSON object with this exact format:
     return normalized;
   }
 
+  async performExhaustiveMerchantSearch(cleanName) {
+    try {
+      await this.refreshMerchantCache();
+
+      let bestMatch = null;
+      let bestScore = 0;
+      let matchField = '';
+
+      // Progressive thresholds: Start high and work down
+      const thresholds = [
+        { name: 'exact', min: 1.0 },
+        { name: 'very_high', min: 0.95 },
+        { name: 'high', min: 0.85 },
+        { name: 'medium', min: 0.75 }
+      ];
+
+      for (const merchant of this.merchantCache.values()) {
+        // 1. Check clean_name
+        const cleanNameSimilarity = stringSimilarity.compareTwoStrings(
+          cleanName.toLowerCase(),
+          merchant.clean_name.toLowerCase()
+        );
+
+        if (cleanNameSimilarity > bestScore) {
+          bestScore = cleanNameSimilarity;
+          matchField = 'clean_name';
+          bestMatch = {
+            ...merchant,
+            confidence: Math.round(cleanNameSimilarity * 100),
+            match_field: matchField
+          };
+        }
+
+        // 2. Check original_names array
+        if (merchant.original_names && merchant.original_names.length > 0) {
+          for (const originalName of merchant.original_names) {
+            const originalSimilarity = stringSimilarity.compareTwoStrings(
+              cleanName.toLowerCase(),
+              originalName.toLowerCase()
+            );
+
+            if (originalSimilarity > bestScore) {
+              bestScore = originalSimilarity;
+              matchField = 'original_names';
+              bestMatch = {
+                ...merchant,
+                confidence: Math.round(originalSimilarity * 100),
+                match_field: matchField,
+                matched_original: originalName
+              };
+            }
+          }
+        }
+
+        // 3. Check match_patterns array
+        if (merchant.match_patterns && merchant.match_patterns.length > 0) {
+          for (const pattern of merchant.match_patterns) {
+            const patternSimilarity = stringSimilarity.compareTwoStrings(
+              cleanName.toLowerCase(),
+              pattern.toLowerCase()
+            );
+
+            if (patternSimilarity > bestScore) {
+              bestScore = patternSimilarity;
+              matchField = 'match_patterns';
+              bestMatch = {
+                ...merchant,
+                confidence: Math.round(patternSimilarity * 100),
+                match_field: matchField,
+                matched_pattern: pattern
+              };
+            }
+          }
+        }
+
+        // 4. Check partial word matches (for chains like "McDonald's")
+        const partialMatch = this.checkPartialWordMatch(cleanName, merchant);
+        if (partialMatch && partialMatch.score > bestScore) {
+          bestScore = partialMatch.score;
+          matchField = 'partial_word';
+          bestMatch = {
+            ...merchant,
+            confidence: Math.round(partialMatch.score * 100),
+            match_field: matchField,
+            partial_match_type: partialMatch.type
+          };
+        }
+      }
+
+      // Only return if above minimum threshold (75%)
+      return bestScore >= 0.75 ? bestMatch : null;
+
+    } catch (error) {
+      console.error('Error in exhaustive merchant search:', error);
+      return null;
+    }
+  }
+
+  checkPartialWordMatch(cleanName, merchant) {
+    const words1 = cleanName.toLowerCase().split(/\s+/);
+    const words2 = merchant.clean_name.toLowerCase().split(/\s+/);
+
+    // Check if major words overlap (ignoring numbers, #, store, etc.)
+    const significantWords1 = words1.filter(word =>
+      word.length > 2 && !word.match(/^\d+$/) && !['store', 'inc', 'llc', 'corp'].includes(word)
+    );
+
+    const significantWords2 = words2.filter(word =>
+      word.length > 2 && !word.match(/^\d+$/) && !['store', 'inc', 'llc', 'corp'].includes(word)
+    );
+
+    if (significantWords1.length === 0 || significantWords2.length === 0) return null;
+
+    // Calculate overlap percentage
+    const overlap = significantWords1.filter(word =>
+      significantWords2.some(word2 =>
+        stringSimilarity.compareTwoStrings(word, word2) > 0.8
+      )
+    ).length;
+
+    const overlapScore = overlap / Math.max(significantWords1.length, significantWords2.length);
+
+    return overlapScore > 0.6 ? { score: overlapScore, type: 'word_overlap' } : null;
+  }
+
+  async addOriginalNameToMerchant(merchantId, newName) {
+    try {
+      const merchant = await Merchant.findOne({ merchant_id: merchantId });
+      if (merchant) {
+        await merchant.addOriginalName(newName);
+        console.log(`📝 Added "${newName}" to ${merchant.clean_name} original names`);
+      }
+    } catch (error) {
+      console.error('Error adding original name to merchant:', error);
+    }
+  }
+
   async getOrCreateMerchantId(cleanName, category = null, subcategory = null) {
     try {
       // Normalize the merchant name for consistent display
       const normalizedName = this.normalizeDescription(cleanName);
 
-      // First, try to find existing merchant by clean name
+      // 1. EXACT MATCH: Try to find existing merchant by clean name
       const existingMerchant = await Merchant.findOne({
         clean_name: { $regex: new RegExp(`^${normalizedName}$`, 'i') }
       });
 
       if (existingMerchant) {
-        console.log(`♻️ Reusing existing merchant: ${existingMerchant.clean_name} (${existingMerchant.merchant_id})`);
+        console.log(`♻️ Exact match: ${existingMerchant.clean_name} (${existingMerchant.merchant_id})`);
         return existingMerchant.merchant_id;
       }
 
-      // If no exact match, try fuzzy matching with existing merchants
-      await this.refreshMerchantCache();
-      for (const merchant of this.merchantCache.values()) {
-        const similarity = stringSimilarity.compareTwoStrings(
-          cleanName.toLowerCase(),
-          merchant.clean_name.toLowerCase()
-        );
+      // 2. EXHAUSTIVE FUZZY SEARCH: Check all fields with progressive thresholds
+      const exhaustiveMatch = await this.performExhaustiveMerchantSearch(cleanName);
 
-        if (similarity >= 0.85) { // High threshold for merchant reuse
-          console.log(`🔗 Fuzzy match found: ${merchant.clean_name} (${Math.round(similarity * 100)}% similarity)`);
-          return merchant.merchant_id;
+      if (exhaustiveMatch) {
+        // If match is very high confidence (95%+), auto-reuse
+        if (exhaustiveMatch.confidence >= 95) {
+          console.log(`🎯 High-confidence match: ${exhaustiveMatch.clean_name} (${exhaustiveMatch.confidence}% via ${exhaustiveMatch.match_field})`);
+
+          // Add this variation to the merchant's original_names
+          await this.addOriginalNameToMerchant(exhaustiveMatch.merchant_id, cleanName);
+          return exhaustiveMatch.merchant_id;
+        }
+
+        // Medium confidence (85-94%) - log for potential consolidation
+        if (exhaustiveMatch.confidence >= 85) {
+          console.log(`⚠️ Medium-confidence match found: ${exhaustiveMatch.clean_name} (${exhaustiveMatch.confidence}%) - creating new merchant but flagging for review`);
+          // Could implement manual review queue here
         }
       }
 
-      // Create new merchant only if no good match found
-      const newMerchantId = uuidv4();
-      console.log(`✨ Creating new merchant: ${normalizedName} (${newMerchantId})`);
+      // 3. AI WEB SEARCH VERIFICATION: Before creating new merchant
+      console.log(`🔍 Performing AI verification for potential new merchant: ${normalizedName}`);
+      const verification = await merchantVerificationService.verifyAndEnhanceMerchant(
+        normalizedName,
+        category
+      );
 
-      // Save the new merchant if category/subcategory provided
-      if (category && subcategory) {
-        const newMerchant = new Merchant({
-          merchant_id: newMerchantId,
-          clean_name: normalizedName,
-          original_names: [normalizedName],
-          category,
-          subcategory,
-          confidence_score: 75,
-          classification_method: 'openai',
-          user_verified: false
-        });
-        await newMerchant.save();
-        this.merchantCache.set(newMerchantId, newMerchant.toObject());
+      // Check if we should create this merchant based on verification
+      const shouldCreate = await merchantVerificationService.shouldCreateMerchant(verification);
+
+      if (!shouldCreate) {
+        console.log(`❌ Merchant creation denied for: ${normalizedName}`);
+
+        // Add to manual review queue
+        const reviewId = await merchantReviewQueueService.addToReviewQueue(
+          {
+            original_description: cleanName,
+            cleaned_description: normalizedName,
+            amount: 0, // Amount not available at this stage
+            category: category,
+            subcategory: subcategory
+          },
+          verification,
+          'ai_verification_failed'
+        );
+
+        // Return a temporary ID that flags this for manual review
+        return `temp_${reviewId || uuidv4()}`;
       }
 
+      // Create new merchant with verified information
+      const newMerchantId = uuidv4();
+      console.log(`✨ Creating verified merchant: ${verification.clean_name} (${newMerchantId})`);
+
+      const newMerchant = new Merchant({
+        merchant_id: newMerchantId,
+        clean_name: verification.clean_name,
+        original_names: [normalizedName, verification.clean_name],
+        category: verification.category,
+        subcategory: verification.subcategory,
+        confidence_score: verification.confidence,
+        classification_method: 'ai_verified',
+        user_verified: false,
+        match_patterns: verification.match_patterns || []
+      });
+
+      await newMerchant.save();
+      this.merchantCache.set(newMerchantId, newMerchant.toObject());
+
+      console.log(`💾 Saved verified merchant: ${verification.clean_name} (Category: ${verification.category}/${verification.subcategory})`);
       return newMerchantId;
     } catch (error) {
       console.error('Error in getOrCreateMerchantId:', error);

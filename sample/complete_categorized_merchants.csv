@@ -1,0 +1,319 @@
+clean_name,category,subcategory,confidence_score,original_names,match_patterns
+Jewel Osco,Shopping,Groceries,95,JEWEL OSCO 2346 2346CAROL STREAM        IL|JEWEL OSCO 2444 2444ELMHURST            IL|JEWEL OSCO 0264 0264GLENDALE HEIG       IL|JEWEL OSCO 0283 0283WHEATON             IL|AplPay JEWEL OSCO 23CAROL STREAM        IL|AplPay JEWEL OSCO 33CHICAGO             IL|AplPay JEWEL OSCO 34CHICAGO             IL,jewelosco23carolstre|jewel|osco|23carol|stream|jewelosco
+Uber Trip,Transportation,Rideshare/Taxi,95,UBER TRIP           HTTPS://HELP.UBER.COCA|UBER|UBER TRIP           HTTPS://HELP.UBER.COGB|AplPay Uber Trip    help.uber.com       CA|UBER TRIP           HTTPS://HELP.UBER.CO|UBER TRIP           HTTPS://HELP.UBER.COLK,ubertriphttpshelpube|uber|trip|https://help.uber.coca|ubertrip
+Amazon Markeplace ,Shopping,General Retail,95,AMAZON MARKEPLACE NA PA,amazonmarkeplacena|amazon|markeplace|amazonmarkeplace
+American Airlines,Transportation,Airlines/Travel,95,AMERICAN AIRLINES 45DALLAS              TX,americanairlines45da|american|airlines|45dallas|americanairlines
+Apple.com/bill Internet Charge,Technology,Software/Apps,95,APPLE.COM/BILL      INTERNET CHARGE     CA,applecombillinternet|apple.com/bill|internet|charge|apple.com/billinternet
+Wal-mart Supercenter,Shopping,Groceries,95,WAL-MART SUPERCENTERBLOOMINGDALE        IL,walmartsupercenterbl|wal-mart|supercenterbloomingdale|wal-martsupercenterbloomingdale
+Aldi,Shopping,Groceries,95,AplPay ALDI 40025 40BLOOMINGDALE        IL|ALDI 40025 4002     BLOOMINGDALE        IL|ALDI 40078 4007     AURORA              IL|AplPay ALDI 40078 00AURORA              IL,aldi
+Green Valley Golf Rahanover,Entertainment,Sports & Recreation,95,GREEN VALLEY GOLF RAHANOVER PARK        IL,greenvalleygolfrahan|green|valley|golf|rahanover|greenvalley
+Uber Trip,Transportation,Rideshare/Taxi,95,Uber UBER * PENDING SAO PAULO|Uber UBER *TRIP HELPSAO PAULO,uberubertriphelpsao|uber|trip|helpsao|uberuber
+Aa Employee Travel Ft,Transportation,Airlines/Travel,95,AA Employee Travel  FT WORTH            TX,aaemployeetravelft|employee|travel|employeetravel
+Taco Bell Glendale Heights,Food & Dining,Restaurants,95,AplPay TACO BELL    HANOVER PARK        IL|TACO BELL           HANOVER PARK        IL|TACO BELL           GLENDALE HEIGHTS    IL|AplPay TACO BELL 738COLUMBUS            NC|TACO BELL 038866 038COLUMBUS            NC,tacobellglendaleheig|taco|bell|glendale|heights|tacobell
+Royal Match G.co/helppay#,Entertainment,Gaming,95,GOOGLE *ROYAL MATCH  G.CO/HELPPAY#      CA,royalmatchgcohelppay|royal|match|g.co/helppay#|royalmatch
+Target Glendale Heights,Shopping,Groceries,95,TARGET              GLENDALE HEIGHTS    IL|AplPay TARGET       GLENDALE HEIGHTS    IL,targetglendaleheight|target|glendale|heights|targetglendale
+Coopers Hawk Bloomindowners Grove,Food & Dining,Restaurants,95,COOPERS HAWK BLOOMINBLOOMINGDALE        IL|COOPERS HAWK WINE CLDOWNERS GROVE       IL|COOPERS HAWK BLOOMINDOWNERS GROVE       IL,coopershawkbloomindo|coopers|hawk|bloomindowners|grove|coopershawk
+Metra Mobile,Transportation,Public Transit,95,METRA MOBILE 0000000CHICAGO             IL,metramobile|metra|mobile
+Ambica Food Bloomingdale,Shopping,Groceries,95,AMBICA FOOD         BLOOMINGDALE        IL,ambicafoodbloomingda|ambica|food|bloomingdale|ambicafood
+Uberbv Amsterdam,Transportation,Rideshare/Taxi,95,UBERBV              AMSTERDAM           NL,uberbvamsterdam|uberbv|amsterdam
+Chick-fil-a #bloomingdale,Food & Dining,Restaurants,95,CHICK-FIL-A #02734 0WHEATON             IL|CHICK-FIL-A #02997 0BLOOMINGDALE        IL|AplPay CHICK-FIL-A #BLOOMINGDALE        IL,chickfilabloomingdal|chick-fil-a|#bloomingdale|chick-fil-a#bloomingdale
+Platinum Walmart+ Credit,Income,Credit Card Rewards,95,Platinum Walmart+ Credit,platinumwalmartcredi|platinum|walmart+|credit|platinumwalmart+
+Platinum Digital Entertainment Credit,Income,Credit Card Rewards,95,Platinum Digital Entertainment Credit,platinumdigitalenter|platinum|digital|entertainment|credit|platinumdigital
+Amazon.com Amzn.com/bill,Shopping,General Retail,95,AMAZON.COM          AMZN.COM/BILL       WA,amazoncomamzncombill|amazon.com|amzn.com/bill|amazon.comamzn.com/bill
+Lowe's Carol Stream,Shopping,Home Improvement,95,LOWE'S              CAROL STREAM        IL,lowescarolstream|lowe's|carol|stream|lowe'scarol
+Walgreen Hanover Park,Healthcare,Pharmacy/Medical,95,WALGREEN            HANOVER PARK        IL|AplPay WALGREEN     HANOVER PARK        IL,walgreenhanoverpark|walgreen|hanover|park|walgreenhanover
+Subway Dbe Ord Chicago,Food & Dining,Restaurants,95,SUBWAY DBE ORD      CHICAGO             IL,subwaydbeordchicago|subway|dbe|ord|chicago|subwaydbe
+United Airlines Houston,Transportation,Airlines/Travel,95,UNITED AIRLINES     HOUSTON             TX,unitedairlineshousto|united|airlines|houston|unitedairlines
+St Andrews Golf,Entertainment,Sports & Recreation,95,GLF*STANDREWSGOLF 00WEST CHICAGO        IL|GLF*STANDREWSGOLF   WEST CHICAGO        IL,standrewsgolf|andrews|golf|andrewsgolf
+Hulu Santa Monica,Bills & Utilities,Cable/Streaming,95,HULU                SANTA MONICA        CA,hulusantamonica|hulu|santa|monica|hulusanta
+Dunkin #35914west Chicago,Food & Dining,Restaurants,95,AplPay DUNKIN #35914WEST CHICAGO        IL|DUNKIN #359146 3591 WEST CHICAGO        IL|DUNKIN #356884 3568 AURORA              IL,dunkin35914westchica|dunkin|#35914west|chicago|dunkin#35914west
+Id Protection Nottingham,Financial Services,Other Financial,95,ID PROTECTION       NOTTINGHAM          MD,idprotectionnottingh|protection|nottingham|protectionnottingham
+Shell Service Statiobloomingdale,Transportation,Gas,95,SHELL SERVICE STATIOSEVIERVILLE         TN|SHELL SERVICE STATIOBLOOMINGDALE        IL|SHELL SERVICE STATIOHANOVER PARK        IL|AplPay SHELL SERVICEAURORA              IL,shellservicestatiobl|shell|service|statiobloomingdale|shellservice
+Walmart.com W+ Amex Bentonville,Shopping,Groceries,95,WALMART.COM W+ AMEX BENTONVILLE         AR,walmartcomwamexbento|walmart.com|amex|bentonville|walmart.comamex
+Apts Dalal Atlanta,Housing & Living,Rent/Mortgage,95,APTS DALAL          ATLANTA             GA,aptsdalalatlanta|apts|dalal|atlanta|aptsdalal
+Homedepot.com 800-430-3376,Shopping,Home Improvement,95,HOMEDEPOT.COM       800-430-3376        GA,homedepotcom80043033|homedepot.com|800-430-3376|homedepot.com800-430-3376
+Pita Inn,Food & Dining,Restaurants,95,PITA INN 0501       NAPERVILLE          IL|PITA INN 0640       NAPERVILLE          IL,pitainn|pita|inn
+Chipotle 4191bloomingdale,Food & Dining,Restaurants,95,AplPay CHIPOTLE 4191BLOOMINGDALE        IL|CHIPOTLE 4191 0000  BLOOMINGDALE        IL|CHIPOTLE 3176 0000  SCHAUMBURG          IL,chipotle4191blooming|chipotle|4191bloomingdale|chipotle4191bloomingdale
+"Cursor, Ai Powered Inew",Technology,Software/Apps,95,"CURSOR, AI POWERED INEW YORK            NY","cursoraipoweredinew|cursor,|powered|inew|cursor,powered"
+Domino's 2723carol Stream,Food & Dining,Restaurants,95,DOMINO'S 2723 000002CAROL STREAM        IL|AplPay DOMINO'S 2723CAROL STREAM        IL,dominos2723carolstre|domino's|2723carol|stream|domino's2723carol
+Greenix 00-080309448orem,Home Services,Pest Control,95,GREENIX 00-080309448OREM                UT,greenix00080309448or|greenix|00-080309448orem|greenix00-080309448orem
+Dd/br #302635 Q35 30carol,Food & Dining,Restaurants,95,DD/BR #302635 Q35 30CAROL STREAM        IL|AplPay DD/BR #302635CAROL STREAM        IL,ddbr302635q3530carol|dd/br|#302635|q35|30carol|dd/br#302635
+Avianca Myid Travel San,Transportation,Airlines/Travel,95,AVIANCA MYID TRAVEL SAN JOSE            SA,aviancamyidtravelsan|avianca|myid|travel|san|aviancamyid
+Nirav Indian Groceryhanover Park,Shopping,Groceries,95,NIRAV INDIAN GROCERYHANOVER PARK        IL,niravindiangroceryha|nirav|indian|groceryhanover|park|niravindian
+Tonys Fresh Mrkt Gleglendale,Shopping,Groceries,95,AplPay TONYS FRESH MGLENDALE HEIG       IL|TONYS FRESH MRKT HANHANOVER PARK        IL|TONYS FRESH MRKT GLEGLENDALE HEIG       IL,tonysfreshmrktglegle|tonys|fresh|mrkt|gleglendale|tonysfresh
+Great Amer Basavannah,Food & Dining,Restaurants,95,GREAT AMER BAGEL T 3CHICAGO             IL|AplPay Great Amer BaSavannah            GA|AplPay GREAT AMER BACHICAGO             IL,greatamerbasavannah|great|amer|basavannah|greatamer
+Time Out West Sportshanover,Entertainment,Sports & Recreation,95,TIME OUT WEST SPORTSHANOVER PARK        IL,timeoutwestsportshan|time|out|west|sportshanover|timeout
+India Palace Restaurwheaton,Food & Dining,Restaurants,95,AplPay INDIA PALACE WHEATON             IL|INDIA PALACE RESTAURWHEATON             IL,indiapalacerestaurwh|india|palace|restaurwheaton|indiapalace
+Wingstop 300 Rolling Meado,Food & Dining,Restaurants,95,AplPay WINGSTOP 300 ROLLING MEADO       IL|WINGSTOP 300 300    ROLLING MEADO       IL,wingstop300rollingme|wingstop|300|rolling|meado|wingstop300
+O'reilly,Shopping,Auto Parts,95,O'REILLY 5514 5514  CAROL STREAM        IL,oreilly|o'reilly
+Deutsche Lufthansa Akoeln,Transportation,Airlines/Travel,95,DEUTSCHE LUFTHANSA AKoeln               DE,deutschelufthansaako|deutsche|lufthansa|akoeln|deutschelufthansa
+Amazon Marketplace Namzn.com/bill,Shopping,General Retail,95,AMAZON MARKETPLACE NAMZN.COM/BILL       WA,amazonmarketplacenam|amazon|marketplace|namzn.com/bill|amazonmarketplace
+Bartlett Park Distribartlett,Entertainment,Parks & Recreation,95,BARTLETT PARK DISTRIBARTLETT            IL,bartlettparkdistriba|bartlett|park|distribartlett|bartlettpark
+Meijer Bloomingdale,Shopping,Groceries,95,MEIJER              BLOOMINGDALE        IL|AplPay MEIJER       BLOOMINGDALE        IL,meijerbloomingdale|meijer|bloomingdale
+British Airways Britharmondsworth,Transportation,Airlines/Travel,95,BRITISH AIRWAYS BritHARMONDSWORTH       GB,britishairwaysbritha|british|airways|britharmondsworth|britishairways
+Mobile Payment - Thank,Transportation,Gas,95,MOBILE PAYMENT - THANK YOU,mobilepaymentthank|mobile|payment|thank|mobilepayment
+Walgreen Chicago,Healthcare,Pharmacy/Medical,95,AplPay WALGREEN     CHICAGO             IL,walgreenchicago|walgreen|chicago
+Lowes.com 1-800-445-6937,Shopping,Home Improvement,95,LOWES.COM           1-800-445-6937      NC,lowescom18004456937|lowes.com|1-800-445-6937|lowes.com1-800-445-6937
+Bt Glenbard Nor Indiwhite,Entertainment,Movies/Theater,95,T G I FRIDAYS       MIAMI               FL|BT*GLENBARD NOR*INDIWHITE PLAINS        NY,btglenbardnorindiwhi|glenbard|nor|indiwhite|glenbardnor
+Autopay Payment - Thank You,Transfers,Internal Transfers,95,AUTOPAY PAYMENT - THANK YOU,autopaypaymentthanky|autopay|payment|thank|you|autopaypayment
+Gglpay Taco Bell Hanover,Food & Dining,Restaurants,95,GglPay TACO BELL    HANOVER PARK        IL,gglpaytacobellhanove|gglpay|taco|bell|hanover|gglpaytaco
+Old Navy Us 5bloomingdale,Shopping,Clothing/Apparel,95,OLD NAVY US 7198    AURORA              IL|AplPay OLD NAVY US 5BLOOMINGDALE        IL,oldnavyus5bloomingda|old|navy|5bloomingdale|oldnavy
+M S International Orange,Shopping,Home Improvement,95,ESIM.SM             SAN MARINO          IT|M S INTERNATIONAL   ORANGE              CA,msinternationalorang|international|orange|internationalorange
+Hlu Huluplus Hulu.com/bill,Bills & Utilities,Cable/Streaming,95,HLU*HULUPLUS        HULU.COM/BILL       CA,hluhuluplushulucombi|hlu|huluplus|hulu.com/bill|hluhuluplus
+Amita Health Samc 08hoffman,Healthcare,Medical Services,95,AMITA HEALTH SAMC 08HOFFMAN ESTAT       IL,amitahealthsamc08hof|amita|health|samc|08hoffman|amitahealth
+"Oglethorpe, Gsavannah",Education,College/University,95,"AplPay OGLETHORPE, GSAVANNAH            GA","oglethorpegsavannah|oglethorpe,|gsavannah|oglethorpe,gsavannah"
+Burger King Sav Savannah,Food & Dining,Restaurants,95,Burger King SAV     SAVANNAH            GA|BURGER KING #8633 00CHARLOTTE           NC,burgerkingsavsavanna|burger|king|sav|savannah|burgerking
+Tmobile Web Upgrade 800-937-8997,Bills & Utilities,Phone/Internet,95,TMOBILE WEB UPGRADE 800-937-8997        WA,tmobilewebupgrade800|tmobile|web|upgrade|800-937-8997|tmobileweb
+Nikepos_us Beaverton,Shopping,Clothing/Apparel,95,AplPay NIKEPOS_US   BEAVERTON|NIKEPOS_US          BEAVERTON,nikeposusbeaverton|nikepos_us|beaverton|nikepos_usbeaverton
+Jet Brite #5 Carol,Transportation,Car Care/Maintenance,95,JET BRITE CAR WASH  PLANO               TX|JET BRITE #5        CAROL STREAM        IL,jetbrite5carol|jet|brite|carol|jetbrite
+Taqueria Los Comaleswest Chicago,Food & Dining,Restaurants,95,LOS 3072 CHICAGO PREAURORA              IL|TAQUERIA LOS COMALESWEST CHICAGO        IL,taquerialoscomaleswe|taqueria|los|comaleswest|chicago|taquerialos
+"Columbia Brands Usa,portland",Shopping,Clothing/Apparel,95,"COLUMBIA BRANDS USA,PORTLAND            OR","columbiabrandsusapor|columbia|brands|usa,portland|columbiabrands"
+Popeyes 13034glendale Heig,Food & Dining,Restaurants,95,AplPay POPEYES 13034GLENDALE HEIG       IL|POPEYES 13034 0000  GLENDALE HEIG       IL,popeyes13034glendale|popeyes|13034glendale|heig
+Amc,Entertainment,Movies/Theater,95,AMC 0474 OAKBROOK CEOAKBROOK            IL,amc
+Apple Online Store Cupertino,Technology,Electronics,95,APPLE ONLINE STORE  CUPERTINO           CA,appleonlinestorecupe|apple|online|store|cupertino|appleonline
+Patreon Membership San Francisco,Bills & Utilities,Subscriptions,95,PATREON* MEMBERSHIP SAN FRANCISCO       CA,patreonmembershipsan|patreon|membership|san|francisco|patreonmembership
+G B Athletic Boostercarol,Education,School/Activities,95,AplPay G B ATHLETIC Carol Stream        IL|G B ATHLETIC BOOSTERCarol Stream        IL,gbathleticboostercar|athletic|boostercarol|athleticboostercarol
+Wmt Plus Sep,Bills & Utilities,Subscriptions,95,WMT PLUS Sep 2025 028009666546          AR|WMT PLUS Aug 2025 028009666546          AR,wmtplussep|wmt|plus|sep|wmtplus
+Healthcare 888-762-2583,Healthcare,Medical Services,95,HEALTHCARE          888-762-2583        TN,healthcare8887622583|healthcare|888-762-2583|healthcare888-762-2583
+T J Maxx Bloomingdale,Shopping,Clothing/Apparel,95,T J MAXX            BLOOMINGDALE        IL,tjmaxxbloomingdale|maxx|bloomingdale|maxxbloomingdale
+Trader Joe S #680,Shopping,Groceries,95,TRADER JOE S #680 00GLEN ELLYN          IL,traderjoes680|trader|joe|#680|traderjoe
+Daily Hot Deals 4368aurora,Shopping,General Retail,95,Daily Hot Deals 4368AURORA              IL,dailyhotdeals4368aur|daily|hot|deals|4368aurora|dailyhot
+Nest Pediatrics 8990bloomingdale,Healthcare,Medical Services,95,NEST PEDIATRICS 8990BLOOMINGDALE        IL,nestpediatrics8990bl|nest|pediatrics|8990bloomingdale|nestpediatrics
+Claude.ai Subscriptisan Francisco,Technology,Software/Apps,95,CLAUDE.AI SUBSCRIPTISAN FRANCISCO       CA,claudeaisubscriptisa|claude.ai|subscriptisan|francisco|claude.aisubscriptisan
+The Home Depot Bartlett,Shopping,Home Improvement,95,AplPay THE HOME DEPOBARTLETT            IL|THE HOME DEPOT      BARTLETT            IL,homedepotbartlett|the|home|depot|bartlett|thehome
+Dunkin #336536 Q35 3chicago,Food & Dining,Restaurants,95,DUNKIN #336536 Q35 3CHICAGO             IL,dunkin336536q353chic|dunkin|#336536|q35|3chicago|dunkin#336536
+Airbnb Hm3kfa5mr5 San Francisco,Travel & Hospitality,Lodging,95,AIRBNB * HM3KFA5MR5 SAN FRANCISCO       CA,airbnbhm3kfa5mr5sanf|airbnb|hm3kfa5mr5|san|francisco|airbnbhm3kfa5mr5
+"The St. Anthony, A",Travel & Hospitality,Lodging,95,"The St. Anthony, a LSan Antonio         TX","stanthonya|the|st.|anthony,|thest."
+Pinkerton's Barbecuesan Antonio,Food & Dining,Restaurants,95,PINKERTON'S BARBECUESAN ANTONIO         TX,pinkertonsbarbecuesa|pinkerton's|barbecuesan|antonio|pinkerton'sbarbecuesan
+Starbucks Stowest Chicago,Food & Dining,Restaurants,95,AplPay STARBUCKS STOWEST CHICAGO        IL,starbucksstowestchic|starbucks|stowest|chicago|starbucksstowest
+Park Chicago Mobile Chicago,Transportation,Parking,99,PARK CHICAGO MOBILE CHICAGO             IL,parkchicagomobilechi|park|chicago|mobile|parkchicago
+Bath & Body Wsavannah,Retail & E-commerce,Personal Care & Beauty,99,AplPay BATH & BODY WSAVANNAH            GA|H & M               SCHAUMBURG          IL,bathbodywsavannah|bath|body|wsavannah|bathbody
+Pacsun,Retail & E-commerce,Clothing & Apparel,99,AplPay PACSUN #0508 SAVANNAH            GA|PACSUN #1083 0000   AURORA              IL,pacsun
+Dollar General Carol Stream,Retail & E-commerce,Discount Stores,99,DOLLAR GENERAL      CAROL STREAM        IL,dollargeneralcarolst|dollar|general|carol|stream|dollargeneral
+T.j. Maxx Pooler,Retail & E-commerce,Clothing & Apparel,99,AplPay T.J. MAXX    POOLER              GA|T.J. MAXX #1493 0000SAINT CHARLES       IL,tjmaxxpooler|t.j.|maxx|pooler|t.j.maxx
+Exxonmobil,Transportation,Gas,95,EXXONMOBIL 4754     GASTONIA            NC|EXXONMOBIL 9938     CAROL STREAM        IL,exxonmobil
+Turo Inc. Trip Jul,Transportation,Car Rental,99,TURO INC.* TRIP JUL SAN FRANCISCO       CA,turoinctripjul|turo|inc.|trip|jul|turoinc.
+Gatlinburg Skylift Egatlinburg,Recreation & Sports,Tourist Attractions,99,GATLINBURG SKYLIFT EGATLINBURG          TN,gatlinburgskyliftega|gatlinburg|skylift|egatlinburg|gatlinburgskylift
+"Shein Us Services, Lkent",Retail & E-commerce,Clothing & Apparel,99,"SHEIN US SERVICES, LKENT                DE","sheinusserviceslkent|shein|services,|lkent|sheinservices,"
+Green Valley Hanover Park,Recreation & Sports,Golf & Country Clubs,99,AplPay GREEN VALLEY HANOVER PARK        IL,greenvalleyhanoverpa|green|valley|hanover|park|greenvalley
+Wendy's Chicago,Food Service,Fast Food,99,AplPay WENDY'S      CHICAGO             IL,wendyschicago|wendy's|chicago|wendy'schicago
+Enterprise Rent A Careykjavik,Transportation,Car Rental,99,ENTERPRISE RENT A CAREYKJAVIK           IS|Enterprise Rent a CaReykjavik,enterpriserentacarey|enterprise|rent|careykjavik|enterpriserent
+Marianos #540bloomingdale,Shopping,Groceries,95,AplPay MARIANOS #540BLOOMINGDALE        IL,marianos540bloomingd|marianos|#540bloomingdale|marianos#540bloomingdale
+Dollar Tree 00000280bloomingdale,Retail & E-commerce,Discount Stores,99,DOLLAR TREE 00000280BLOOMINGDALE        IL,dollartree00000280bl|dollar|tree|00000280bloomingdale|dollartree
+Shs Dupagemedgrp,Healthcare,Medical Services,99,SHS*DUPAGEMEDGRP 000DOWNERS GROVE       IL,shsdupagemedgrp|shs|dupagemedgrp
+Tfl Travel Chtfl.gov.uk/cp,Transportation,Public Transit,99,AplPay TFL TRAVEL CHTFL.GOV.UK/CP       GB,tfltravelchtflgovukc|tfl|travel|chtfl.gov.uk/cp|tfltravel
+Spothero 844-chicago,Transportation,Parking,99,AplPay SPOTHERO 844-CHICAGO             IL,spothero844chicago|spothero|844-chicago|spothero844-chicago
+Bluelagoon Bluelagoogrindavik,Recreation & Sports,Spa & Wellness,99,BlueLagoon bluelagooGrindavik           IS,bluelagoonbluelagoog|bluelagoon|bluelagoogrindavik|bluelagoonbluelagoogrindavik
+Airbnb Hmq8yhy9t8 San Francisco,Travel & Hospitality,Lodging,99,AIRBNB * HMQ8YHY9T8 SAN FRANCISCO       CA,airbnbhmq8yhy9t8sanf|airbnb|hmq8yhy9t8|san|francisco|airbnbhmq8yhy9t8
+Mcgraw Hill School E(800)648-3045,Education,Educational Materials,99,W H SMITH TRAVEL  HEHOWNSLOW            GB|MCGRAW HILL SCHOOL E(800)648-3045       NY,mcgrawhillschoole800|mcgraw|hill|school|e(800)648-3045|mcgrawhill
+"Chicago Po, Il-hco. Aurora",Government & Public Services,Municipal Services,99,"CHICAGO PO, IL-HCO. AURORA              IL","chicagopoilhcoaurora|chicago|po,|il-hco.|aurora|chicagopo,"
+Neehees Hanover 1850hanover Park,Food Service,Casual Dining,99,NEEHEES HANOVER 1850HANOVER PARK        IL,neeheeshanover1850ha|neehees|hanover|1850hanover|park|neeheeshanover
+Macys Bloomingdale Cbloomingdale,Retail & E-commerce,Department Stores,99,MACYS BLOOMINGDALE CBLOOMINGDALE        IL,macysbloomingdalecbl|macys|bloomingdale|cbloomingdale|macysbloomingdale
+Renewal Membership Fee,Financial Services,Other Financial,99,RENEWAL MEMBERSHIP FEE,renewalmembershipfee|renewal|membership|fee|renewalmembership
+Star Dental Pc Hanover,Healthcare,Dental Services,99,STAR DENTAL PC      Hanover Park        IL,stardentalpchanover|star|dental|hanover|stardental
+Quartino Ristorante Chicago,Food Service,Casual Dining,99,Quartino Ristorante CHICAGO             IL,quartinoristorantech|quartino|ristorante|chicago|quartinoristorante
+Raising Canesbloomingdale,Food Service,Fast Food,99,RAISING CANES 0509  BLOOMINGDALE        IL|AplPay RAISING CANESBLOOMINGDALE        IL,raisingcanesblooming|raising|canesbloomingdale|raisingcanesbloomingdale
+Ross Stores,Retail & E-commerce,Clothing & Apparel,99,ROSS STORES #1466   BLOOMINGDALE        IL,rossstores|ross|stores
+"Replit, Inc. Foster City",Technology,Software & Services,99,"REPLIT, INC.        FOSTER CITY         CA","replitincfostercity|replit,|inc.|foster|city|replit,inc."
+Ulta Bloomingdale,Retail & E-commerce,Personal Care & Beauty,99,ULTA                BLOOMINGDALE        IL,ultabloomingdale|ulta|bloomingdale
+Ilsos Int Veh Renewaspringfield,Government & Public Services,Vehicle Registration,99,ILSOS INT VEH RENEWASPRINGFIELD         IL,ilsosintvehrenewaspr|ilsos|int|veh|renewaspringfield|ilsosint
+Burrito Beach 7 0848chicago,Food Service,Fast Casual,99,BURRITO BEACH 7 0848CHICAGO             IL,burritobeach70848chi|burrito|beach|0848chicago|burritobeach
+Ventra Vending Chicago,Transportation,Public Transit,99,VENTRA VENDING      CHICAGO             IL,ventravendingchicago|ventra|vending|chicago|ventravending
+Uber Eats Help.uber.com,Food Service,Food Delivery,99,UBER EATS           help.uber.com       CA|AplPay UBER EATS    help.uber.com       CA,ubereatshelpubercom|uber|eats|help.uber.com|ubereats
+Ventra Accounchicago,Transportation,Public Transit,99,AplPay VENTRA ACCOUNCHICAGO             IL,ventraaccounchicago|ventra|accounchicago
+Jewel-osco.com #2346877-505-4040,Shopping,Groceries,95,JEWEL-OSCO.COM #2346877-505-4040        IL,jeweloscocom23468775|jewel-osco.com|#2346877-505-4040|jewel-osco.com#2346877-505-4040
+Bt Golf Moose Frisco,Recreation & Sports,Golf & Country Clubs,99,BT*GOLF MOOSE       FRISCO              TX,btgolfmoosefrisco|golf|moose|frisco|golfmoose
+Ctlp Felco Vending Icarolstream,Retail & E-commerce,Vending Machines,99,CTLP*Felco Vending ICAROLSTREAM         IL,ctlpfelcovendingicar|ctlp|felco|vending|icarolstream|ctlpfelco
+Honest Kitchen Naperville,Food Service,Casual Dining,99,TST* HONEST KITCHEN NAPERVILLE          IL,honestkitchennapervi|honest|kitchen|naperville|honestkitchen
+Salon 21 40390380010wheaton,Retail & E-commerce,Personal Care & Beauty,99,SALON 21 40390380010WHEATON             IL,salon2140390380010wh|salon|40390380010wheaton|salon40390380010wheaton
+Franky's Red Hots 92addison,Food Service,Casual Dining,99,FRANKY'S RED HOTS 92ADDISON             IL,frankysredhots92addi|franky's|red|hots|92addison|franky'sred
+Glf Glendalelakesgolglendale Heig,Recreation & Sports,Golf & Country Clubs,99,GLF*GLENDALELAKESGOLGLENDALE HEIG       IL,glfglendalelakesgolg|glf|glendalelakesgolglendale|heig|glfglendalelakesgolglendale
+Ctlp Inreach N Bethesda,Retail & E-commerce,Vending Machines,99,AplPay CTLP*INREACH N BETHESDA          MD,ctlpinreachnbethesda|ctlp|inreach|bethesda|ctlpinreach
+Glf Golfnowreservati844-800-4653,Recreation & Sports,Golf & Country Clubs,99,GLF*GOLFNOWRESERVATI844-800-4653        FL,glfgolfnowreservati8|glf|golfnowreservati844-800-4653|glfgolfnowreservati844-800-4653
+Gglpay Cafe Pergaminrionegro (antioquia),Food Service,Casual Dining,99,GglPay CAFE PERGAMINRIONEGRO (ANTIOQUIA),gglpaycafepergaminri|gglpay|cafe|pergaminrionegro|(antioquia)|gglpaycafe
+Mia Islanderbar&grilmiami,Food Service,Casual Dining,99,MIA ISLANDERBAR&GRILMIAMI               FL,miaislanderbargrilmi|mia|islanderbar&grilmiami|miaislanderbar&grilmiami
+Ebisu,Food Service,Casual Dining,99,EBISU 0000          AURORA              IL,ebisu
+Fossil Aurora,Shopping,Clothing/Apparel,99,FOSSIL              AURORA              IL,fossilaurora|fossil|aurora
+Cocomelt 001504lombard,Food & Dining,Bakery/Sweets,99,TST* COCOMELT 001504LOMBARD             IL,cocomelt001504lombar|cocomelt|001504lombard|cocomelt001504lombard
+Daiso - Bloombloomingdale,Shopping,Discount Stores,99,AplPay DAISO - BLOOMBLOOMINGDALE        IL,daisobloombloomingda|daiso|bloombloomingdale|daisobloombloomingdale
+Panera Bread 630-351-9053,Food & Dining,Restaurants,95,AplPay PANERA BREAD 630-351-9053        IL,panerabread630351905|panera|bread|630-351-9053|panerabread
+Viva Spa Poblado Medellin,Personal Care,Spa/Beauty Services,99,VIVA SPA POBLADO    MEDELLIN,vivaspapobladomedell|viva|spa|poblado|medellin|vivaspa
+Target.com 800-591-3869,Shopping,Groceries,95,TARGET.COM          800-591-3869        MN,targetcom8005913869|target.com|800-591-3869|target.com800-591-3869
+Bold Co S A,Financial Services,Payment Processing,99,BOLD CO S A S       MEDELLIN,boldcosa|bold
+Bar Siena Ord Chicago,Food & Dining,Restaurants,99,BAR SIENA ORD       CHICAGO             IL,barsienaordchicago|bar|siena|ord|chicago|barsiena
+Sp Roamic Sant Cugat,Food Service,Casual Dining,90,SP ROAMIC           SANT CUGAT DEL VALLEBA,sproamicsantcugat|roamic|sant|cugat|roamicsant
+Jimmy Johns -,Food Service,Fast Food,99,JIMMY JOHNS - 0568 0CAROL STREAM        IL,jimmyjohns|jimmy|johns
+Lorena Garcia Co A,Food Service,Casual Dining,99,Lorena Garcia Co A DDallas              TX,lorenagarciacoa|lorena|garcia|lorenagarcia
+Bagelolofrisco,Food Service,Fast Casual,99,AplPay TST* BAGELOLOFRISCO              TX,bagelolofrisco
+Victoria's Sefrisco,Retail & E-commerce,Clothing & Apparel,99,AplPay VICTORIA'S SEFRISCO              TX,victoriassefrisco|victoria's|sefrisco|victoria'ssefrisco
+Centre Prestonridge Frisco,Retail & E-commerce,Shopping Centers,99,CENTRE PRESTONRIDGE FRISCO              TX,centreprestonridgefr|centre|prestonridge|frisco|centreprestonridge
+Fulton Street Cafe Tchicago,Food Service,Casual Dining,99,FULTON STREET CAFE TCHICAGO             IL,fultonstreetcafetchi|fulton|street|cafe|tchicago|fultonstreet
+Caputo's Frescarol Stream,Retail & E-commerce,Groceries,99,AplPay CAPUTO'S FRESCAROL STREAM        IL,caputosfrescarolstre|caputo's|frescarol|stream|caputo'sfrescarol
+Jersey Mikes Bloomingdale,Food Service,Fast Food,99,AplPay JERSEY MIKES BLOOMINGDALE        IL,jerseymikesbloomingd|jersey|mikes|bloomingdale|jerseymikes
+Noodles and Cbroomfield,Food & Dining,Fast Casual,99,AplPay NOODLES AND CBROOMFIELD          CO,noodlescbroomfield|noodles|and|cbroomfield|noodlesand
+Sweet Stop Geneva,Food & Dining,Bakery/Sweets,99,AplPay SWEET STOP   Geneva              IL,sweetstopgeneva|sweet|stop|geneva|sweetstop
+Starbucks T3 Conc L,Food & Dining,Restaurants,95,STARBUCKS T3 CONC L CHICAGO             IL,starbuckst3concl|starbucks|conc|starbucksconc
+Uber One Help.uber.com,Bills & Utilities,Subscriptions,99,UBER ONE            help.uber.com       CA,uberonehelpubercom|uber|one|help.uber.com|uberone
+Classic Cinemsaint Charles,Entertainment,Movies/Theater,99,AplPay CLASSIC CINEMSAINT CHARLES       IL,classiccinemsaintcha|classic|cinemsaint|charles|classiccinemsaint
+Aeropostale Schaumburg,Shopping,Clothing/Apparel,99,AplPay AEROPOSTALE  SCHAUMBURG          IL,aeropostaleschaumbur|aeropostale|schaumburg|aeropostaleschaumburg
+Sephora Woodfschaumburg,Personal Care,Beauty/Cosmetics,99,AplPay SEPHORA WOODFSCHAUMBURG          IL,sephorawoodfschaumbu|sephora|woodfschaumburg|sephorawoodfschaumburg
+Charleys Philsan Antonio,Food & Dining,Fast Food,99,AplPay CHARLEYS PHILSAN ANTONIO         TX,charleysphilsananton|charleys|philsan|antonio|charleysphilsan
+Rosario's Mexican Sasan Antonio,Food & Dining,Restaurants,99,Rosario's Mexican SASan Antonio         TX,rosariosmexicansasan|rosario's|mexican|sasan|antonio|rosario'smexican
+Voodoo Doughnutsan Antonio,Food & Dining,Bakery/Sweets,99,TST* VOODOO DOUGHNUTSAN ANTONIO         TX,voodoodoughnutsanant|voodoo|doughnutsan|antonio|voodoodoughnutsan
+Delicious,Food & Dining,Restaurants,99,DELICIOUS 0000      SAN ANTONIO         TX,delicious
+Dirty Nelly's San Antonio,Entertainment,Bars/Nightlife,99,DIRTY NELLY'S       SAN ANTONIO         TX,dirtynellyssanantoni|dirty|nelly's|san|antonio|dirtynelly's
+Go Rio San Antonio,Entertainment,Tourism/Recreation,99,GO RIO SAN ANTONIO TSAN ANTONIO         TX,goriosanantonio|rio|san|antonio|riosan
+Mr Ice Cream San,Food & Dining,Ice Cream/Dessert,99,MR ICE CREAM        San Antonio         TX,mricecreamsan|ice|cream|san|icecream
+Rita's on the Rsan,Food & Dining,Ice Cream/Dessert,99,TST* RITA'S ON THE RSAN ANTONIO         TX,ritasrsan|rita's|the|rsan|rita'sthe
+Amex Fine Hotels Andamextravel.com,Travel & Hospitality,Lodging,99,AMEX Fine Hotels andAmexTravel.com      IL,amexfinehotelsandame|amex|fine|hotels|andamextravel.com|amexfine
+Platinum Hotel Credit,Income,Credit Card Rewards,99,Platinum Hotel Credit,platinumhotelcredit|platinum|hotel|credit|platinumhotel
+Med Athletico Ltd 60oak,Healthcare,Physical Therapy,99,MED*ATHLETICO LTD 60OAK BROOK           IL,medathleticoltd60oak|med|athletico|ltd|60oak|medathletico
+Ctychgo Collections Chicago,Financial Services,Collections/Recovery,99,CTYCHGO COLLECTIONS CHICAGO             IL,ctychgocollectionsch|ctychgo|collections|chicago|ctychgocollections
+Depop Brooklyn,Shopping,Online Marketplace,99,AplPay DEPOP        BROOKLYN            NY,depopbrooklyn|depop|brooklyn
+H&m 0665savasavannah,Shopping,Clothing/Apparel,99,AplPay H&M  0665SAVASAVANNAH            GA,hm0665savasavannah|h&m|0665savasavannah|h&m0665savasavannah
+Mcdonald's Chicago,Food & Dining,Restaurants,95,MCDONALD'S          CHICAGO             IL,mcdonaldschicago|mcdonald's|chicago|mcdonald'schicago
+Pizza Hut Bar C22,Food & Dining,Restaurants,95,PIZZA HUT BAR C22 DFDALLAS              TX,pizzahutbarc22|pizza|hut|bar|c22|pizzahut
+Nyc Halalombard,Food & Dining,Fast Casual,99,AplPay TST* NYC HALALOMBARD             IL,nychalalombard|nyc|halalombard
+Chico's Pooler,Shopping,Clothing/Apparel,99,CHICO'S             POOLER              GA,chicospooler|chico's|pooler|chico'spooler
+Savannahs Candy Kitcsavannah,Food & Dining,Bakery/Sweets,99,SAVANNAHS CANDY KITCSAVANNAH            GA,savannahscandykitcsa|savannahs|candy|kitcsavannah|savannahscandy
+Starbucks Savannah,Food & Dining,Restaurants,95,STARBUCKS           SAVANNAH            GA,starbuckssavannah|starbucks|savannah
+Py Mezeh Dca,Food & Dining,Fast Casual,99,PY *MEZEH  DCA 00000ARLINTON            VA,pymezehdca|mezeh|dca|mezehdca
+Bath and Bodypooler,Personal Care,Beauty/Cosmetics,99,AplPay BATH AND BODYPOOLER              GA,bathbodypooler|bath|and|bodypooler|bathand
+Daves Hot Chisavannah,Food & Dining,Fast Food,99,AplPay DAVES HOT CHISAVANNAH            GA,daveshotchisavannah|daves|hot|chisavannah|daveshot
+Primark Woodfield Maschaumburg,Shopping,Clothing/Apparel,99,PRIMARK WOODFIELD MASCHAUMBURG          IL,primarkwoodfieldmasc|primark|woodfield|maschaumburg|primarkwoodfield
+Victoria's Sesavannah,Shopping,Clothing/Apparel,99,AplPay VICTORIA'S SESAVANNAH            GA,victoriassesavannah|victoria's|sesavannah|victoria'ssesavannah
+Rich Paan House,Food & Dining,Ethnic Food,99,RICH PAAN HOUSE 0000HANOVER PARK        IL,richpaanhouse|rich|paan|house|richpaan
+H&m 0424savasavannah,Shopping,Clothing/Apparel,99,AplPay H&M  0424SAVASAVANNAH            GA,hm0424savasavannah|h&m|0424savasavannah|h&m0424savasavannah
+Gglpay Store Carol Stream,Technology,Payment Processing,99,GglPay STORE        CAROL STREAM        IL,gglpaystorecarolstre|gglpay|store|carol|stream|gglpaystore
+Mcdonald's F17274,Food & Dining,Restaurants,95,MCDONALD'S F17274 00CHICAGO             IL,mcdonaldsf17274|mcdonald's|f17274|mcdonald'sf17274
+The Table at Croak,Food & Dining,Fine Dining,99,TST* THE TABLE AT CROAK BROOK           IL,tablecroak|the|table|croak|thetable
+Bp#5634209local Markwaynesville,Transportation,Gas,95,BP#5634209LOCAL MARKWAYNESVILLE         NC,bp5634209localmarkwa|bp#5634209local|markwaynesville|bp#5634209localmarkwaynesville
+Brookwood Bbq M Clt,Food & Dining,Barbecue,99,Brookwood Bbq M CLT Charlotte           NC,brookwoodbbqmclt|brookwood|bbq|clt|brookwoodbbq
+Main Jers Mike Sub,Food & Dining,Fast Food,99,Main Jers Mike Sub CCHARLOTTE           NC,mainjersmikesub|main|jers|mike|sub|mainjers
+Ben & Jerry's Gatlingatlinburg,Food & Dining,Ice Cream/Dessert,99,BEN & JERRY'S GATLINGatlinburg          TN,benjerrysgatlingatli|ben|jerry's|gatlingatlinburg|benjerry's
+Gglpay Waffle De Lysgatlinburg,Food & Dining,Breakfast/Brunch,99,GglPay WAFFLE DE LYSGatlinburg          TN,gglpaywaffledelysgat|gglpay|waffle|lysgatlinburg|gglpaywaffle
+Wmt Plus Jul 2025,Bills & Utilities,Subscriptions,99,WMT PLUS JUL 2025   WALMART.COM         AR,wmtplusjul2025|wmt|plus|jul|2025|wmtplus
+Family Dollar 000011sevierville,Shopping,Discount Stores,99,FAMILY DOLLAR 000011SEVIERVILLE         TN,familydollar000011se|family|dollar|000011sevierville|familydollar
+Gorilla T 5 Dsevierville,Shopping,Gift/Souvenir Shops,99,AplPay GORILLA T 5 DSEVIERVILLE         TN,gorillat5dseviervill|gorilla|dsevierville|gorilladsevierville
+Food City Pigeon Forge,Shopping,Groceries,99,FOOD CITY           PIGEON FORGE        TN,foodcitypigeonforge|food|city|pigeon|forge|foodcity
+King S Family Distilsevierville,Entertainment,Tourism/Recreation,99,KING S FAMILY DISTILSEVIERVILLE         TN,kingsfamilydistilsev|king|family|distilsevierville|kingfamily
+Parker Fireworks Seymour,Shopping,Seasonal/Holiday,99,PARKER FIREWORKS    SEYMOUR             TN,parkerfireworksseymo|parker|fireworks|seymour|parkerfireworks
+Goose Island Brewingchicago,Food & Dining,Brewery/Bar,99,GOOSE ISLAND BREWINGCHICAGO             IL,gooseislandbrewingch|goose|island|brewingchicago|gooseisland
+Publican Ord Chicago,Food & Dining,Restaurants,99,Publican ORD        Chicago             IL,publicanordchicago|publican|ord|chicago|publicanord
+Panda Express,Food & Dining,Restaurants,95,PANDA EXPRESS #2712 GLENDALE HEIG       IL,pandaexpress|panda|express
+Platinum Saks Credit,Income,Credit Card Rewards,99,PLATINUM SAKS CREDIT,platinumsakscredit|platinum|saks|credit|platinumsaks
+Saksfifthavenue,Shopping,Luxury Retail,99,SAKSFIFTHAVENUE.COM https://www.saksfiftMD,saksfifthavenuecomht|saksfifthavenue.com|https://www.saksfiftmd|saksfifthavenue.comhttps://www.saksfiftmd
+Thai Siri Restaurant,Food & Dining,Restaurants,95,THAI SIRI RESTAURANT224-717-6294        IL,thaisirirestaurant22|thai|siri|restaurant224-717-6294|thaisiri
+Dollar Generacarol Stream,Shopping,Discount Stores,99,AplPay DOLLAR GENERACAROL STREAM        IL,dollargeneracarolstr|dollar|generacarol|stream|dollargeneracarol
+Gglpay Streamwood Oastreamwood,Technology,Payment Processing,99,GglPay STREAMWOOD OASTREAMWOOD          IL,gglpaystreamwoodoast|gglpay|streamwood|oastreamwood|gglpaystreamwood
+Fruitful Yield,Shopping,Health Food/Natural,99,FRUITFUL YIELD #1114BLOOMINGDALE        IL,fruitfulyield1114blo|fruitful|yield|#1114bloomingdale|fruitfulyield
+Modmedus_mp Suburbanbartlett,Healthcare,Medical Services,99,MODMEDUS_MP*SUBURBANBARTLETT            IL,modmedusmpsuburbanba|modmedus_mp|suburbanbartlett|modmedus_mpsuburbanbartlett
+Nyx=canteen Chicago Bloomingdale,Food & Dining,Vending/Cafeteria,99,NYX=CANTEEN CHICAGO BLOOMINGDALE        IL,nyxcanteenchicagoblo|nyx=canteen|chicago|bloomingdale|nyx=canteenchicago
+Desi Bazaar Glendale Heig,Shopping,Ethnic Grocery,99,DESI BAZAAR         GLENDALE HEIG       IL,desibazaarglendalehe|desi|bazaar|glendale|heig|desibazaar
+Ba High 520334510349crawley Rh10,Travel,Travel Services,99,BA HIGH 520334510349CRAWLEY RH10        GB,bahigh520334510349cr|high|520334510349crawley|rh10|high520334510349crawley
+Cko Heimaleiga 68620reykjavvk,Travel,Lodging,99,CKO*HEIMALEIGA 68620REYKJAVVK           IS,ckoheimaleiga68620re|cko|heimaleiga|68620reykjavvk|ckoheimaleiga
+Buckingham Arms London,Food & Dining,Pubs/Bars,99,BUCKINGHAM ARMS     LONDON              GB,buckinghamarmslondon|buckingham|arms|london|buckinghamarms
+Gglpay Tfl Travel Chtfl.gov.uk/cp,Transportation,Public Transit,99,GglPay TFL TRAVEL CHTFL.GOV.UK/CP       GB,gglpaytfltravelchtfl|gglpay|tfl|travel|chtfl.gov.uk/cp|gglpaytfl
+London Tax Londontawhitstable,Transportation,Taxi/Rideshare,99,LONDON TAX* LONDONTAWHITSTABLE          GB,londontaxlondontawhi|london|tax|londontawhitstable|londontax
+Tst-southbank Charcolondon,Financial Services,Banking/Finance,99,TST-SOUTHBANK CHARCOLONDON              GB,tstsouthbankcharcolo|tst-southbank|charcolondon|tst-southbankcharcolondon
+Chickies & Petes Ai,Food & Dining,Sports Bar,99,CHICKIES & PETES AI TINICUM TOWNSHIP    PA,chickiespetesai|chickies|petes|chickiespetes
+Ishkabibbles Inc,Food & Dining,Fast Food,99,ISHKABIBBLES INC 000PHILADELPHIA        PA,ishkabibblesinc|ishkabibbles|inc
+Philadelphia Duty free,Shopping,Duty Free,99,PHILADELPHIA DF (AW9MIAMI               FL,philadelphiadfaw9mia|philadelphia|(aw9miami|philadelphia(aw9miami
+Red Owl & Stratus,Food & Dining,Restaurants,99,RED OWL & STRATUS   PHILADELPHIA        PA,redowlstratus|red|owl|stratus|redowl
+Amex Clear Plus Credit,Income,Credit Card Rewards,99,AMEX CLEAR PLUS CREDIT,amexclearpluscredit|amex|clear|plus|credit|amexclear
+Carol Stream Park Dicarol,Entertainment,Recreation Centers,99,CAROL STREAM PARK DICAROL STREAM        IL,carolstreamparkdicar|carol|stream|park|dicarol|carolstream
+Clear Clearme.com Clearme.com,Technology,Security Services,99,CLEAR  *CLEARME.COM CLEARME.COM         NY,clearclearmecomclear|clear|clearme.com|clearclearme.com
+Sixflags,Entertainment,Amusement Parks,99,SIXFLAGS GAMGURNEEIL847-249-2133        IL,sixflagsgamgurneeil8|sixflags|gamgurneeil847-249-2133|sixflagsgamgurneeil847-249-2133
+Doghaus Chicago,Food & Dining,Fast Casual,99,DOGHAUS             CHICAGO             IL,doghauschicago|doghaus|chicago
+P.f.chang's,Food & Dining,Asian Cuisine,99,P.F.CHANG'S 7002 OLOCHICAGO             IL,pfchangs|p.f.chang's
+Parkingmeter5 877242chicago,Transportation,Parking,99,PARKINGMETER5 877242CHICAGO             IL,parkingmeter5877242c|parkingmeter5|877242chicago|parkingmeter5877242chicago
+Tree House Tunnchicago,Food & Dining,Restaurants,99,TST* TREE HOUSE TUNNCHICAGO             IL,treehousetunnchicago|tree|house|tunnchicago|treehouse
+Dd/br #308537 Q35 30bartlett,Food & Dining,Coffee Shop,99,DD/BR #308537 Q35 30BARTLETT            IL,ddbr308537q3530bartl|dd/br|#308537|q35|30bartlett|dd/br#308537
+Streamwood Oaks Golfstreamwood,Entertainment,Golf Courses,99,STREAMWOOD OAKS GOLFSTREAMWOOD          IL,streamwoodoaksgolfst|streamwood|oaks|golfstreamwood|streamwoodoaks
+Blackwoochicago,Food & Dining,BBQ/Smokehouse,99,AplPay TST* BLACKWOOCHICAGO             IL,blackwoochicago
+Starbucks London,Food & Dining,Restaurants,95,STARBUCKS           LONDON              GB,starbuckslondon|starbucks|london
+India Foodie Lounge Bartlett,Food & Dining,Indian Cuisine,99,INDIA FOODIE LOUNGE BARTLETT            IL,indiafoodieloungebar|india|foodie|lounge|bartlett|indiafoodie
+Kohl's Wheaton,Shopping,Department Stores,99,KOHL'S              WHEATON             IL,kohlswheaton|kohl's|wheaton|kohl'swheaton
+Lacoste #472 Chicagoaurora,Shopping,Clothing/Apparel,99,LACOSTE #472 CHICAGOAURORA              IL,lacoste472chicagoaur|lacoste|#472|chicagoaurora|lacoste#472
+The North Face Denver,Shopping,Outdoor/Sporting Goods,99,THE NORTH FACE      DENVER              CO,northfacedenver|the|north|face|denver|thenorth
+Joann Stores,Shopping,Arts & Crafts,99,JOANN STORES #2048 2BLOOMINGDALE        IL,joannstores|joann|stores
+New Balance Athleticboston,Shopping,Athletic/Footwear,99,NEW BALANCE ATHLETICBOSTON              MA,newbalanceathleticbo|new|balance|athleticboston|newbalance
+"Oakbrook, Il-hco.",Shopping,Clothing/Apparel,99,"OAKBROOK, IL-HCO. 00OAK BROOK           IL","oakbrookilhco|oakbrook,|il-hco.|oakbrook,il-hco."
+Caseys,Transportation,Gas,99,CASEYS #6518 0000065CAROL STREAM        IL,caseys
+Churro Factory,Food & Dining,Desserts/Sweets,99,CHURRO FACTORY 0000 AURORA              IL,churrofactory|churro|factory
+Illinois Eyecare Assbloomingdale,Healthcare,Vision/Optometry,99,ILLINOIS EYECARE ASSBLOOMINGDALE        IL,illinoiseyecareassbl|illinois|eyecare|assbloomingdale|illinoiseyecare
+Starbucks 800-782-7282,Food & Dining,Restaurants,95,STARBUCKS           800-782-7282        WA,starbucks8007827282|starbucks|800-782-7282|starbucks800-782-7282
+Kong Dog(aurora) Chicago,Food & Dining,Fast Food,99,KONG DOG(AURORA)    CHICAGO             IL,kongdogaurorachicago|kong|dog(aurora)|chicago|kongdog(aurora)
+The Beach Hutmichigan City,Food & Dining,Cafe/Coffee Shop,99,AplPay THE BEACH HUTMichigan City       IN,beachhutmichigancity|the|beach|hutmichigan|city|thebeach
+Athena Restaurachicago,Food & Dining,Greek Cuisine,99,TST* ATHENA RESTAURACHICAGO             IL,athenarestaurachicag|athena|restaurachicago|athenarestaurachicago
+Uic Parking Serviceschicago,Transportation,Parking,99,UIC PARKING SERVICESCHICAGO             IL,uicparkingservicesch|uic|parking|serviceschicago|uicparking
+Uic Pavilion & Forumchicago,Entertainment,Event Venues,99,UIC PAVILION & FORUMCHICAGO             IL,uicpavilionforumchic|uic|pavilion|forumchicago|uicpavilion
+Mcdonald's F2chicago,Food & Dining,Restaurants,95,AplPay MCDONALD'S F2CHICAGO             IL,mcdonaldsf2chicago|mcdonald's|f2chicago|mcdonald'sf2chicago
+One Taco Dos Tebartlett,Food & Dining,Mexican Cuisine,99,TST* ONE TACO DOS TEBARTLETT            IL,onetacodostebartlett|one|taco|dos|tebartlett|onetaco
+Dhc Melrose Pmelrose Park,Healthcare,Medical Services,99,AplPay DHC MELROSE PMELROSE PARK        IL,dhcmelrosepmelrosepa|dhc|melrose|pmelrose|park|dhcmelrose
+Merlin Complete Autocarol Stream,Transportation,Car Care/Maintenance,99,MERLIN COMPLETE AUTOCAROL STREAM        IL,merlincompleteautoca|merlin|complete|autocarol|stream|merlincomplete
+Elmhurst Ppd Mychartelmhurst,Healthcare,Pediatric Services,99,ELMHURST PPD MYCHARTELMHURST            IL,elmhurstppdmychartel|elmhurst|ppd|mychartelmhurst|elmhurstppd
+Windsurf Mountain View,Technology,Software/Development,99,WINDSURF            MOUNTAIN VIEW       CA,windsurfmountainview|windsurf|mountain|view|windsurfmountain
+Chipotle Mex Newport Beach,Food & Dining,Restaurants,95,AplPay CHIPOTLE MEX NEWPORT BEACH       CA,chipotlemexnewportbe|chipotle|mex|newport|beach|chipotlemex
+Store Hanover Park,Shopping,General Retail,99,STORE               HANOVER PARK        IL,storehanoverpark|store|hanover|park|storehanover
+Maxlimo.com Westmont,Transportation,Limousine Service,99,MAXLIMO.COM         WESTMONT            IL,maxlimocomwestmont|maxlimo.com|westmont|maxlimo.comwestmont
+Federales Chicago,Food & Dining,Mexican Cuisine,99,FEDERALES           CHICAGO             IL,federaleschicago|federales|chicago
+Anita Dee Yacht Charchicago,Entertainment,Boat Charters,99,ANITA DEE YACHT CHARCHICAGO             IL,anitadeeyachtcharchi|anita|dee|yacht|charchicago|anitadee
+Wheaton North Falconwheaton,Education,School Activities,99,WHEATON NORTH FALCONWheaton             IL,wheatonnorthfalconwh|wheaton|north|falconwheaton|wheatonnorth
+Best Buy Bloomingdale,Technology,Electronics,95,BEST BUY            BLOOMINGDALE        IL,bestbuybloomingdale|best|buy|bloomingdale|bestbuy
+Bright Light Medical217-2474359,Healthcare,Medical Imaging,99,BRIGHT LIGHT MEDICAL217-2474359         IL,brightlightmedical21|bright|light|medical217-2474359|brightlight
+Www.perplexity.ai San Francisco,Technology,AI/Software,99,WWW.PERPLEXITY.AI   SAN FRANCISCO       CA,wwwperplexityaisanfr|www.perplexity.ai|san|francisco|www.perplexity.aisan
+Accutax Inc Schaumburg,Financial Services,Tax Services,99,ACCUTAX INC         Schaumburg          IL,accutaxincschaumburg|accutax|inc|schaumburg|accutaxinc
+America's Best # 547bloomingdale,Healthcare,Vision/Optometry,99,AMERICA'S BEST # 547BLOOMINGDALE        IL,americasbest547bloom|america's|best|547bloomingdale|america'sbest
+2nd Street Lichicago,Shopping,Secondhand/Consignment,99,AplPay 2ND STREET LICHICAGO             IL,2ndstreetlichicago|2nd|street|lichicago|2ndstreet
+Google One G.co/helppay#,Technology,Cloud Storage,99,GOOGLE *GOOGLE ONE   G.CO/HELPPAY#      CA,googleonegcohelppay|google|one|g.co/helppay#|googleone
+Trugreen Lockbox 800-878-4733,Home Services,Lawn Care,99,TRUGREEN LOCKBOX    800-878-4733        TN,trugreenlockbox80087|trugreen|lockbox|800-878-4733|trugreenlockbox
+7103413 - Distillerymississauga,Food & Dining,Brewery/Distillery,99,7103413 - DISTILLERYMISSISSAUGA,7103413distillerymis|7103413|distillerymississauga|7103413distillerymississauga
+"Adidas America, Inc Aurora",Shopping,Athletic/Footwear,99,"ADIDAS AMERICA, INC AURORA              IL","adidasamericaincauro|adidas|america,|inc|aurora|adidasamerica,"
+Aeropostale Aurora,Shopping,Clothing/Apparel,99,AEROPOSTALE         AURORA              IL,aeropostaleaurora|aeropostale|aurora
+Jack Astor's Scarborscarborough,Food & Dining,Restaurants,99,JACK ASTOR'S SCARBORSCARBOROUGH,jackastorsscarborsca|jack|astor's|scarborscarborough|jackastor's
+Scaddabush Scarborouscarborough,Food & Dining,Italian Cuisine,99,SCADDABUSH SCARBOROUSCARBOROUGH,scaddabushscarborous|scaddabush|scarborouscarborough|scaddabushscarborouscarborough
+China Palace 2053564brampton,Food & Dining,Chinese Cuisine,99,CHINA PALACE 2053564BRAMPTON,chinapalace2053564br|china|palace|2053564brampton|chinapalace
+Duty Free by Nuance,Shopping,Duty Free,99,DUTY FREE BY NUANCE WOOD DALE           IL,dutyfreenuance|duty|free|nuance|dutyfree
+Quest Diagnostics 800-888-8333,Healthcare,Medical Testing,99,QUEST DIAGNOSTICS   800-888-8333        IL,questdiagnostics8008|quest|diagnostics|800-888-8333|questdiagnostics
+Online Payment - Thank,Financial Services,Payment Processing,99,ONLINE PAYMENT - THANK YOU,onlinepaymentthank|online|payment|thank|onlinepayment
+A2b Indian Veg Restawarrenville,Food & Dining,Indian Cuisine,99,A2B INDIAN VEG RESTAWARRENVILLE         IL,a2bindianvegrestawar|a2b|indian|veg|restawarrenville|a2bindian
+Popeyes Chickbloomingdale,Food & Dining,Fast Food,99,AplPay POPEYES CHICKBLOOMINGDALE        IL,popeyeschickblooming|popeyes|chickbloomingdale|popeyeschickbloomingdale
+Kohl's Aurora,Shopping,Department Store,99,KOHL'S              AURORA              IL,kohlsaurora|kohl's|aurora|kohl'saurora
+Kohl's Bloomingdale,Shopping,Department Store,99,KOHL'S              BLOOMINGDALE        IL,kohlsbloomingdale|kohl's|bloomingdale|kohl'sbloomingdale
+Dufry Shops Colombo Seeduwa,Travel,Duty Free Shop,99,DUFRY SHOPS COLOMBO SEEDUWA             LK,dufryshopscolombosee|dufry|shops|colombo|seeduwa|dufryshops
+Auntie Anne's Pretzeschaumburg,Food & Dining,Fast Food,99,AUNTIE ANNE'S PRETZESCHAUMBURG          IL,auntieannespretzesch|auntie|anne's|pretzeschaumburg|auntieanne's
+Falafill 5 Woodfieldschaumburg,Food & Dining,Mediterranean,99,FALAFILL 5 WOODFIELDSCHAUMBURG          IL,falafill5woodfieldsc|falafill|woodfieldschaumburg|falafillwoodfieldschaumburg
+Hollister,Shopping,Clothing/Apparel,99,HOLLISTER #0127 0000SCHAUMBURG          IL,hollister
+Macys Woodfield,Shopping,Department Store,99,MACYS  WOODFIELD 000SCHAUMBURG          IL,macyswoodfield|macys|woodfield
+Mtrpl Dep Inr Mumbai,Transportation,Train/Metro Station,99,MTRPL DEP INR       MUMBAI              MA,mtrpldepinrmumbai|mtrpl|dep|inr|mumbai|mtrpldep
+Learn Speak G.co/helppay#,Technology,Software/Apps,99,GOOGLE *LEARN SPEAK  G.CO/HELPPAY#      CA,learnspeakgcohelppay|learn|speak|g.co/helppay#|learnspeak
+Ord Hub 51 Ord,Food & Dining,Airport Restaurant,99,ORD HUB 51 ORD HUB 5CHICAGO             IL,ordhub51ord|ord|hub|ordhub
+Uncle Stus Smoke &,Shopping,Tobacco/Vape Shop,99,UNCLE STUS SMOKE & VCAROL STREAM        IL,unclestussmoke|uncle|stus|smoke|unclestus
+American Taxi Dispatcarol Stream,Transportation,Taxi/Cab Service,99,AMERICAN TAXI DISPATCarol Stream        IL,americantaxidispatca|american|taxi|dispatcarol|stream|americantaxi
+Praca A Sao Paulo,Food & Dining,Food Court,99,PRACA A             SAO PAULO           SP,pracaasaopaulo|praca|sao|paulo|pracasao
+Sao Paulo Airport Guarulhos,Travel,Duty Free Shop,99,SAO PAULO AIRPORT   GUARULHOS,saopauloairportguaru|sao|paulo|airport|guarulhos|saopaulo
+Omada Bar E Restaurasao,Food & Dining,Bar/Pub,99,OMADA BAR E RESTAURASAO PAULO,omadabarerestaurasao|omada|bar|restaurasao|omadabar
+Zahra Spa E Estet,Personal Care,Spa/Beauty,99,ZAHRA SPA E ESTET   SAO PAULO,zahraspaeestet|zahra|spa|estet|zahraspa
+Chico Hamburger Sao Paulo,Food & Dining,Fast Food,99,CHICO HAMBURGER     SAO PAULO           SP,chicohamburgersaopau|chico|hamburger|sao|paulo|chicohamburger
+Kuldeep Singh Aulakhsao Paulo,Technology,Electronics Repair,99,KULDEEP SINGH AULAKHSAO PAULO           SP,kuldeepsinghaulakhsa|kuldeep|singh|aulakhsao|paulo|kuldeepsingh
+Mp Caldoaquario Osasco,Shopping,Pet Store,99,MP *CALDOAQUARIO    OSASCO,mpcaldoaquarioosasco|caldoaquario|osasco|caldoaquarioosasco
+Bar Lanch Nobrega E,Food & Dining,Bar/Pub,99,BAR LANCH NOBREGA E SAO PAULO           SP,barlanchnobregae|bar|lanch|nobrega|barlanch
+Bhbaredanceteria Sao Paulo,Entertainment,Nightclub,99,Bhbaredanceteria    SAO PAULO,bhbaredanceteriasaop|bhbaredanceteria|sao|paulo|bhbaredanceteriasao
+Linkedinpre 9784653lnkd.in/bill,Technology,Software/Apps,99,LINKEDINPRE *9784653LNKD.IN/BILL        CA,linkedinpre9784653ln|linkedinpre|9784653lnkd.in/bill|linkedinpre9784653lnkd.in/bill
+Blem Ibirapuera Sao Paulo,Food & Dining,Bakery/Cafe,99,BLEM IBIRAPUERA     SAO PAULO           SP,blemibirapuerasaopau|blem|ibirapuera|sao|paulo|blemibirapuera
+Maxima Administracaosao Paulo,Financial Services,Property Management,99,MAXIMA ADMINISTRACAOSAO PAULO,maximaadministracaos|maxima|administracaosao|paulo|maximaadministracaosao
+Oxxo Ibira Mall Sao,Shopping,Convenience Store,99,OXXO IBIRA MALL     SAO PAULO,oxxoibiramallsao|oxxo|ibira|mall|sao|oxxoibira
+703 - Duty Free,Travel,Duty Free Shop,99,703 - DUTY FREE AMERMIAMI               FL,703dutyfree|703|duty|free|703duty
+Manchu Wok Hk Ord,Food & Dining,Fast Food,99,MANCHU WOK HK ORD   CHICAGO             IL,manchuwokhkord|manchu|wok|ord|manchuwok
+Rush Street T3m-h1 Bchicago,Food & Dining,Airport Restaurant,99,RUSH STREET T3M-H1 BCHICAGO             IL,rushstreett3mh1bchic|rush|street|t3m-h1|bchicago|rushstreet
+Sherwin Williams Carol Stream,Shopping,Paint/Hardware,99,SHERWIN WILLIAMS    CAROL STREAM        IL,sherwinwilliamscarol|sherwin|williams|carol|stream|sherwinwilliams
+Audible Audible.com,Technology,Software/Apps,99,Audible             audible.com         NJ,audibleaudiblecom|audible|audible.com|audibleaudible.com
+The Olive Garden Bloomingdale,Food & Dining,Restaurants,98,THE OLIVE GARDEN    BLOOMINGDALE        IL,olivegardenbloomingd|the|olive|garden|bloomingdale|theolive
+Floor & Decor Lombard,Shopping,Home Improvement,99,FLOOR & DECOR       LOMBARD             IL,floordecorlombard|floor|decor|lombard|floordecor
+Menards Glendale Heiglendale Heig,Shopping,Home Improvement,99,MENARDS GLENDALE HEIGLENDALE HEIG       IL,menardsglendaleheigl|menards|glendale|heiglendale|heig|menardsglendale
+Credit For Benefit Err,Financial Services,Credit Card Adjustment,99,Credit for Benefit err,creditforbenefiterr|credit|for|benefit|err|creditfor
+Vcn Cookcodorcitatiochicago,Technology,Software/Apps,99,VCN*COOKCODORCITATIOCHICAGO             IL,vcncookcodorcitatioc|vcn|cookcodorcitatiochicago|vcncookcodorcitatiochicago
+Binny's Beverage Depbloomingdale,Shopping,Liquor Store,99,BINNY'S BEVERAGE DEPBLOOMINGDALE        IL,binnysbeveragedepblo|binny's|beverage|depbloomingdale|binny'sbeverage
+Ipanic Escaperoom St. Charles,Entertainment,Escape Room,99,IPANIC ESCAPEROOM   St. Charles         IL,ipanicescaperoomstch|ipanic|escaperoom|st.|charles|ipanicescaperoom
+Olive Garden 0021457saint Charles,Food & Dining,Restaurants,98,OLIVE GARDEN 0021457SAINT CHARLES       IL,olivegarden0021457sa|olive|garden|0021457saint|charles|olivegarden

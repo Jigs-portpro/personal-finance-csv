@@ -26,7 +26,7 @@ import {
   ArrowUp,
   ArrowDown
 } from 'lucide-react';
-import { transactionsAPI } from '@/utils/api';
+import { transactionsAPI, merchantsAPI } from '@/utils/api';
 import { format } from 'date-fns';
 import { getAllCategories, getSubcategoriesForCategory } from '@/config/categories';
 
@@ -102,6 +102,7 @@ export default function TransactionsPage() {
   const [bulkEditCategory, setBulkEditCategory] = useState('');
   const [bulkEditSubcategory, setBulkEditSubcategory] = useState('');
   const [bulkEditDescription, setBulkEditDescription] = useState('');
+  const [bulkEditActualSubcategories, setBulkEditActualSubcategories] = useState<string[]>([]);
   
   // Individual edit state
   const [editingTransaction, setEditingTransaction] = useState<string | null>(null);
@@ -114,6 +115,9 @@ export default function TransactionsPage() {
   // Anomaly details state
   const [expandedAnomalies, setExpandedAnomalies] = useState<string[]>([]);
 
+  // Actual subcategories from merchants
+  const [actualSubcategories, setActualSubcategories] = useState<string[]>([]);
+
   // Data fetching
   useEffect(() => {
     fetchTransactions();
@@ -122,6 +126,15 @@ export default function TransactionsPage() {
   useEffect(() => {
     fetchFilterOptions();
   }, []); // Only fetch filter options once on mount
+
+  // Fetch actual subcategories when category changes
+  useEffect(() => {
+    if (selectedCategory) {
+      fetchActualSubcategories(selectedCategory);
+    } else {
+      setActualSubcategories([]);
+    }
+  }, [selectedCategory]);
 
   // Debounced search effect
   useEffect(() => {
@@ -203,6 +216,17 @@ export default function TransactionsPage() {
       }
     } catch (err) {
       console.error('Failed to fetch filter options:', err);
+    }
+  };
+
+  const fetchActualSubcategories = async (category: string) => {
+    try {
+      const response = await merchantsAPI.getActualSubcategories(category);
+      if (response.success) {
+        setActualSubcategories(response.data.subcategories);
+      }
+    } catch (err) {
+      console.error('Failed to fetch actual subcategories:', err);
     }
   };
 
@@ -375,41 +399,42 @@ export default function TransactionsPage() {
             />
           </div>
           
-          {/* Category/Subcategory Filter */}
+          {/* Category Filter */}
           <select
-            value={selectedCategory ? `${selectedCategory}${selectedSubcategory ? `|${selectedSubcategory}` : ''}` : ''}
+            value={selectedCategory}
             onChange={(e) => {
-              const value = e.target.value;
-              if (!value) {
-                setSelectedCategory('');
-                setSelectedSubcategory('');
-              } else if (value.includes('|')) {
-                const [category, subcategory] = value.split('|');
-                setSelectedCategory(category);
-                setSelectedSubcategory(subcategory);
-              } else {
-                setSelectedCategory(value);
-                setSelectedSubcategory('');
-              }
+              setSelectedCategory(e.target.value);
+              setSelectedSubcategory(''); // Reset subcategory when category changes
               setCurrentPage(1);
             }}
             className="rounded-lg bg-gray-800/50 py-2 px-3 text-sm text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none min-w-48"
           >
             <option value="">All Categories</option>
-            {getAllCategories().map((category) => {
-              const subcategories = getSubcategoriesForCategory(category);
-              return [
-                <option key={category} value={category} className="font-semibold">
-                  📁 {category}
-                </option>,
-                ...subcategories.map(subcategory => (
-                  <option key={`${category}|${subcategory}`} value={`${category}|${subcategory}`} className="pl-4">
-                    &nbsp;&nbsp;&nbsp;📄 {subcategory}
-                  </option>
-                ))
-              ];
-            })}
+            {getAllCategories().map((category) => (
+              <option key={category} value={category}>
+                📁 {category}
+              </option>
+            ))}
           </select>
+
+          {/* Subcategory Filter - Only show when category is selected */}
+          {selectedCategory && (
+            <select
+              value={selectedSubcategory}
+              onChange={(e) => {
+                setSelectedSubcategory(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="rounded-lg bg-gray-800/50 py-2 px-3 text-sm text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none min-w-48"
+            >
+              <option value="">All Subcategories</option>
+              {actualSubcategories.map((subcategory) => (
+                <option key={subcategory} value={subcategory}>
+                  📄 {subcategory}
+                </option>
+              ))}
+            </select>
+          )}
           
           {/* Account Filter */}
           <select
@@ -936,9 +961,24 @@ export default function TransactionsPage() {
                     <label className="block text-sm font-medium text-gray-300 mb-2">Category</label>
                     <select
                       value={bulkEditCategory}
-                      onChange={(e) => {
-                        setBulkEditCategory(e.target.value);
+                      onChange={async (e) => {
+                        const category = e.target.value;
+                        setBulkEditCategory(category);
                         setBulkEditSubcategory('');
+
+                        // Fetch actual subcategories for bulk edit
+                        if (category) {
+                          try {
+                            const response = await merchantsAPI.getActualSubcategories(category);
+                            if (response.success) {
+                              setBulkEditActualSubcategories(response.data.subcategories);
+                            }
+                          } catch (err) {
+                            console.error('Failed to fetch bulk edit subcategories:', err);
+                          }
+                        } else {
+                          setBulkEditActualSubcategories([]);
+                        }
                       }}
                       className="w-full rounded-lg bg-gray-800/50 py-2 px-3 text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
                     >
@@ -958,7 +998,7 @@ export default function TransactionsPage() {
                         className="w-full rounded-lg bg-gray-800/50 py-2 px-3 text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
                       >
                         <option value="">Select Subcategory</option>
-                        {getSubcategoriesForCategory(bulkEditCategory).map((subcategory) => (
+                        {bulkEditActualSubcategories.map((subcategory) => (
                           <option key={subcategory} value={subcategory}>{subcategory}</option>
                         ))}
                       </select>

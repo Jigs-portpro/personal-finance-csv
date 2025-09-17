@@ -1,8 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ArrowLeft, Search, Filter, Edit, Trash2, Merge, Users, Building, CheckCircle, AlertCircle, Star } from 'lucide-react';
+import { ArrowLeft, Search, Filter, Edit, Trash2, Merge, Users, Building, CheckCircle, AlertCircle, Star, Upload, FileText, X } from 'lucide-react';
 import Link from 'next/link';
+import { merchantsAPI } from '@/utils/api';
+import toast from 'react-hot-toast';
 
 interface Merchant {
   merchant_id: string;
@@ -40,6 +42,13 @@ export default function MerchantsPage() {
   const [selectedMerchants, setSelectedMerchants] = useState<string[]>([]);
   const [editingMerchant, setEditingMerchant] = useState<Merchant | null>(null);
   const [mergeMode, setMergeMode] = useState(false);
+
+  // Upload state
+  const [showUploadModal, setShowUploadModal] = useState(false);
+  const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [uploadText, setUploadText] = useState('');
+  const [uploadFormat, setUploadFormat] = useState<'csv' | 'json'>('json');
+  const [isUploading, setIsUploading] = useState(false);
 
   const categories = [
     'Food & Dining',
@@ -181,6 +190,155 @@ export default function MerchantsPage() {
     return 'text-red-400';
   };
 
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setUploadFile(file);
+
+      // Auto-detect format from file extension
+      if (file.name.endsWith('.json')) {
+        setUploadFormat('json');
+      } else if (file.name.endsWith('.csv')) {
+        setUploadFormat('csv');
+      }
+
+      // Read file content for preview
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const content = e.target?.result as string;
+        setUploadText(content.substring(0, 1000)); // Show first 1000 chars for preview
+      };
+      reader.readAsText(file);
+    }
+  };
+
+  const parseCSV = (csvText: string) => {
+    const lines = csvText.trim().split('\n');
+    if (lines.length < 2) {
+      throw new Error('CSV must have at least a header row and one data row');
+    }
+
+    const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
+    const merchants = [];
+
+    for (let i = 1; i < lines.length; i++) {
+      const values = lines[i].split(',').map(v => v.trim().replace(/"/g, ''));
+      if (values.length < headers.length) continue;
+
+      const merchant: any = {};
+      headers.forEach((header, index) => {
+        merchant[header] = values[index];
+      });
+
+      // Convert string booleans
+      if (merchant.user_verified === 'true' || merchant.user_verified === 'True') {
+        merchant.user_verified = true;
+      } else if (merchant.user_verified === 'false' || merchant.user_verified === 'False') {
+        merchant.user_verified = false;
+      }
+
+      // Convert confidence score to number
+      if (merchant.confidence_score) {
+        merchant.confidence_score = parseInt(merchant.confidence_score);
+      }
+
+      // Parse original_names if it's a string (support pipe-separated values)
+      if (merchant.original_names && typeof merchant.original_names === 'string') {
+        try {
+          // First try JSON parsing
+          merchant.original_names = JSON.parse(merchant.original_names);
+        } catch {
+          // If JSON parsing fails, try pipe-separated values
+          if (merchant.original_names.includes('|')) {
+            merchant.original_names = merchant.original_names.split('|').map(name => name.trim()).filter(name => name.length > 0);
+          } else {
+            // Single value
+            merchant.original_names = [merchant.original_names];
+          }
+        }
+      }
+
+      // Parse match_patterns if it's a string (support pipe-separated values)
+      if (merchant.match_patterns && typeof merchant.match_patterns === 'string') {
+        try {
+          // First try JSON parsing
+          merchant.match_patterns = JSON.parse(merchant.match_patterns);
+        } catch {
+          // If JSON parsing fails, try pipe-separated values
+          if (merchant.match_patterns.includes('|')) {
+            merchant.match_patterns = merchant.match_patterns.split('|').map(pattern => pattern.trim()).filter(pattern => pattern.length > 0);
+          } else {
+            // Single value
+            merchant.match_patterns = [merchant.match_patterns];
+          }
+        }
+      }
+
+      merchants.push(merchant);
+    }
+
+    return merchants;
+  };
+
+  const handleUploadSubmit = async () => {
+    try {
+      setIsUploading(true);
+      let merchants;
+
+      if (uploadFile) {
+        // Parse file content
+        const fileContent = await uploadFile.text();
+
+        if (uploadFormat === 'csv') {
+          merchants = parseCSV(fileContent);
+        } else {
+          merchants = JSON.parse(fileContent);
+        }
+      } else if (uploadText.trim()) {
+        // Parse text input
+        if (uploadFormat === 'csv') {
+          merchants = parseCSV(uploadText);
+        } else {
+          merchants = JSON.parse(uploadText);
+        }
+      } else {
+        throw new Error('Please provide either a file or text input');
+      }
+
+      // Ensure merchants is an array
+      if (!Array.isArray(merchants)) {
+        throw new Error('Data must be an array of merchants');
+      }
+
+      const response = await merchantsAPI.uploadMerchants(merchants, uploadFormat);
+
+      if (response.success) {
+        toast.success(`Successfully processed ${response.data.total_processed} merchants: ${response.data.created} created, ${response.data.updated} updated`);
+
+        if (response.data.errors.length > 0) {
+          toast.error(`${response.data.errors.length} errors occurred during upload`);
+          console.error('Upload errors:', response.data.errors);
+        }
+
+        // Reset form and refresh data
+        setShowUploadModal(false);
+        setUploadFile(null);
+        setUploadText('');
+        fetchMerchants();
+      } else {
+        toast.error(response.message || 'Upload failed');
+        if (response.errors) {
+          console.error('Validation errors:', response.errors);
+        }
+      }
+    } catch (error) {
+      console.error('Upload error:', error);
+      toast.error(error instanceof Error ? error.message : 'Upload failed');
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen py-8 bg-black neon-grid">
@@ -217,6 +375,13 @@ export default function MerchantsPage() {
             </p>
           </div>
           <div className="flex items-center space-x-4">
+            <button
+              onClick={() => setShowUploadModal(true)}
+              className="glow-button glow-button-sm flex items-center space-x-2"
+            >
+              <Upload className="w-4 h-4" />
+              <span>Upload Merchants</span>
+            </button>
             <button
               onClick={() => setMergeMode(!mergeMode)}
               className={`px-4 py-2 rounded-lg transition-colors ${
@@ -505,6 +670,146 @@ export default function MerchantsPage() {
                 >
                   Save Changes
                 </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Upload Modal */}
+        {showUploadModal && (
+          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+            <div className="finance-card max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="flex justify-between items-center mb-6">
+                <h3 className="text-xl font-semibold text-white">Upload Merchants</h3>
+                <button
+                  onClick={() => {
+                    setShowUploadModal(false);
+                    setUploadFile(null);
+                    setUploadText('');
+                  }}
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              <div className="space-y-6">
+                {/* Format Selection */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">Format</label>
+                  <div className="flex space-x-4">
+                    <label className="flex items-center">
+                      <input
+                        type="radio"
+                        name="format"
+                        value="json"
+                        checked={uploadFormat === 'json'}
+                        onChange={(e) => setUploadFormat(e.target.value as 'json' | 'csv')}
+                        className="mr-2"
+                      />
+                      <span className="text-white">JSON</span>
+                    </label>
+                    <label className="flex items-center">
+                      <input
+                        type="radio"
+                        name="format"
+                        value="csv"
+                        checked={uploadFormat === 'csv'}
+                        onChange={(e) => setUploadFormat(e.target.value as 'json' | 'csv')}
+                        className="mr-2"
+                      />
+                      <span className="text-white">CSV</span>
+                    </label>
+                  </div>
+                </div>
+
+                {/* File Upload */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                    Upload File ({uploadFormat.toUpperCase()})
+                  </label>
+                  <div className="border-2 border-dashed border-gray-600 rounded-lg p-6 text-center">
+                    <input
+                      type="file"
+                      accept={uploadFormat === 'json' ? '.json' : '.csv'}
+                      onChange={handleFileUpload}
+                      className="hidden"
+                      id="file-upload"
+                    />
+                    <label
+                      htmlFor="file-upload"
+                      className="cursor-pointer flex flex-col items-center space-y-2"
+                    >
+                      <FileText className="w-12 h-12 text-gray-400" />
+                      <span className="text-white">
+                        {uploadFile ? uploadFile.name : `Click to select ${uploadFormat.toUpperCase()} file`}
+                      </span>
+                      <span className="text-gray-400 text-sm">
+                        Or paste your data in the text area below
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                {/* Text Input */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                    Or Paste {uploadFormat.toUpperCase()} Data
+                  </label>
+                  <textarea
+                    value={uploadText}
+                    onChange={(e) => setUploadText(e.target.value)}
+                    placeholder={uploadFormat === 'json'
+                      ? `[\n  {\n    "clean_name": "Starbucks",\n    "category": "Food & Dining",\n    "subcategory": "Coffee/Cafe",\n    "confidence_score": 95,\n    "original_names": ["STARBUCKS", "SBX"],\n    "match_patterns": ["starbucks", "sbx"]\n  }\n]`
+                      : `clean_name,category,subcategory,confidence_score,original_names,match_patterns\nStarbucks,Food & Dining,Coffee/Cafe,95,STARBUCKS|SBX|STARBUCK,starbucks|sbx`
+                    }
+                    className="w-full h-40 px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white font-mono text-sm focus:border-cyan-400 focus:outline-none resize-none"
+                  />
+                </div>
+
+                {/* Expected Format Info */}
+                <div className="bg-gray-800/50 rounded-lg p-4">
+                  <h4 className="text-white font-medium mb-2">Expected Fields:</h4>
+                  <div className="text-sm text-gray-300 space-y-1">
+                    <p><strong>Required:</strong> clean_name, category, subcategory</p>
+                    <p><strong>Optional:</strong> merchant_id, original_names, confidence_score, user_verified, classification_method, match_patterns</p>
+                    <p className="text-cyan-400 mt-2">
+                      💡 <strong>For CSV:</strong> Use pipe-separated values for original_names and match_patterns (e.g., "STARBUCKS|SBX|STARBUCK")
+                    </p>
+                    <p className="text-cyan-400">
+                      💡 <strong>For JSON:</strong> Use arrays for original_names and match_patterns (e.g., ["STARBUCKS", "SBX"])
+                    </p>
+                    <p className="text-yellow-400 mt-2">
+                      ⚠️ Categories and subcategories must match the predefined options in the system
+                    </p>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex justify-end space-x-3 pt-4 border-t border-gray-700">
+                  <button
+                    onClick={() => {
+                      setShowUploadModal(false);
+                      setUploadFile(null);
+                      setUploadText('');
+                    }}
+                    className="px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 transition-colors"
+                    disabled={isUploading}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={handleUploadSubmit}
+                    disabled={isUploading || (!uploadFile && !uploadText.trim())}
+                    className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
+                  >
+                    {isUploading && (
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                    )}
+                    <Upload className="w-4 h-4" />
+                    <span>{isUploading ? 'Uploading...' : 'Upload Merchants'}</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

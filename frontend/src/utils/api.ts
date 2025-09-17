@@ -259,6 +259,21 @@ export const merchantsAPI = {
     const response = await api.delete('/api/merchants/all');
     return response.data;
   },
+
+  uploadMerchants: async (merchants: any[], format = 'json') => {
+    const response = await api.post('/api/merchants/upload', {
+      merchants,
+      format,
+    });
+    return response.data;
+  },
+
+  getActualSubcategories: async (category?: string) => {
+    const response = await api.get('/api/merchants/subcategories/actual', {
+      params: category ? { category } : {},
+    });
+    return response.data;
+  },
 };
 
 export const analyticsAPI = {
