@@ -52,3 +52,4 @@ out/
 
 # Backend runtime uploads (if generated)
 backend/uploads/
+*.csv

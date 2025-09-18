@@ -16,6 +16,7 @@ class CSVProcessorService {
     this.duplicate_count = 0;
     this.error_count = 0;
     this.errors = [];
+    this.duplicates = [];
     this.batch_size = 250; // Larger batches for faster processing of big files
   }
 
@@ -50,6 +51,7 @@ class CSVProcessorService {
         duplicate_count: this.duplicate_count,
         error_count: this.error_count,
         errors: this.errors,
+        duplicates: this.duplicates,
         detected_format: {
           bank: bankFormat.detected_bank || bankFormat.bank,
           confidence: bankFormat.confidence,
@@ -71,7 +73,8 @@ class CSVProcessorService {
         processed_count: this.processed_count,
         duplicate_count: this.duplicate_count,
         error_count: this.error_count,
-        errors: [...this.errors, error.message]
+        errors: [...this.errors, error.message],
+        duplicates: this.duplicates
       };
     }
   }
@@ -245,6 +248,21 @@ class CSVProcessorService {
         const existingTransaction = await this.checkForDuplicate(rawTransaction);
         if (existingTransaction) {
           this.duplicate_count++;
+          this.duplicates.push({
+            new_transaction: {
+              date: rawTransaction.date.toISOString().split('T')[0],
+              amount: rawTransaction.amount,
+              description: rawTransaction.original_description,
+              account_type: rawTransaction.account_type
+            },
+            existing_transaction: {
+              date: existingTransaction.date.toISOString().split('T')[0],
+              amount: existingTransaction.amount,
+              description: existingTransaction.original_description,
+              account_type: existingTransaction.account_type,
+              transaction_id: existingTransaction.transaction_id
+            }
+          });
           continue;
         }
 
@@ -552,6 +570,7 @@ class CSVProcessorService {
     this.duplicate_count = 0;
     this.error_count = 0;
     this.errors = [];
+    this.duplicates = [];
   }
 
   async getProcessingStats() {

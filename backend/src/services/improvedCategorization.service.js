@@ -102,6 +102,9 @@ class ImprovedCategorizationService {
   async categorizeTransaction(transactionData) {
     try {
       const description = transactionData.description || transactionData.original_description;
+      console.log(`\n=== DEBUGGING: ${description} ===`);
+      console.log(`Merchant index size: ${this.merchantIndex.size}`);
+
       if (!description) {
         return await this.getFallbackCategorization('Unknown Transaction');
       }
@@ -124,6 +127,7 @@ class ImprovedCategorizationService {
       
       // 3. NEW: Direct lookup in master merchant index
       const directMatch = this.findDirectMerchantMatch(description);
+      console.log(`Direct match result:`, directMatch ? directMatch.clean_name : 'NONE');
       if (directMatch) {
         console.log(`Direct master merchant match: ${directMatch.clean_name} (${directMatch.confidence}%)`);
         return {
@@ -139,6 +143,7 @@ class ImprovedCategorizationService {
 
       // 4. Enhanced fuzzy matching against master list
       const fuzzyMatch = this.findFuzzyMerchantMatch(description);
+      console.log(`Fuzzy match result:`, fuzzyMatch ? fuzzyMatch.clean_name : 'NONE');
       if (fuzzyMatch && fuzzyMatch.confidence >= 75) {
         console.log(`Fuzzy master merchant match: ${fuzzyMatch.clean_name} (${fuzzyMatch.confidence}%)`);
         return {

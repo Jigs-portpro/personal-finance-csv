@@ -13,6 +13,21 @@ interface UploadResult {
   duplicate_count?: number;
   error_count?: number;
   errors?: string[];
+  duplicates?: Array<{
+    new_transaction: {
+      date: string;
+      amount: number;
+      description: string;
+      account_type: string;
+    };
+    existing_transaction: {
+      date: string;
+      amount: number;
+      description: string;
+      account_type: string;
+      transaction_id: string;
+    };
+  }>;
   jobId?: string;
   estimatedDuration?: number;
   checkStatusUrl?: string;
@@ -486,6 +501,49 @@ export default function UploadPage() {
                           {result.error_count || 0}
                         </div>
                         <div className="text-sm text-gray-300">Errors</div>
+                      </div>
+                    </div>
+                  )}
+
+                  {result.duplicates && result.duplicates.length > 0 && (
+                    <div className="mt-4">
+                      <h4 className="text-sm font-medium text-yellow-300 mb-2">
+                        🔍 Duplicate Transactions Found:
+                      </h4>
+                      <div className="space-y-2 max-h-48 overflow-y-auto">
+                        {result.duplicates.map((dup, index) => (
+                          <div key={index} className="bg-gray-800/40 border border-yellow-500/30 rounded-lg p-3 text-sm">
+                            <div className="text-yellow-300 font-medium mb-1">
+                              Duplicate #{index + 1}
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                              <div>
+                                <div className="text-gray-400 text-xs">Trying to upload:</div>
+                                <div className="text-white">
+                                  {dup.new_transaction.date} • ${Math.abs(dup.new_transaction.amount).toFixed(2)}
+                                </div>
+                                <div className="text-gray-300 truncate">
+                                  {dup.new_transaction.description}
+                                </div>
+                                <div className="text-gray-400 text-xs">
+                                  {dup.new_transaction.account_type}
+                                </div>
+                              </div>
+                              <div>
+                                <div className="text-gray-400 text-xs">Matches existing:</div>
+                                <div className="text-white">
+                                  {dup.existing_transaction.date} • ${Math.abs(dup.existing_transaction.amount).toFixed(2)}
+                                </div>
+                                <div className="text-gray-300 truncate">
+                                  {dup.existing_transaction.description}
+                                </div>
+                                <div className="text-gray-400 text-xs">
+                                  {dup.existing_transaction.account_type} • ID: {dup.existing_transaction.transaction_id.slice(0, 8)}...
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   )}
