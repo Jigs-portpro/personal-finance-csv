@@ -102,7 +102,6 @@ export default function TransactionsPage() {
   const [bulkEditCategory, setBulkEditCategory] = useState('');
   const [bulkEditSubcategory, setBulkEditSubcategory] = useState('');
   const [bulkEditDescription, setBulkEditDescription] = useState('');
-  const [bulkEditActualSubcategories, setBulkEditActualSubcategories] = useState<string[]>([]);
   
   // Individual edit state
   const [editingTransaction, setEditingTransaction] = useState<string | null>(null);
@@ -975,24 +974,9 @@ export default function TransactionsPage() {
                     <label className="block text-sm font-medium text-gray-300 mb-2">Category</label>
                     <select
                       value={bulkEditCategory}
-                      onChange={async (e) => {
-                        const category = e.target.value;
-                        setBulkEditCategory(category);
+                      onChange={(e) => {
+                        setBulkEditCategory(e.target.value);
                         setBulkEditSubcategory('');
-
-                        // Fetch actual subcategories for bulk edit
-                        if (category) {
-                          try {
-                            const response = await merchantsAPI.getActualSubcategories(category);
-                            if (response.success) {
-                              setBulkEditActualSubcategories(response.data.subcategories);
-                            }
-                          } catch (err) {
-                            console.error('Failed to fetch bulk edit subcategories:', err);
-                          }
-                        } else {
-                          setBulkEditActualSubcategories([]);
-                        }
                       }}
                       className="w-full rounded-lg bg-gray-800/50 py-2 px-3 text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
                     >
@@ -1012,7 +996,7 @@ export default function TransactionsPage() {
                         className="w-full rounded-lg bg-gray-800/50 py-2 px-3 text-white border border-gray-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
                       >
                         <option value="">Select Subcategory</option>
-                        {bulkEditActualSubcategories.map((subcategory) => (
+                        {getSubcategoriesForCategory(bulkEditCategory).map((subcategory) => (
                           <option key={subcategory} value={subcategory}>{subcategory}</option>
                         ))}
                       </select>

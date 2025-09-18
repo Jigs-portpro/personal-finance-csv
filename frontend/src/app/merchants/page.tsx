@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { ArrowLeft, Search, Filter, Edit, Trash2, Merge, Users, Building, CheckCircle, AlertCircle, Star, Upload, FileText, X } from 'lucide-react';
 import Link from 'next/link';
 import { merchantsAPI } from '@/utils/api';
+import { getAllCategories, getSubcategoriesForCategory } from '@/config/categories';
 import toast from 'react-hot-toast';
 
 interface Merchant {
@@ -38,6 +39,7 @@ export default function MerchantsPage() {
     per_page: 50
   });
   const [search, setSearch] = useState('');
+  const [searchInput, setSearchInput] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
   const [selectedMerchants, setSelectedMerchants] = useState<string[]>([]);
   const [editingMerchant, setEditingMerchant] = useState<Merchant | null>(null);
@@ -50,26 +52,22 @@ export default function MerchantsPage() {
   const [uploadFormat, setUploadFormat] = useState<'csv' | 'json'>('json');
   const [isUploading, setIsUploading] = useState(false);
 
-  const categories = [
-    'Food & Dining',
-    'Transportation',
-    'Shopping',
-    'Entertainment',
-    'Bills & Utilities',
-    'Healthcare',
-    'Travel',
-    'Education',
-    'Personal Care',
-    'Income',
-    'Transfers',
-    'Technology',
-    'Financial Services',
-    'Other'
-  ];
+  const categories = getAllCategories();
 
   useEffect(() => {
     fetchMerchants();
   }, [pagination.current_page, search, categoryFilter]);
+
+  // Debounced search effect - only search after 3+ characters
+  useEffect(() => {
+    const debounceTimer = setTimeout(() => {
+      if (searchInput.length >= 3 || searchInput.length === 0) {
+        setSearch(searchInput);
+      }
+    }, 300);
+
+    return () => clearTimeout(debounceTimer);
+  }, [searchInput]);
 
   const fetchMerchants = async () => {
     try {
@@ -421,8 +419,8 @@ export default function MerchantsPage() {
                 <input
                   type="text"
                   placeholder="Search merchants..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
                   className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:border-cyan-400 focus:outline-none"
                 />
               </div>
@@ -622,7 +620,11 @@ export default function MerchantsPage() {
                   <label className="block text-sm font-medium text-gray-300 mb-1">Category</label>
                   <select
                     value={editingMerchant.category}
-                    onChange={(e) => setEditingMerchant({...editingMerchant, category: e.target.value})}
+                    onChange={(e) => setEditingMerchant({
+                      ...editingMerchant,
+                      category: e.target.value,
+                      subcategory: '' // Reset subcategory when category changes
+                    })}
                     className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:border-cyan-400 focus:outline-none"
                   >
                     {categories.map(category => (
@@ -632,12 +634,18 @@ export default function MerchantsPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-1">Subcategory</label>
-                  <input
-                    type="text"
+                  <select
                     value={editingMerchant.subcategory}
                     onChange={(e) => setEditingMerchant({...editingMerchant, subcategory: e.target.value})}
                     className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:border-cyan-400 focus:outline-none"
-                  />
+                  >
+                    <option value="">Select Subcategory</option>
+                    {getSubcategoriesForCategory(editingMerchant.category).map((subcategory) => (
+                      <option key={subcategory} value={subcategory}>
+                        {subcategory}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 <div className="flex items-center">
                   <input

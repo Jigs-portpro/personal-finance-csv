@@ -97,10 +97,15 @@ router.get('/:id', async (req, res) => {
 router.put('/:id', async (req, res) => {
   try {
     const updates = validateMerchantUpdate(req.body);
-    
-    const updatedMerchant = await categorizationService.updateMerchantFromUserFeedback(
-      req.params.id,
-      updates
+
+    // Update the merchant directly using MongoDB
+    const updatedMerchant = await Merchant.findOneAndUpdate(
+      { merchant_id: req.params.id },
+      {
+        ...updates,
+        updated_at: new Date()
+      },
+      { new: true, runValidators: true }
     );
 
     if (!updatedMerchant) {
@@ -113,7 +118,7 @@ router.put('/:id', async (req, res) => {
     res.json({
       success: true,
       data: updatedMerchant,
-      message: 'Merchant updated successfully. Associated transactions have been recategorized.'
+      message: 'Merchant updated successfully.'
     });
   } catch (error) {
     console.error('Merchant update error:', error);

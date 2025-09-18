@@ -46,7 +46,11 @@ const paginationSchema = Joi.object({
   page: Joi.number().integer().min(1).default(1),
   limit: Joi.number().integer().min(1).max(50000).default(20),
   sort_by: Joi.string().optional(),
-  sort_order: Joi.string().valid('asc', 'desc').default('desc')
+  sort_order: Joi.string().valid('asc', 'desc').default('desc'),
+  search: Joi.string().optional(),
+  category: Joi.string().optional(),
+  confidence_min: Joi.number().optional(),
+  user_verified: Joi.string().valid('true', 'false').optional()
 });
 
 const transactionFiltersSchema = Joi.object({
